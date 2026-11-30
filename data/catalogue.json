@@ -46,7 +46,7 @@
    "year": "2005",
    "description": "The Two Thrones mobile versions and their many builds.",
    "count": 153,
-   "groups": 10,
+   "groups": 9,
    "resolutions": 26,
    "languages": 8,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 950,
-  "groups": 327,
+  "groups": 326,
   "games": 9,
   "resolutions": 58,
   "languages": 11,
@@ -1601,9 +1601,10 @@
     "10c53e03cdbba49baf4f6d22cc7494f1aa0fd440b9a6aa8e3dde973d64141808",
     "51f5dcbd1bb66616e503a33eeffdc756ab4194f571b669f4544ce821ecd070ee",
     "6a8ef01310c5f624e24e96ccb9f9921249d31701f1b9a1e3ded896d4f681e7a5",
-    "6ac7b45e87a4e52c394b113acfed63ef288be7edc7d2855c8b8f421cc2306799"
+    "6ac7b45e87a4e52c394b113acfed63ef288be7edc7d2855c8b8f421cc2306799",
+    "79e8dd572cfe5f6bc0970573427661550ee66252e72f0f91f3598a72d77f7bff"
    ],
-   "count": 32,
+   "count": 33,
    "resolutions": [
     "176x220",
     "128x160",
@@ -1632,28 +1633,6 @@
     "gameloft",
     "Espia_Metal",
     "Dedo WAP"
-   ],
-   "notes": []
-  },
-  {
-   "id": "T2T-?",
-   "game": "two-thrones",
-   "collection": "T2T",
-   "title": "Prince of Persia: The Two Thrones",
-   "unclassified": false,
-   "buildIds": [
-    "79e8dd572cfe5f6bc0970573427661550ee66252e72f0f91f3598a72d77f7bff"
-   ],
-   "count": 1,
-   "resolutions": [
-    "176x208"
-   ],
-   "languages": [
-    "English"
-   ],
-   "devices": [],
-   "vendors": [
-    "Gameloft SA"
    ],
    "notes": []
   },
@@ -18915,7 +18894,7 @@
    "fpsLimit": null
   },
   {
-   "group": "T2T-?",
+   "group": "?",
    "name": "Prince Of Persia 3",
    "displayTitle": "Prince of Persia: The Two Thrones",
    "version": "1.0.6",
@@ -18931,7 +18910,7 @@
    "oldFilename": "",
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.6) (CLDC-1.0, MIDP-2.0) (CMidlet) (79e8dd572cfe5f6bc0970573427661550ee66252e72f0f91f3598a72d77f7bff).jar",
    "device": "",
-   "notesGeneral": "",
+   "notesGeneral": "Unplayable",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "1B3B1F3A",
@@ -18946,7 +18925,7 @@
    "size": 299553,
    "sheetRow": 34,
    "phoneType": null,
-   "unplayable": false,
+   "unplayable": true,
    "fpsLimit": null
   },
   {
