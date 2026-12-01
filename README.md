@@ -9,9 +9,7 @@
 1. Open the [website](https://popruns.github.io/pop-mobile-browser/), select a game and a JAR build, and click *Play / Load*. If the build is already stored in your browser cache, it can launch directly.
 2. Otherwise, click *Find JAR on the J2ME index* to look up that build on [the J2ME search index](https://toca-1.github.io/new-j2me-software-archive-search/), then use *Choose JAR file...* to import your downloaded file.
 
-Controls include fullscreen, restart, automatic closest-fit emulated resolution, per-JAR browser-local screen size overrides (choose a size in the emulator settings and select Restart), and a persistent setting for phone-style versus standard numpad layout.
-
-The emulator automatically selects a supported phone profile from the catalogue's device information. To override it, open the emulator settings (Esc), change **Phone type**, and restart using the emulator's own prompt. The override is saved per JAR in browser storage.
+Controls include fullscreen, restart, automatic closest-fit emulated resolution, per-JAR browser-local screen size overrides (choose a size in the emulator settings and select Restart), and a persistent setting for phone-style versus standard numpad layout. The emulator automatically selects a supported phone profile from the catalogue's device information. To override it, open the emulator settings (Esc), change **Phone type**, and restart using the emulator's own prompt. The override is saved per JAR in browser storage.
 
 ## Start a local preview
 
@@ -54,8 +52,6 @@ python3 tools/import_pop_workbook.py \
   "$HOME/Downloads/PoP Java Games (2026 database).xlsm" \
   data/catalogue.json
 ```
-
-Use `Queue repaint calls` as a standalone line (or semicolon-separated note) in any of the three Notes columns to enable FreeJ2ME-Web's queued repaint compatibility mode for that build. Unmarked builds default to off; changes made via the emulator's native restart are remembered per SHA-256 where browser storage is available.
 
 ## Emulator source and licensing
 
