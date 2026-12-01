@@ -632,7 +632,7 @@ index 0000000000000000000000000000000000000000..c7d29d6eb01ed53caad803a55fa37212
 +    }
 +}
 diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
-index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..e22a4502f6eaab5e6997608829b4bb737909a74f 100644
+index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..fe7d7c01e25dc895d7b86a81673fb0330bf343a9 100644
 --- a/src/org/recompile/mobile/MIDletLoader.java
 +++ b/src/org/recompile/mobile/MIDletLoader.java
 @@ -1,545 +1,545 @@
@@ -1688,7 +1688,7 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..e22a4502f6eaab5e6997608829b4bb73
 +		ClassReader reader = LevelLoadingCompat.remap(TextEncodingCompat.remap(JarUrlCompat.remap(CanvasInputCompat.remap(CjspSoundCompat.remap(new ClassReader(stream))))));
 +		ClassWriter writer = new ClassWriter(0);
 +		ClassVisitor visitor = new ASMVisitor(writer);
-+		reader.accept(BusyWaitCompat.wrap(visitor, reader), ClassReader.SKIP_DEBUG);
++		reader.accept(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), ClassReader.SKIP_DEBUG);
 +		return writer.toByteArray();
 +	}
 +
@@ -1725,6 +1725,230 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..e22a4502f6eaab5e6997608829b4bb73
 +			}
 +		}
 +	}
++}
+diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fea6519283
+--- /dev/null
++++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
+@@ -0,0 +1,150 @@
++package org.recompile.mobile;
++
++import java.security.MessageDigest;
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassVisitor;
++import org.objectweb.asm.ClassAdapter;
++import org.objectweb.asm.MethodVisitor;
++import org.objectweb.asm.MethodAdapter;
++import org.objectweb.asm.Label;
++import org.objectweb.asm.Opcodes;
++
++/** Issue #42: verified T2T scheduling changes from clean diagnostics G and H. */
++final class T2TSchedulingCompat implements Opcodes {
++    private static final String SLEEP = "pop42$sleep";
++
++    // 0 = unchanged; 1 = frame yield; 2 = serial callback; 10/100 = audio idle delay in ms.
++    private static int mode(String owner, String hash) {
++        if ("h".equals(owner) && "05acd2da598413889a93fd8f58eb104b4282f53d73f481a03983d09027dc9d88".equals(hash)) return 100;
++        if ("g".equals(owner) && "33e3de401e826d92b8e556faedebc82bea1cdd1978ac46b57cb5e89a3d816b55".equals(hash)) return 10;
++        if ("e".equals(owner) && "53f10c3ca007cc11dc9d1fd326d32a9f0423f521f245f8b3178a8b3deb9372ac".equals(hash)) return 1;
++        if ("g".equals(owner) && "6e72071a91e8d277904a73a52e14097cab6e67285bf5fc4f9e39e41f11a123fa".equals(hash)) return 100;
++        if ("e".equals(owner) && "ab2872593cef73c834a1680667d07e22c07d54c196f86d76098e052cc4db6dd5".equals(hash)) return 1;
++        if ("g".equals(owner) && "d939365bc776bfc8ceea8dd644d22eda8da4b30aed8975c26a6a3c8216266696".equals(hash)) return 100;
++        if ("e".equals(owner) && "f94777c8f2373c0c90291834ed5c2d29b295afbc62f49c98c0f43d8e6e2ecc70".equals(hash)) return 1;
++        if ("c".equals(owner) && "395f3fb58b2580d5697f83d0310473adf3b01d01c675ee21562453598916e7f0".equals(hash)) return 2;
++        if ("c".equals(owner) && "5186320eb5d0230b8ef29f373dfc551f629c77eb79938d94fa053791e785ca71".equals(hash)) return 2;
++        if ("c".equals(owner) && "a094b99e4e4eaf235319b5289725a3d6bf72cd4a9848c02be954af48b7925889".equals(hash)) return 1;
++        if ("c".equals(owner) && "a11c4f627ce1b73fc268baebbaf44b39fb8e58b3310959e1115949d8b160fcce".equals(hash)) return 2;
++        if ("c".equals(owner) && "cafe1a4ae2f8b80f9e0cb5e580f7f075ffc23c2efe825b150c907ef669395f9c".equals(hash)) return 2;
++        if ("c".equals(owner) && "e648a9a017d8039e9931c772677d59ce71a6e39c29e7f670ff6d3cf2ffcd4158".equals(hash)) return 1;
++        if ("d".equals(owner) && "63ce0820097cef9449151e86b6cf866c23c4acdd9112aab7eb515eef80c8a9ad".equals(hash)) return 1;
++        if ("d".equals(owner) && "79b34fa4eba287d9c79aad197b5e85f1696a4386820f2882e551cfeeab1d1f7b".equals(hash)) return 2;
++        return 0;
++    }
++
++    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
++        final String owner = reader.getClassName();
++        if (!("c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "g".equals(owner) || "h".equals(owner))) return downstream;
++        StringBuilder hex = new StringBuilder();
++        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
++            int n = b & 255;
++            if (n < 16) hex.append('0');
++            hex.append(Integer.toHexString(n));
++        }
++        final int mode = mode(owner, hex.toString());
++        if (mode == 0) return downstream;
++        return new ClassAdapter(downstream) {
++            private int runs, yields, serials, idleConstants, sleeps, exits, backEdges, initializations;
++
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (SLEEP.equals(name)) throw new IllegalStateException("Unexpected existing T2T helper");
++                if (!"run".equals(name) || !"()V".equals(desc)) return target;
++                runs++;
++                return new MethodAdapter(target) {
++                    public void visitVarInsn(int opcode, int var) {
++                        // The verified audio loop begins with ALOAD 0. Its loop label
++                        // has already been visited, so reset the flag on every iteration.
++                        if (mode >= 10 && initializations == 0) {
++                            if (opcode != ALOAD || var != 0) throw new IllegalStateException("Unexpected audio loop start");
++                            super.visitInsn(ICONST_0);
++                            super.visitVarInsn(ISTORE, 4);
++                            initializations++;
++                        }
++                        super.visitVarInsn(opcode, var);
++                    }
++                    public void visitLdcInsn(Object value) {
++                        if (mode >= 10 && Long.valueOf(mode).equals(value)) {
++                            idleConstants++;
++                            super.visitInsn(ICONST_1);
++                            super.visitVarInsn(ISTORE, 4);
++                            return;
++                        }
++                        super.visitLdcInsn(value);
++                    }
++                    public void visitMethodInsn(int opcode, String callee, String name, String desc) {
++                        if (mode == 2 && opcode == INVOKEVIRTUAL &&
++                                "javax/microedition/lcdui/Display".equals(callee) &&
++                                "callSerially".equals(name) && "(Ljava/lang/Runnable;)V".equals(desc)) {
++                            serials++;
++                            super.visitInsn(LCONST_1);
++                            super.visitMethodInsn(INVOKESTATIC, owner, SLEEP, "(J)V");
++                        }
++                        if (opcode == INVOKESTATIC && "java/lang/Thread".equals(callee)) {
++                            if (mode == 1 && "yield".equals(name) && "()V".equals(desc)) {
++                                yields++;
++                                super.visitInsn(LCONST_1);
++                                super.visitMethodInsn(INVOKESTATIC, owner, SLEEP, "(J)V");
++                                return;
++                            }
++                            if (mode >= 10 && "sleep".equals(name) && "(J)V".equals(desc)) {
++                                if (idleConstants != 1) throw new IllegalStateException("Unexpected idle delay");
++                                sleeps++;
++                                return;
++                            }
++                        }
++                        super.visitMethodInsn(opcode, callee, name, desc);
++                    }
++                    public void visitInsn(int opcode) {
++                        if (mode >= 10 && opcode == MONITOREXIT) exits++;
++                        super.visitInsn(opcode);
++                    }
++                    public void visitJumpInsn(int opcode, Label label) {
++                        // Normal MONITOREXIT is followed by the protected-region end
++                        // label and GOTO. Insert sleep after the label, outside the lock.
++                        if (mode >= 10 && exits == 1 && backEdges == 0) {
++                            if (opcode != GOTO) throw new IllegalStateException("Unexpected audio back edge");
++                            backEdges++;
++                            Label skip = new Label();
++                            super.visitVarInsn(ILOAD, 4);
++                            super.visitJumpInsn(IFEQ, skip);
++                            super.visitLdcInsn(Long.valueOf(mode));
++                            super.visitMethodInsn(INVOKESTATIC, owner, SLEEP, "(J)V");
++                            super.visitLabel(skip);
++                        }
++                        super.visitJumpInsn(opcode, label);
++                    }
++                    public void visitMaxs(int stack, int locals) {
++                        if (mode >= 10 && locals != 4) throw new IllegalStateException("Unexpected audio locals");
++                        super.visitMaxs(mode < 10 ? stack + 2 : Math.max(stack, 2), mode < 10 ? locals : 5);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (runs != 1 || (mode == 1 ? yields != 1 : mode == 2 ? serials != 1 :
++                        idleConstants != 1 || sleeps != 1 || exits != 2 || backEdges != 1 || initializations != 1))
++                    throw new IllegalStateException("Unexpected T2T #42 bytecode layout");
++                MethodVisitor m = super.visitMethod(ACC_PRIVATE | ACC_STATIC, SLEEP, "(J)V", null, null);
++                Label start = new Label(), end = new Label(), handler = new Label(), done = new Label();
++                m.visitCode();
++                m.visitTryCatchBlock(start, end, handler, "java/lang/InterruptedException");
++                m.visitLabel(start);
++                m.visitVarInsn(LLOAD, 0);
++                m.visitMethodInsn(INVOKESTATIC, "java/lang/Thread", "sleep", "(J)V");
++                m.visitLabel(end);
++                m.visitJumpInsn(GOTO, done);
++                m.visitLabel(handler);
++                m.visitInsn(POP);
++                m.visitLabel(done);
++                m.visitInsn(RETURN);
++                m.visitMaxs(2, 2);
++                m.visitEnd();
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied T2T issue #42 " +
++                    (mode == 1 ? "frame polling fix" : mode == 2 ? "serial callback pacing fix" : "audio queue lock fix (" + mode + " ms)"));
++            }
++        };
++    }
++}
+diff --git a/src/org/recompile/mobile/T2TSoftkeyCompat.java b/src/org/recompile/mobile/T2TSoftkeyCompat.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..7ec14f0b1024423dcdc88d14f63242a2f1f3b6ca
+--- /dev/null
++++ b/src/org/recompile/mobile/T2TSoftkeyCompat.java
+@@ -0,0 +1,62 @@
++package org.recompile.mobile;
++
++import java.security.MessageDigest;
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassVisitor;
++import org.objectweb.asm.ClassAdapter;
++import org.objectweb.asm.MethodVisitor;
++import org.objectweb.asm.MethodAdapter;
++import org.objectweb.asm.Label;
++
++/** Issue #42: accept standard Nokia softkeys in the two mixed-profile builds. */
++final class T2TSoftkeyCompat {
++    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
++        final String owner = reader.getClassName();
++        final String expected;
++        final String method;
++        if ("CGame".equals(owner)) {
++            expected = "9807c2d589c8cc67dd4a24efe39d136edabe9f4a33a010ef3a282c8d323bca60";
++            method = "GetKey";
++        } else if ("TestGame".equals(owner)) {
++            expected = "c0f0309c0a7c3b85ab86f05ec50ee5159f25c66b96359e278eb3b030f7a4c1e2";
++            method = "getKeyMask";
++        } else if ("IGP".equals(owner)) {
++            expected = "c3fd9bd225d98076e9fe0b0a39bdb338aaf53676a0d5103a9ba2a49a06b93670";
++            method = "getKeyMask";
++        } else return downstream;
++        StringBuilder hex = new StringBuilder();
++        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
++            int n = b & 255;
++            if (n < 16) hex.append('0');
++            hex.append(Integer.toHexString(n));
++        }
++        if (!expected.equals(hex.toString())) return downstream;
++        return new ClassAdapter(downstream) {
++            private int tables;
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (!method.equals(name) || !"(I)I".equals(desc)) return target;
++                return new MethodAdapter(target) {
++                    public void visitTableSwitchInsn(int min, int max, Label dflt, Label[] labels) {
++                        if (min != -22 || max != 57 || labels[-6-min] != dflt || labels[-7-min] != dflt ||
++                                labels[-21-min] == dflt || labels[-22-min] == dflt ||
++                                labels[-21-min] == labels[-22-min])
++                            throw new IllegalStateException("Unexpected T2T softkey mapping");
++                        Label[] mapped = labels.clone();
++                        // Reuse existing left/right branches; no other keys change.
++                        mapped[-6-min] = labels[-21-min];
++                        mapped[-7-min] = labels[-22-min];
++                        tables++;
++                        super.visitTableSwitchInsn(min, max, dflt, mapped);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (tables != 1) throw new IllegalStateException("Unexpected T2T softkey table count");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied T2T issue #42 Nokia softkey aliases (" + owner + ")");
++            }
++        };
++    }
 +}
 diff --git a/src/org/recompile/mobile/TextEncodingCompat.java b/src/org/recompile/mobile/TextEncodingCompat.java
 new file mode 100644

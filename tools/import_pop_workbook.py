@@ -153,6 +153,9 @@ def convert(input_path, output):
             elif not values['group']:
                 errors.append(f'{sheet_name}!A{sheet_row}: missing gameplay group'); continue
             values['phoneType'] = classify_device(values['device'])
+            # Issue #42: verified Motorola key-code profile for this exact build.
+            if sha == '3a914263e82ebec742e7bb031e7bac160623b94d31ba5e470dadfdb9d8fd2643':
+                values['phoneType'] = 'Motorola'
             # These are independent build-level flags, never inherited from a group.
             notes = [values[k] for k in ('notesGeneral', 'notesGameplay', 'notesGameplay2')]
             try:

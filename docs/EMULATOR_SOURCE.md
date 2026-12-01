@@ -29,6 +29,7 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#22](https://github.com/PoPRuns/pop-mobile-browser/issues/22) | Warrior Within | Extend single-byte decoding to two verified `b.class` fingerprints, resolving text rendering for eight tested builds (CRC32 `1DC6D8D2`, `31A04206`, `C89A5F96`, `60B9E1C4`, `AB0D8D02`, `976D2BE3`, `6A257389`, `378A7FBD`). `BE544353` shares the first decoder; issue #36 confirmed its original directional controls work without an additional emulator patch. |
 | [#25](https://github.com/PoPRuns/pop-mobile-browser/issues/25) | Warrior Within | Replace six startup polling yields in the verified `f.class` (`N()` and `h()`) with interruption-safe 1 ms sleeps, resolving intro slowdown for CRC32 `F97F4761` and `7DABC0BA`. Original animation timing and gameplay loop unchanged. |
 | [#26](https://github.com/PoPRuns/pop-mobile-browser/issues/26) | Warrior Within | Extend single-byte text decoding to two verified Compact Edition `b.class` fingerprints, resolving rendering failures for CRC32 `1BC8A118`, `478F8CA8`, `4687C3CC`, `964095C9`, `AD433632`. |
+| [#42](https://github.com/PoPRuns/pop-mobile-browser/issues/42) | The Two Thrones | Fingerprint-specific audio queue lock, frame polling and serial callback scheduling fixes for 24 builds; Nokia softkey aliases for two mixed-mapping builds. A separate SHA-specific Motorola phone profile corrects one additional build. |
 
 All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs, frame interval targets and MIDI/media binaries remain unchanged. Precise timing equivalence has not been established.
 
@@ -36,8 +37,8 @@ All fixes are applied at class load time using exact SHA-256 class fingerprints.
 
 All 18 previously separate source patches have been consolidated into
 [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch).
-The cumulative patch produces the same Java source as the original ordered patch
-chain. The individual issue patches remain available in Git history; do not apply
+The cumulative patch preserves the Java source of the original ordered patch
+chain and includes subsequent compatibility fixes. The individual issue patches remain available in Git history; do not apply
 them in addition to the cumulative patch. The issue table above records the
 individual compatibility fixes.
 
@@ -64,7 +65,7 @@ JAR (this replaces the vendored Java binary):
 cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 ```
 
-The published JAR was not rebuilt during patch consolidation. A local build may
+A local build may
 have a different archive hash, for example due to compiler or ZIP metadata. The
 published-binary fingerprint checks below still refer to the distributed JAR;
 replacing it for a new release requires the usual binary validation and release
@@ -79,7 +80,7 @@ release.
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `214a532ea6745461cdaaa11d6a3d7e6a52bc500b0740cbc3057935317aca4cf3` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `da0c58d741cae16f9c8ce592066419a5ece27afa3654696c638cf0e606ddf31c` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
