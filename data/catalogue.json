@@ -9305,6 +9305,183 @@
     "42c85997b958c862385221632bf1a008b6036e6cf98b9b7823f12b10411ae8fd"
    ],
    "count": 21
+  },
+  {
+   "id": "T2T-G01",
+   "game": "two-thrones",
+   "image": "assets/previews/t2t-g01.png",
+   "buildIds": [
+    "15ab98c2ea472787c6064ac3465f8acb0aea6d2aec7d18df72c7d5d94271c522",
+    "50d7f723ebed58555702b9bdd5056be4dbcc0be925d15eca2e160a0699fb94ee",
+    "772188873038a2812ea9ff404a95fa917da9b13145dfda60c9debf14a98c289d",
+    "4137c6967b096271c87480b59e3c05ecc79cfe76b7a79960f1acbd3b5de7674c",
+    "26870cbb05eb172e7576d5d3441fbe5c157c8ba87df26e9e7a852c3ee89b6929",
+    "79e0bd86c53ae6f48aa1fc5688a9a546631f6b2f2a1aa5ae32cbb1d12671e192",
+    "2ea1216ed74f978df710be3684ed98d2d16650a31342a8a511f644a4c57eb434",
+    "66e120e1bead7251ed5e0338fa716da79c85e8c3075191bd60ef07920378d07d",
+    "dbb4c602f55d16f923fbde5eba2d0e387db33964c5c40e979bdb933ab094f5a1",
+    "6be8aa61b58e4ad701f538b30e6e1524df76691ded54a0421b6349796bbc45f8",
+    "79a3da15bf7d3535b990bab31351428fb50265d59bd4388b376269cf190c3d02",
+    "71cca0ed5f2541552e2f819a9e562978e0019d0ad1606d4d15e1814934e917d4",
+    "3bfe60987589274d7a44357f14815a3ec9c576fa72fd961d6947cc36be4f185c",
+    "43a3d05abc59fa18f3d6574253b58ccbe684c4e7a0231f59a974d1e5860972c1",
+    "c184e6b8615d82cfc74074bcf5b3f87769eba8da7489114a5dafbfc6f274367e",
+    "7285e20d1e1ef8e53d496790713190cb869bfd3e111ac7d67736d821ba4cecb2",
+    "e455dc2d4500e384236a98230f022f5fa56f2e677e734ef76acfad1efd300282",
+    "7b079ddefe7a7cf147bd35cd4a37905465009afadfe7b1d3bfa79c729c341d46",
+    "2ef0820c43f1d1ea1b928264e833f9a200d561b6374256db53092f36e4a32411",
+    "e0d84595bebf40c7d130922fe4f98896bff26960da0b2319d8cebbdf6cd92a4d",
+    "44b157b3a519395a661504c95faa3479a5302e6f55a68fb30ef53dcadde98d99",
+    "a4da81d52f98604b0e8488e36d8f3996b7562d70d1a9535905ef2b4f29639565",
+    "28c4933c7f57cc4292ac1ada30e3193daba2c79302b037e55898c792e2269c70",
+    "bd839ab61bf794c2592141f72c74c6dbccaf3e9d8a28612e7a530a19a4bb2aa5",
+    "be9e1a34a95d5c789c9049c717ff1f15cba2889205a2fb326f908bbd5b42a2cd",
+    "6b320b9b5bdb4ee07668ff1a7c56043aabf9ea3781a34f8caf388e29de13c3e3",
+    "aeebbfe1edccb527d5eb1fe0b7b4f2fa719dcb4d17bade6c75fd079851cba40c",
+    "58356a31d9a2b5b95b6f95bc83c7156c98ed53bd41ce858d68b3efc79cfae238",
+    "1068fc051cc1dad578099d38e412645290717289f12958d350bbcb820d8bcc3c",
+    "78fa76b45ce42307b51ab69c3dfca874ebd8dcb4ef33d001cbef9d9a3e49fedf",
+    "1ae7dc83f3f97165d081b96fc8a586b9deb54724ca269603e323872b5cd48035",
+    "aa25b95644a8118342c3947aaa70b296c01254cc8f734cd384dd5ed1c3616921",
+    "dafe6b9b6e392585e3caf257efc9f3e9ae74c7293fafd4260575752147fec437",
+    "3da8a89ac98f0562e3df8dd876115e1d4195afdf7d89a35c182805c7f5996ec8",
+    "65f9a6fb08ac8193aa16216b5951f492174249665d27a38162e882f33f143be0",
+    "7ca683ad37a057b74dfd02b2aaa90254e8f2fad1ef8aeee5433bd155c5319697",
+    "0c1fee8870efbbe127ed3610fc59fa88d1ef8eb80a4f1654b4e2614992093529",
+    "1efa6297445cef5b26eecb5e33ec0d55f1bfb855556d2afcb4804fa74efd8b02",
+    "264e82825525194fcd2b7162e685397fdc35bf7db96af336862d786b16fb9c60",
+    "377dc9c91800b8337a634db975f0375b8d540130386cb26a1c4aed4046aa8ae1",
+    "46eab7b58b47fa1c1e89d013b57dbedf7aa9f4a602b3075260fe53d0c02adb16",
+    "97efad0a19979ca05a8c56215c74dbcb7a424abf5b8c165b216be226fedc22c8",
+    "cb63e153c6bb1b2db61250e491de75f47701478058fef3ceeaae6d3d78f9f6bf",
+    "f1588cba3ad0c6dc2d0c101dd2017453b95053bc598ffa2dc74444ac576a42c6",
+    "d691f257ab0fd7f71eecb0b8a8aa6b78118f5a24c138d8ffda87c7021a7880e9",
+    "5fb93d7b8b9e169d283bb0e9a926bf0fcdbfce9ae183feaa328d29607ea64e81",
+    "76983af3ed0e55d882cf7660256d6b7d004c992bbd199906a00955bcecd525be",
+    "5875b649ac0f10985ece3c2fbb99f59eef201e02ac09fdf873a3819b4f4017e3",
+    "72e39a8f7634b6bbd59362c5c36fb6e7561bb7285326472a5885d6d6188aeb56",
+    "6c089525ee0093e3da1aa50d73ea5e9cd40b4715c44aff56a6ed6e596c88aae1",
+    "e4faab45044d0996fa37e43833f697f294c1e6de3bffeb8ab04856c39da93164",
+    "9ec07ea5fdf64e4936e5547bff8e777cb2164858296d2da61b4507d078c2abf8",
+    "2c161389fcfb848335f3fd9d46fdb20cfa5740567089a35d849bdec59bd95dc0",
+    "0ecaf9ce7c716ab4331f96ecfa499f3a3a0b98e41d7439b8c3f379150e816da4",
+    "c573298e8993cd8f45e62574a6f8c3cd5ccd7eeb68f9c356dd191d992f67d24c",
+    "aec0699b79911b75ba14905bf631a493d5363a3464cfc1b0db252a4c523114e2",
+    "aa2906e3df19106921ad13363c855a8444317bb6d6ea9b04de2945a6b51a5bb8",
+    "b4260da0f8415773f83cb3f55e4bf8ef193d13df724f1755d117d1c95ff49b19",
+    "dc489df3c037e2822d7212cc43c0ccdd96c7d61671039fec2b53964093740819",
+    "ac181d9c617a5d5faca8141e9061d709495e25f0e3e512d2bb51b891329554e2",
+    "d900faa1d98270f6605252b0d134badcb78f9788f68b9e64099c2a2ee218d717",
+    "a108a0dd44da8a01a237bc9099fc5c1fe26d522c8e37ba32777dc7a906072904",
+    "e9a8f36ddbb7d3d12ef513c1a2f434935bacb4f1a4a8abbfc64db8ec554cc0b4",
+    "5eb83bdf40f82c09b0118a0362285279a8ad7dfcd1885dcd219cc1ca0268589b",
+    "1e4a18cc6ae008b4536306f2b0b35fb2ac1f623a8544cb03ee963e883ea1f16f",
+    "10c53e03cdbba49baf4f6d22cc7494f1aa0fd440b9a6aa8e3dde973d64141808",
+    "51f5dcbd1bb66616e503a33eeffdc756ab4194f571b669f4544ce821ecd070ee",
+    "6a8ef01310c5f624e24e96ccb9f9921249d31701f1b9a1e3ded896d4f681e7a5",
+    "6ac7b45e87a4e52c394b113acfed63ef288be7edc7d2855c8b8f421cc2306799",
+    "79e8dd572cfe5f6bc0970573427661550ee66252e72f0f91f3598a72d77f7bff",
+    "3a914263e82ebec742e7bb031e7bac160623b94d31ba5e470dadfdb9d8fd2643",
+    "c1abcc3a657fc48b038484afedf76db16f0f0db142a97d449bf91be23f2fb888",
+    "750e89f452e53d6b67760c71ff0629762d1ae6cdde9f7a29f46fd516aff1593a",
+    "ea0f4f28eabeec1ab7cfb1736f4d74bbd09b5219200196a7e4e65ecf554eab00",
+    "2285cd9a72abfee5068604d43b7ce746a0208ba50d139350da57cb6c57ac17fa",
+    "099a1baef8d4b531f927a3f92ce202df2f874673a2c04bc3cca43b4dee6f8904",
+    "847fceff083a4982c9583037ffb884dc6fc678891b52f82f492ed4dc79266cad",
+    "cefc031cd1d341576acafa289a05460e66b91c83e041ff7e74583db3a78a56b5",
+    "7259817f5fabe77411cce4dc52739c4c824ef9c085cd7d8a0497e5dede04aa96",
+    "d71c1849a27f7c85b39454220f1c859e36632a2606c3abb9e4009b1d03f0794c",
+    "d99621016986997ff3038218cf501ba38748e34362142a58d15b49778534aa0b",
+    "a32f4c374a27b77e6c9f2bd30f37e7fe4010d93807d03fafce4af9fd166cb7d0",
+    "060bc76a6608d97bc62184e99f0949ac3543522412419fb4acc84613087a6b38",
+    "c9e730b56f86ae072ed074dfdbde7aac6cedc988396c1766cf666122d3f88046",
+    "eb16778a12aa0bac8b7fc40787c4757c0910f4d6622c77d00ed2ead147c7ea86",
+    "1c4f1ffb84479edfcd7723d28abe3969fdbe01a9e1f39d9166f9f7fac8f7910d",
+    "eea8795a0de5c49d631a2aa4957b2b081b1cfa2988c801a41f437f0550f07457",
+    "0c10a3d87315e51898cf145e09ebdd78234cda8b9dc701f8d15fec6aafc17df8",
+    "474284b082a9b01e48877c1f5785a3d7108eb82085767096267e0a04710f5905",
+    "6193cc07a331e0c8058e48c3b40cfe964b83b286c5cf812f1411e5930e3866af",
+    "7ab8339622a8a041de1506d823397f81456a16d7866ca24439cc7f2105996493",
+    "acaa0b32de8744a6108d81a9164663696f824f92e3a311eba4a6cbdb2143cfe7",
+    "23b34d560a9779d4aab928bd4b708b66fd0f7333578cfe2c54bcd7c8100a468b",
+    "53fbb47fe42f88ecb211a6c8ab3add0cff79742d169511ca4b46e4481cbc2720",
+    "6171a7260bf1ed62d5d800c1dd1487bfaa10d383d1d45058abe04462cf0b91dd",
+    "2f491bd769898aebe4c24a3c66e8944899d727d0f4d0cad2d6ec7e3a8e9794b6",
+    "8349767e08d96984e3d1374b0090e824aa4af03ce897b583298a54c2ab008201",
+    "ba7bf5dedc489f03c9a26707029c81eb28433d89434a52c7342c1119a1742a41",
+    "9eeeaba4cc4150492b212aea02099fe890cee53095abd5ebb51e459445a7197d",
+    "5041c4028606da6f9a0e80228c72cc7f3f2c1981e8bb9d88457d073aa95a981c",
+    "8d955bc976fb44dc56586177ced829f1f830c87c4c809f674c74aed38ea960fb",
+    "f08e068b904894a95df0dfba21c2fba0bf0dfb1df4b24d3c2a571d279e5a881b",
+    "b3c30c79d43266573e5a7d531133802a07eb5cc6ec8226c8367f2bf088027cd0",
+    "83924498f14cc01ea139bf9a1f22028857e066088f6d11eebe2d3fb1c2b99f5d",
+    "a3816a535bce12ff3cefe53c5764bedd4d1ffd41580e23bb97a943490d65f710",
+    "2d97ac428d5c271639a35751f6c71fa3e2f579042c7b6def045e950e175f322b"
+   ],
+   "count": 106
+  },
+  {
+   "id": "T2T-G02",
+   "game": "two-thrones",
+   "image": "assets/previews/t2t-g02.png",
+   "buildIds": [
+    "22ab853df8fa1efc79a67618ae231d1d0e280f9d336927838cb025810495448a",
+    "000c5183b3f621ff19d737ab5f5c6a8c8cb707f16cecff3ab769301ec1a4be88",
+    "74067b27a659881fc3ab8b878e6b5cca300010b9dfbcde0e0ef8ee5b7df1cebd",
+    "87b379bd4c4db61c60abd963ab6542f0d814618ddd7e66b6dff2c2b0196986dd",
+    "db98527f55ce0c3fbc2709c78f895d8c2c92decab81b6ae08bedd058525c721e",
+    "6c43037a2b446e82fa8d159663d0dd3f19315618cbb8dd5483fe1bdfbb075c5b",
+    "28c35d9a1a416af45fe98016239e793c3101d9c5d386597299bb73693823b969",
+    "4e90c385693027f5d0de31d82830e9512c83f79dc3b6c8b45ae9a776f2643141",
+    "b4c821f8fbe7b720b446aa7914e1751e68aed9cf7d12f1838fd5eaa96d0192c9",
+    "73b59ea650ee7c08525530942e74918d663678fe49a0d22f57e2afb6b0909f84",
+    "dbd0ddd81197041d2d64aa71260d1b58bb62d831384483fbdb1396fe46946708",
+    "483418248b6efa81cd4c7d5db3349b4d97a3140b14d669e35c40ca312a142eb8",
+    "cdd13160e12d95107f0a605db893902192965734e26e3155cd75ad537069c2f7",
+    "8f2f04eaff1b6980af16cab04fde8a15c86982f039d1ff8f50d50468461a8f97",
+    "c3cec2736311d964e3d095b8e1d51c9dcdcc5015d80525943217dcad87c009f3",
+    "10c26fd60a59c3b83f9117ff57c3554dd17c6b05342e852ab72e6412545fc4d2",
+    "a75a97f7fb44f42b52455db670af943167ff21c2222c61857b66a04b0953888b",
+    "70a71d15c6a5ef55a567d46ba2717292d7f6e3e8a47a08d6b42e890d7abe4b72",
+    "dd5fc38ad4f20ef241be5b17cc7cecf97c6a37e7dd19c7f6fd0f6135d5b27728",
+    "e318b901609a26ac34d258b69ec8d34c1ebb8248e6dff8ac7c3f0a2cfd5133f5",
+    "777f15aeb956bf539fe79fa71e0c14ff1f4802f1de294737f60fe68ce9d0d942"
+   ],
+   "count": 21
+  },
+  {
+   "id": "T2T-G03",
+   "game": "two-thrones",
+   "image": "assets/previews/t2t-g03.png",
+   "buildIds": [
+    "ee60c92a57e6124d60c42c32580d1a93b32dbf76ee2e6aa07c40ac03be461413",
+    "0eeb98f10755d5b11b3ecb6bca055ceffb597e1b55b8b50c0e0a9fc0bceb9ad6",
+    "d35e727bbaba2643fdef64649d408618306e7e620b9755b62673948667cbac29",
+    "191e7febd85e5fdb23a118c0f054ba47330867d340cb26bd514ac90ab3e88de3",
+    "a20b9d99ac1e09c6a5eca82f0364682d345cd16e5a812f37059d1b9b2306f378",
+    "2687f81c3f7bc20e03bc715d44492b0475743c87c9610e40ceb228dfa63cb906",
+    "77f089416d2e652ecf5986df759bdb560b2090e3992a4bef7fc3c1f15ef34811",
+    "6a19cc820c23270b16ae3e133b542563664bab83501c8f813d12d4ba46a611f3",
+    "0a11100dfb123f2bd5270e07d18da3c11fa6a26228bffcdfb869436cf9f04638",
+    "f465f1fa7e1fb8f57de888d2ff7db1f5be2269e14cee93b10aacf4983d328102",
+    "a8e1b56aba7a494a71a3de915fcacc962c8cf1a52c632f521ddf569848b12ee9",
+    "30676643c754d670014cbad2123639ece39f2cf2d6fcf5ff587b71927a84acbf",
+    "53324b6b5e2b539c4be3965f1aed3dcbab852240d1a73f50c39d27eb0e19ac14",
+    "f46317675c7d124b6fe997e913b88675416fa9a829ec9454e99257be0e817fe8",
+    "58d3962011a4ee67c0bbe98b1a2b8b8fa725720202d3323db95673910ad482e8",
+    "6628f9201368f7e80e670ff4702782ed5053eb2a89e5d58566f34e1939e376eb",
+    "a28e79aadddcb0bb74deed77d27e709c495cda7f6d6704be525ff1e34b759f65",
+    "9b32b39e11eac1cdfe77f918b340fae6df447cdb2fe5b0570c7376d2b398a776",
+    "2e85ed3a33cab5206ae332b756bfb6350e5ff371776c3d4a98ee82712a68cd1a",
+    "954440b0edb350d74cf4374a65108a1ea0b68440abbfc59bedf0b68cb356e7bf",
+    "b7b18bbcbcecd4c9261d3e53be519af9836338616817e70898dc9386f927f9ba",
+    "7a9af5521883872a50a8bce34470f5e08af3f3a0ca4272469d0aa87e0907b179",
+    "6de7ac2e49789e94c2ab1ebc78a091166b1fec95146776c682cbc534f3a86320",
+    "db06e3abcc962c36caa58a563fb3df28fa38ea4e9861bccb33be19c9bc5e9df2",
+    "0ee85df5743fa28a3a3b29516c1c5dab5c366701a366245ae346cfedb2cc69b2",
+    "31f38a294cdffae1686d041cea2a825e8913ef7462c688a5141446b3074ff5d9"
+   ],
+   "count": 26
   }
  ],
  "builds": [
@@ -17791,7 +17968,9 @@
    "sheetRow": 2,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -17826,7 +18005,9 @@
    "sheetRow": 3,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 30
+   "fpsLimit": 30,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -17862,7 +18043,9 @@
    "sheetRow": 4,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 30
+   "fpsLimit": 30,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -17898,7 +18081,9 @@
    "sheetRow": 5,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -17933,7 +18118,9 @@
    "sheetRow": 6,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -17968,7 +18155,9 @@
    "sheetRow": 7,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18004,7 +18193,9 @@
    "sheetRow": 8,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18039,7 +18230,9 @@
    "sheetRow": 9,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18075,7 +18268,9 @@
    "sheetRow": 10,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18110,7 +18305,9 @@
    "sheetRow": 11,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18146,7 +18343,9 @@
    "sheetRow": 12,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18181,7 +18380,9 @@
    "sheetRow": 13,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18217,7 +18418,9 @@
    "sheetRow": 14,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18253,7 +18456,9 @@
    "sheetRow": 15,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 30
+   "fpsLimit": 30,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18288,7 +18493,9 @@
    "sheetRow": 16,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18324,7 +18531,9 @@
    "sheetRow": 17,
    "phoneType": "SonyEricsson",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18360,7 +18569,9 @@
    "sheetRow": 18,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18396,7 +18607,9 @@
    "sheetRow": 19,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18431,7 +18644,9 @@
    "sheetRow": 20,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18467,7 +18682,9 @@
    "sheetRow": 21,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18502,7 +18719,9 @@
    "sheetRow": 22,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18537,7 +18756,9 @@
    "sheetRow": 23,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18573,7 +18794,9 @@
    "sheetRow": 24,
    "phoneType": "SonyEricsson",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18608,7 +18831,9 @@
    "sheetRow": 25,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18644,7 +18869,9 @@
    "sheetRow": 26,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18680,7 +18907,9 @@
    "sheetRow": 27,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18715,7 +18944,9 @@
    "sheetRow": 28,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18750,7 +18981,9 @@
    "sheetRow": 29,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18786,7 +19019,9 @@
    "sheetRow": 30,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18822,7 +19057,9 @@
    "sheetRow": 31,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18858,7 +19095,9 @@
    "sheetRow": 32,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18894,7 +19133,9 @@
    "sheetRow": 33,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18930,7 +19171,9 @@
    "sheetRow": 34,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -18965,7 +19208,9 @@
    "sheetRow": 35,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19001,7 +19246,9 @@
    "sheetRow": 36,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19036,7 +19283,9 @@
    "sheetRow": 37,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19071,7 +19320,9 @@
    "sheetRow": 38,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19106,7 +19357,9 @@
    "sheetRow": 39,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19141,7 +19394,9 @@
    "sheetRow": 40,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19176,7 +19431,9 @@
    "sheetRow": 41,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19211,7 +19468,9 @@
    "sheetRow": 42,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19246,7 +19505,9 @@
    "sheetRow": 43,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19281,7 +19542,9 @@
    "sheetRow": 44,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19316,7 +19579,9 @@
    "sheetRow": 45,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19349,7 +19614,9 @@
    "sheetRow": 46,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19385,7 +19652,9 @@
    "sheetRow": 47,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19421,7 +19690,9 @@
    "sheetRow": 48,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19457,7 +19728,9 @@
    "sheetRow": 49,
    "phoneType": "SonyEricsson",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19492,7 +19765,9 @@
    "sheetRow": 50,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19528,7 +19803,9 @@
    "sheetRow": 51,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19563,7 +19840,9 @@
    "sheetRow": 52,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-a",
@@ -19599,7 +19878,9 @@
    "sheetRow": 53,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "a"
   },
   {
    "group": "T2T-G01-b",
@@ -19634,7 +19915,9 @@
    "sheetRow": 54,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19670,7 +19953,9 @@
    "sheetRow": 55,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19706,7 +19991,9 @@
    "sheetRow": 56,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19742,7 +20029,9 @@
    "sheetRow": 57,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19777,7 +20066,9 @@
    "sheetRow": 58,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19813,7 +20104,9 @@
    "sheetRow": 59,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19849,7 +20142,9 @@
    "sheetRow": 60,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19885,7 +20180,9 @@
    "sheetRow": 61,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19920,7 +20217,9 @@
    "sheetRow": 62,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19955,7 +20254,9 @@
    "sheetRow": 63,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -19991,7 +20292,9 @@
    "sheetRow": 64,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20027,7 +20330,9 @@
    "sheetRow": 65,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20063,7 +20368,9 @@
    "sheetRow": 66,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20099,7 +20406,9 @@
    "sheetRow": 67,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20135,7 +20444,9 @@
    "sheetRow": 68,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20170,7 +20481,9 @@
    "sheetRow": 69,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20206,7 +20519,9 @@
    "sheetRow": 70,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20241,7 +20556,9 @@
    "sheetRow": 71,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20276,7 +20593,9 @@
    "sheetRow": 72,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20312,7 +20631,9 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
-   "queuedPaint": true
+   "queuedPaint": true,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20349,7 +20670,9 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
-   "queuedPaint": true
+   "queuedPaint": true,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20384,7 +20707,9 @@
    "sheetRow": 75,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20420,7 +20745,9 @@
    "sheetRow": 76,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20455,7 +20782,9 @@
    "sheetRow": 77,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20490,7 +20819,9 @@
    "sheetRow": 78,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20526,7 +20857,9 @@
    "sheetRow": 79,
    "phoneType": "SonyEricsson",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20562,7 +20895,9 @@
    "sheetRow": 80,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20598,7 +20933,9 @@
    "sheetRow": 81,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20634,7 +20971,9 @@
    "sheetRow": 82,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20670,7 +21009,9 @@
    "sheetRow": 83,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": 15
+   "fpsLimit": 15,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20706,7 +21047,9 @@
    "sheetRow": 84,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 15
+   "fpsLimit": 15,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20742,7 +21085,9 @@
    "sheetRow": 85,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20778,7 +21123,9 @@
    "sheetRow": 86,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20814,7 +21161,9 @@
    "sheetRow": 87,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20850,7 +21199,9 @@
    "sheetRow": 88,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20885,7 +21236,9 @@
    "sheetRow": 89,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20920,7 +21273,9 @@
    "sheetRow": 90,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20955,7 +21310,9 @@
    "sheetRow": 91,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -20991,7 +21348,9 @@
    "sheetRow": 92,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21027,7 +21386,9 @@
    "sheetRow": 93,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21062,7 +21423,9 @@
    "sheetRow": 94,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21097,7 +21460,9 @@
    "sheetRow": 95,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21133,7 +21498,9 @@
    "sheetRow": 96,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21169,7 +21536,9 @@
    "sheetRow": 97,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21205,7 +21574,9 @@
    "sheetRow": 98,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21241,7 +21612,9 @@
    "sheetRow": 99,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21277,7 +21650,9 @@
    "sheetRow": 100,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21313,7 +21688,9 @@
    "sheetRow": 101,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-b",
@@ -21349,7 +21726,9 @@
    "sheetRow": 102,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "b"
   },
   {
    "group": "T2T-G01-c",
@@ -21384,7 +21763,9 @@
    "sheetRow": 103,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "c"
   },
   {
    "group": "T2T-G01-c",
@@ -21419,7 +21800,9 @@
    "sheetRow": 104,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "c"
   },
   {
    "group": "T2T-G01-c",
@@ -21455,7 +21838,9 @@
    "sheetRow": 105,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "c"
   },
   {
    "group": "T2T-G01-c",
@@ -21491,7 +21876,9 @@
    "sheetRow": 106,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "c"
   },
   {
    "group": "T2T-G01-c",
@@ -21527,7 +21914,9 @@
    "sheetRow": 107,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G01",
+   "variant": "c"
   },
   {
    "group": "T2T-G02-a",
@@ -21563,7 +21952,9 @@
    "sheetRow": 108,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21598,7 +21989,9 @@
    "sheetRow": 109,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21634,7 +22027,9 @@
    "sheetRow": 110,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21670,7 +22065,9 @@
    "sheetRow": 111,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21705,7 +22102,9 @@
    "sheetRow": 112,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21740,7 +22139,9 @@
    "sheetRow": 113,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21776,7 +22177,9 @@
    "sheetRow": 114,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21811,7 +22214,9 @@
    "sheetRow": 115,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-a",
@@ -21846,7 +22251,9 @@
    "sheetRow": 116,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "a"
   },
   {
    "group": "T2T-G02-b",
@@ -21881,7 +22288,9 @@
    "sheetRow": 117,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -21916,7 +22325,9 @@
    "sheetRow": 118,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -21952,7 +22363,9 @@
    "sheetRow": 119,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -21987,7 +22400,9 @@
    "sheetRow": 120,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22023,7 +22438,9 @@
    "sheetRow": 121,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22058,7 +22475,9 @@
    "sheetRow": 122,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22094,7 +22513,9 @@
    "sheetRow": 123,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22129,7 +22550,9 @@
    "sheetRow": 124,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22165,7 +22588,9 @@
    "sheetRow": 125,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22201,7 +22626,9 @@
    "sheetRow": 126,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22236,7 +22663,9 @@
    "sheetRow": 127,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G02-b",
@@ -22272,7 +22701,9 @@
    "sheetRow": 128,
    "phoneType": "SonyEricsson",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G02",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-a",
@@ -22308,7 +22739,9 @@
    "sheetRow": 129,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22343,7 +22776,9 @@
    "sheetRow": 130,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22379,7 +22814,9 @@
    "sheetRow": 131,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22414,7 +22851,9 @@
    "sheetRow": 132,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22450,7 +22889,9 @@
    "sheetRow": 133,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22485,7 +22926,9 @@
    "sheetRow": 134,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22521,7 +22964,9 @@
    "sheetRow": 135,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22557,7 +23002,9 @@
    "sheetRow": 136,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-a",
@@ -22593,7 +23040,9 @@
    "sheetRow": 137,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "a"
   },
   {
    "group": "T2T-G03-b",
@@ -22628,7 +23077,9 @@
    "sheetRow": 138,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22664,7 +23115,9 @@
    "sheetRow": 139,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22699,7 +23152,9 @@
    "sheetRow": 140,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22734,7 +23189,9 @@
    "sheetRow": 141,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 30
+   "fpsLimit": 30,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22769,7 +23226,9 @@
    "sheetRow": 142,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 30
+   "fpsLimit": 30,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22805,7 +23264,9 @@
    "sheetRow": 143,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": 30
+   "fpsLimit": 30,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22840,7 +23301,9 @@
    "sheetRow": 144,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22875,7 +23338,9 @@
    "sheetRow": 145,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22911,7 +23376,9 @@
    "sheetRow": 146,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22947,7 +23414,9 @@
    "sheetRow": 147,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -22982,7 +23451,9 @@
    "sheetRow": 148,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-b",
@@ -23017,7 +23488,9 @@
    "sheetRow": 149,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "b"
   },
   {
    "group": "T2T-G03-c",
@@ -23053,7 +23526,9 @@
    "sheetRow": 150,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "c"
   },
   {
    "group": "T2T-G03-c",
@@ -23088,7 +23563,9 @@
    "sheetRow": 151,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "c"
   },
   {
    "group": "T2T-G03-c",
@@ -23123,7 +23600,9 @@
    "sheetRow": 152,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "c"
   },
   {
    "group": "T2T-G03-c",
@@ -23159,7 +23638,9 @@
    "sheetRow": 153,
    "phoneType": "Nokia",
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "c"
   },
   {
    "group": "T2T-G03-d",
@@ -23194,7 +23675,9 @@
    "sheetRow": 154,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": null,
+   "family": "T2T-G03",
+   "variant": "d"
   },
   {
    "group": "Classic-G01",

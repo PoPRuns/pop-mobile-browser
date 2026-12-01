@@ -77,7 +77,7 @@
     const currentGameTitle = data.game.ungrouped ? 'Others' : data.game.title;
     document.title = `PoP Mobile · ${currentGameTitle}`;
     $('game-title').textContent = currentGameTitle;
-    $('result-dataset').textContent = ({'sands-of-time': 'SANDS OF TIME', 'warrior-within': 'WARRIOR WITHIN'})[data.game.id] || data.game.sheet.toUpperCase();
+    $('result-dataset').textContent = ({'sands-of-time': 'SANDS OF TIME', 'warrior-within': 'WARRIOR WITHIN', 'two-thrones': 'THE TWO THRONES'})[data.game.id] || data.game.sheet.toUpperCase();
     if (data.relatedFiles.length) {
       $('related-files-container').hidden = false;
       $('related-files-count').textContent = `(${data.relatedFiles.length})`;
@@ -198,7 +198,10 @@
     'SoT-G01': 'Standard Edition',
     'SoT-G02': 'Compact Edition',
     'WW-G01': 'Standard Edition',
-    'WW-G02': 'Compact Edition'
+    'WW-G02': 'Compact Edition',
+    'T2T-G01': 'Standard Edition',
+    'T2T-G02': 'Compact Edition',
+    'T2T-G03': 'Alternate Edition'
   });
   const FAMILY_IMAGES = Object.freeze({
     'HA-G01': 'assets/previews/harem-g01.png',
@@ -207,7 +210,10 @@
     'SoT-G01': 'assets/previews/sot-g01.png',
     'SoT-G02': 'assets/previews/sot-g02.png',
     'WW-G01': 'assets/previews/ww-g01.png',
-    'WW-G02': 'assets/previews/ww-g02.png'
+    'WW-G02': 'assets/previews/ww-g02.png',
+    'T2T-G01': 'assets/previews/t2t-g01.png',
+    'T2T-G02': 'assets/previews/t2t-g02.png',
+    'T2T-G03': 'assets/previews/t2t-g03.png'
   });
   function renderFamilyCard(family, builds) {
     const hidden = state.data.builds.filter(b => b.family === family.id && b.unplayable).length;
