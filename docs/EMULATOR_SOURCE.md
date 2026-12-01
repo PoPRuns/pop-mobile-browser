@@ -31,6 +31,7 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#26](https://github.com/PoPRuns/pop-mobile-browser/issues/26) | Warrior Within | Extend single-byte text decoding to two verified Compact Edition `b.class` fingerprints, resolving rendering failures for CRC32 `1BC8A118`, `478F8CA8`, `4687C3CC`, `964095C9`, `AD433632`. |
 | [#42](https://github.com/PoPRuns/pop-mobile-browser/issues/42) | The Two Thrones | Fingerprint-specific audio queue lock, frame polling and serial callback scheduling fixes for 24 builds; Nokia softkey aliases for two mixed-mapping builds. A separate SHA-specific Motorola phone profile corrects one additional build. |
 | [#44](https://github.com/PoPRuns/pop-mobile-browser/issues/44) / [#48](https://github.com/PoPRuns/pop-mobile-browser/issues/48) | The Two Thrones | Fingerprint-specific bitmap font vertical alignment correction for eight builds; frame and audio polling fixes for three builds. |
+| [#50](https://github.com/PoPRuns/pop-mobile-browser/issues/50) | The Two Thrones | Add an interruption-safe 1 ms sleep at the verified `e.run()` audio polling loop header (CRC32 `337769D5`), leaving frame timing unchanged. |
 
 All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs, frame interval targets and MIDI/media binaries remain unchanged. Precise timing equivalence has not been established.
 
@@ -66,6 +67,8 @@ JAR (this replaces the vendored Java binary):
 cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 ```
 
+The issue #50 binary update was built incrementally from the distributed JAR using the updated `T2TSchedulingCompat.java` source and `javac --release 8`; only that class and its nested classes were replaced. The full pinned-source Ant build remains the documented reproduction method.
+
 A local build may
 have a different archive hash, for example due to compiler or ZIP metadata. The
 published-binary fingerprint checks below still refer to the distributed JAR;
@@ -81,7 +84,7 @@ release.
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `cdd00793081dbef842e9d817a03b141e70c48adbebaba11edbdc68641863606b` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `fc32c3a9993952a88996f9ac257e4050b66662d0aabdf5d991a27baae870150c` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

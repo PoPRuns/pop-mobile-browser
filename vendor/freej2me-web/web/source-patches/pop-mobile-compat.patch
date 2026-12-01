@@ -1818,10 +1818,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..e246c2e63e7fed70cb9bdfff0afe2d36a2766ed9
+index 0000000000000000000000000000000000000000..54729fef53544c33a95367dcfc22f6e5516f9d63
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,160 @@
+@@ -0,0 +1,212 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1833,7 +1833,7 @@ index 0000000000000000000000000000000000000000..e246c2e63e7fed70cb9bdfff0afe2d36
 +import org.objectweb.asm.Label;
 +import org.objectweb.asm.Opcodes;
 +
-+/** Verified T2T scheduling changes for issues #42, #44 and #48. */
++/** Verified T2T scheduling changes for issues #42, #44, #48 and #50. */
 +final class T2TSchedulingCompat implements Opcodes {
 +    private static final String SLEEP = "pop42$sleep";
 +
@@ -1870,6 +1870,9 @@ index 0000000000000000000000000000000000000000..e246c2e63e7fed70cb9bdfff0afe2d36
 +            if (n < 16) hex.append('0');
 +            hex.append(Integer.toHexString(n));
 +        }
++        // #50: all three audio polling back edges target the first instruction.
++        if ("e".equals(owner) && "d539fed4be999afb27184953c4400f8795e8e16a8790dd26e285827c5ed3646f".equals(hex.toString()))
++            return wrap50(downstream, owner);
 +        final int mode = mode(owner, hex.toString());
 +        if (mode == 0) return downstream;
 +        final String sleepName = (mode == 3 || mode == 4) ? "pop48$sleep" : SLEEP;
@@ -1981,6 +1984,55 @@ index 0000000000000000000000000000000000000000..e246c2e63e7fed70cb9bdfff0afe2d36
 +            }
 +        };
 +    }
++
++    /** Issue #50: tested audio-only fix; leave d.run() and all timing constants intact. */
++    private static ClassVisitor wrap50(ClassVisitor downstream, final String owner) {
++        final String pause = "pop50$pause";
++        return new ClassAdapter(downstream) {
++            private int runs, edits;
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (pause.equals(name)) throw new IllegalStateException("Unexpected existing T2T #50 helper");
++                if (!"run".equals(name) || !"()V".equals(desc)) return target;
++                runs++;
++                return new MethodAdapter(target) {
++                    public void visitFieldInsn(int opcode, String callee, String name, String desc) {
++                        // The first GETSTATIC follows the loop header label. Insert
++                        // after the label so the initial entry and all back edges sleep.
++                        if (edits == 0) {
++                            if (opcode != GETSTATIC || !"d".equals(callee) || !"e".equals(name) || !"Z".equals(desc))
++                                throw new IllegalStateException("Unexpected T2T #50 audio loop header");
++                            super.visitMethodInsn(INVOKESTATIC, owner, pause, "()V");
++                            edits++;
++                        }
++                        super.visitFieldInsn(opcode, callee, name, desc);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (runs != 1 || edits != 1) throw new IllegalStateException("Unexpected T2T #50 audio loop layout");
++                MethodVisitor m = super.visitMethod(ACC_PRIVATE | ACC_STATIC, pause, "()V", null, null);
++                Label start = new Label(), end = new Label(), handler = new Label(), done = new Label();
++                m.visitCode();
++                m.visitTryCatchBlock(start, end, handler, "java/lang/InterruptedException");
++                m.visitLabel(start);
++                m.visitInsn(LCONST_1);
++                m.visitMethodInsn(INVOKESTATIC, "java/lang/Thread", "sleep", "(J)V");
++                m.visitLabel(end);
++                m.visitJumpInsn(GOTO, done);
++                m.visitLabel(handler);
++                m.visitInsn(POP);
++                m.visitLabel(done);
++                m.visitInsn(RETURN);
++                m.visitMaxs(2, 0);
++                m.visitEnd();
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied T2T issue #50 audio polling fix");
++            }
++        };
++    }
++
 +}
 diff --git a/src/org/recompile/mobile/T2TSoftkeyCompat.java b/src/org/recompile/mobile/T2TSoftkeyCompat.java
 new file mode 100644
