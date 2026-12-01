@@ -107,6 +107,10 @@ class TwoThronesFamilyTests(unittest.TestCase):
         self.assertIn("'HA-G03': 'Alternate Edition'", js)
         self.assertIn("'SoT-G02': 'Compact Edition'", js)
         self.assertIn("'WW-G02': 'Compact Edition'", js)
+        # Cards show each family's full JAR count, not only currently visible builds.
+        self.assertIn('const members = state.data.builds.filter(b => b.family === family.id);', js)
+        self.assertIn('${members.length} JAR builds', js)
+        self.assertNotIn('visible JAR builds', js)
 
 
 if __name__ == '__main__':

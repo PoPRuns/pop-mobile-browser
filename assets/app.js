@@ -215,15 +215,16 @@
     'T2T-G02': 'assets/previews/t2t-g02.png',
     'T2T-G03': 'assets/previews/t2t-g03.png'
   });
-  function renderFamilyCard(family, builds) {
-    const hidden = state.data.builds.filter(b => b.family === family.id && b.unplayable).length;
+  function renderFamilyCard(family) {
+    const members = state.data.builds.filter(b => b.family === family.id);
+    const hidden = members.filter(b => b.unplayable).length;
     const image = FAMILY_IMAGES[family.id] || family.image;
     return `<button class="family-card" type="button" data-family="${escape(family.id)}"
       aria-label="Browse ${escape(FAMILY_LABELS[family.id] || family.id)}">
       ${image ? `<img src="${escape(image)}" alt="First-level screenshot for ${escape(FAMILY_LABELS[family.id] || family.id)}" loading="lazy">` : `<div class="family-image-placeholder" aria-hidden="true">◇</div>`}
       <span class="family-card-content">
       <strong>${escape(FAMILY_LABELS[family.id] || family.id)}</strong>
-      <span>${builds.length} visible JAR builds${hidden ? ` · ${hidden} marked unplayable` : ''}</span></span>
+      <span>${members.length} JAR builds${hidden ? ` · ${hidden} marked unplayable` : ''}</span></span>
     </button>`;
   }
   function render() {
@@ -239,8 +240,7 @@
     $('family-selection').hidden = !hasFamilies || !state.activeFamily;
     if (overviewMode) {
       const visibleFamilies = families.filter(f => filteredBuilds.some(b => b.family === f.id));
-      $('families').innerHTML = visibleFamilies.map(f =>
-        renderFamilyCard(f, filteredBuilds.filter(b => b.family === f.id))).join('');
+      $('families').innerHTML = visibleFamilies.map(renderFamilyCard).join('');
       $('results').replaceChildren();
       $('results').hidden = true;
       $('result-count').textContent = '';

@@ -67,7 +67,7 @@ class SandsOfTimeFamilyTests(unittest.TestCase):
             ('SoT-G02', 'Compact Edition'),
         ):
             self.assertIn(f"'{family}': '{label}'", js)
-        card_renderer = js.split('  function renderFamilyCard(family, builds) {', 1)[1].split('  function render() {', 1)[0]
+        card_renderer = js.split('  function renderFamilyCard(', 1)[1].split('  function render() {', 1)[0]
         self.assertNotIn('family-card-code', card_renderer)
         self.assertIn("'sands-of-time': 'SANDS OF TIME'", js)
         self.assertIn("'warrior-within': 'WARRIOR WITHIN'", js)
