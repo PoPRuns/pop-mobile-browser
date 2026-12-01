@@ -55,6 +55,8 @@ python3 tools/import_pop_workbook.py \
   data/catalogue.json
 ```
 
+Use `Queue repaint calls` as a standalone line (or semicolon-separated note) in any of the three Notes columns to enable FreeJ2ME-Web's queued repaint compatibility mode for that build. Unmarked builds default to off; changes made via the emulator's native restart are remembered per SHA-256 where browser storage is available.
+
 ## Emulator source and licensing
 
 The site uses FreeJ2ME-Web and [CheerpJ](https://cheerpj.com/). Source code, build instructions, licenses and credits are available here:

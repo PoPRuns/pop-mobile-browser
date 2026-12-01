@@ -44,11 +44,12 @@ class PhoneTypeTests(unittest.TestCase):
     def test_launcher_and_per_build_overrides(self):
         app = (ROOT / 'assets/app.js').read_text()
         code = re.search(r"    if \(Object.prototype.hasOwnProperty.call\(build, 'phoneType'\)\) \{[\s\S]*?\n    }", app).group(0)
+        queued_code = re.search(r"    params.set\('queuedPaint'.*?;", app).group(0)
         script = r'''
             const assert = require('node:assert/strict');
             function paramsFor(build) {
                 const params = new URLSearchParams();
-        ''' + code + r'''
+        ''' + code + queued_code + r'''
                 return params;
             }
             assert.equal(paramsFor({phoneType:'Siemens'}).get('phoneType'), 'Siemens');
@@ -56,8 +57,13 @@ class PhoneTypeTests(unittest.TestCase):
             assert.equal(paramsFor({phoneType:'invalid'}).get('phoneType'), 'Nokia');
             assert.equal(paramsFor({}).has('phoneType'), false);
 
+            assert.equal(paramsFor({queuedPaint:true}).get('queuedPaint'), 'on');
+            assert.equal(paramsFor({queuedPaint:false}).get('queuedPaint'), 'off');
+            assert.equal(paramsFor({}).get('queuedPaint'), 'off');
+            assert.equal(paramsFor({queuedPaint:'true'}).get('queuedPaint'), 'off');
             const A = 'a'.repeat(64), B = 'b'.repeat(64), C = 'c'.repeat(64);
             const phoneKey = sha => 'pop-mobile-phone-v1:' + sha;
+            const queuedKey = sha => 'pop-mobile-queued-paint-v1:' + sha;
             const sizeKey = sha => 'pop-mobile-resolution-v1:' + sha;
             const values = new Map();
             let blocked = false, wrap = false, reloads = 0;
@@ -69,7 +75,7 @@ class PhoneTypeTests(unittest.TestCase):
             const history = {replaceState(a,b,url){location.href=url;}};
             const window = {parent:{postMessage(){}}};
             // Deliberately use one shared config for all three JARs.
-            let disk = {phone:'Motorola',width:'128',height:'128',sound:'on'};
+            let disk = {phone:'Motorola',width:'128',height:'128',sound:'on',queuedPaint:'on'};
             let saves = 0;
             class File { constructor(path){this.path=path;} async getName(){return 'game.jar';} }
             class Config {
@@ -84,10 +90,11 @@ class PhoneTypeTests(unittest.TestCase):
             const lib = {java:{io:{File}},org:{recompile:{mobile:{MIDletLoader:{
                 getMIDletLoader:async()=>({getAppId:async()=> 'Prince'})}},freej2me:{Config}}},
                 pl:{zb3:{freej2me:{launcher:{LauncherUtil:{ensureAppId:async()=>{}}}}}}};
-            async function launch(sha, phone, url, width=128, height=128) {
+            async function launch(sha, phone, url, width=128, height=128, queued=null) {
                 const next=new URL('http://localhost:8000/emulator/run.html');
                 next.searchParams.set('jar',sha+'.jar');
                 if(phone!==null)next.searchParams.set('phoneType',phone);
+                if(queued!==null)next.searchParams.set('queuedPaint',queued);
                 if(width)next.searchParams.set('screenWidth',String(width));
                 if(height)next.searchParams.set('screenHeight',String(height));
                 location.href=url||next.href;
@@ -132,6 +139,27 @@ class PhoneTypeTests(unittest.TestCase):
                 assert.equal(new URL(location.href).searchParams.get('phoneType'),'Motorola');
                 assert.equal(disk.phone,'Motorola');
                 assert.equal(reloads,3);
+                blocked=false;
+                await launch(A,'Nokia',undefined,128,128,'on');
+                assert.equal(disk.queuedPaint,'on');
+                await launch(B,'Nokia',undefined,128,128,'off');
+                assert.equal(disk.queuedPaint,'off');
+                await launch(A,'Nokia',undefined,128,128,'on');
+                assert.equal(disk.queuedPaint,'on');
+                disk.queuedPaint='off'; await restart(); wrap=true;
+                await launch(A,'Nokia',location.href); wrap=false;
+                assert.equal(values.get(queuedKey(A)),'off');
+                await launch(A,'Nokia',undefined,128,128,'on');
+                assert.equal(disk.queuedPaint,'off');
+                assert.equal(values.has(queuedKey(B)),false);
+                await launch(B,'Nokia',undefined,128,128,'off');
+                disk.queuedPaint='on'; await restart(); blocked=true;
+                await launch(B,'Nokia',location.href);
+                assert.equal(disk.queuedPaint,'on');
+                assert.equal(new URL(location.href).searchParams.get('queuedPaint'),'on');
+                blocked=false;
+                await launch(C,'Nokia',undefined,128,128,'invalid');
+                assert.equal(disk.queuedPaint,'on');
             }
             run().catch(e=>{console.error(e);process.exitCode=1;});
         '''

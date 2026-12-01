@@ -27,6 +27,14 @@ class FamilyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'conflicting FPS'):
             importer.classify_notes(['Limit FPS to 15', 'Limit FPS to 30'])
 
+    def test_queued_paint_classifier(self):
+        for notes in (['Queue repaint calls'], ['', 'queue REPAINT calls', ''],
+                      ['', '', 'Limit FPS to 15; Queue repaint calls'],
+                      ['', 'Other note\nQueue repaint calls', '']):
+            self.assertTrue(importer.classify_queued_paint(notes))
+        for notes in ([''], ['Do not queue repaint calls'], ['Queue repaint calls does not help']):
+            self.assertFalse(importer.classify_queued_paint(notes))
+
     @unittest.skipIf(Workbook is None, 'openpyxl not installed')
     def test_workbook_to_families_with_individual_flags(self):
         wb = Workbook()
@@ -47,7 +55,7 @@ class FamilyTests(unittest.TestCase):
         ws = wb['Harem Adventures']
         for i, (group, notes) in enumerate([
             ('HA-G01-a', ['', '', '']),
-            ('HA-G01-b', ['', 'Limit FPS to 15', '']),
+            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls']),
             ('HA-G02', ['', 'Unplayable, text broken', '']),
             ('HA-G03', ['Limit FPS to 30', '', '']),
         ], 1):
@@ -73,6 +81,7 @@ class FamilyTests(unittest.TestCase):
             self.assertEqual([b['phoneType'] for b in result['builds']], ['Siemens','Nokia',None,'SonyEricsson'])
             self.assertEqual(result['builds'][0]['device'], 'Siemens S55')
             self.assertEqual([b['fpsLimit'] for b in result['builds']], [None,15,None,30])
+            self.assertEqual([b.get('queuedPaint', False) for b in result['builds']], [False,True,False,False])
             self.assertEqual([b['unplayable'] for b in result['builds']], [False,False,True,False])
             self.assertEqual(json.loads(output.read_text())['families'][0]['count'], 2)
 

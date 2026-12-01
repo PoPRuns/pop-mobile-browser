@@ -115,6 +115,16 @@ EMULATOR_RESOLUTION_HOOK = r"""
             if (popPhoneTypes.includes(saved)) popPhone = saved;
         } catch { /* Browser storage may be disabled. */ }
     }
+    // Queue repaint is a per-build compatibility default, not an app-ID default.
+    let popQueuedPaint = sp.get('queuedPaint');
+    if (!['on', 'off'].includes(popQueuedPaint)) popQueuedPaint = null;
+    const popQueuedPaintKey = popSha && popQueuedPaint ? 'pop-mobile-queued-paint-v1:' + popSha : null;
+    if (popQueuedPaintKey) {
+        try {
+            const saved = localStorage.getItem(popQueuedPaintKey);
+            if (['on', 'off'].includes(saved)) popQueuedPaint = saved;
+        } catch { /* Browser storage may be disabled. */ }
+    }
     let popW = Number(sp.get('screenWidth'));
     let popH = Number(sp.get('screenHeight'));
     if (popKey) {
@@ -126,7 +136,7 @@ EMULATOR_RESOLUTION_HOOK = r"""
             }
         } catch { /* Missing, corrupt or disabled browser storage. */ }
     }
-    if (!sp.has('app') && (popKey || popPhone || popValidSize(popW, popH))) {
+    if (!sp.has('app') && (popKey || popPhone || popQueuedPaint || popValidSize(popW, popH))) {
         const report = (ok, error) => {
             if (window.parent !== window) {
                 window.parent.postMessage({type: 'pop-mobile:resolution', ok,
@@ -185,12 +195,32 @@ EMULATOR_RESOLUTION_HOOK = r"""
                         console.warn('PoP Mobile: could not read saved phone type:', error);
                     }
                 }
+                if (popQueuedPaintKey) {
+                    try {
+                        const value = await config.appSettings.get('queuedPaint');
+                        const setting = typeof value === 'string' ? value : await value?.toString();
+                        if (['on', 'off'].includes(setting) && setting !== popQueuedPaint) {
+                            popQueuedPaint = setting;
+                            try {
+                                localStorage.setItem(popQueuedPaintKey, setting);
+                            } catch {
+                                next.searchParams.set('queuedPaint', setting);
+                            }
+                            console.info(`PoP Mobile: remembered queued repaint ${setting} after native restart`);
+                        }
+                    } catch (error) {
+                        console.warn('PoP Mobile: could not read saved queued repaint:', error);
+                    }
+                }
                 history.replaceState(null, '', next.href);
                 sp.delete('popNativeRestart');
             }
             const popWriteSize = popValidSize(popW, popH);
             if (popPhone) {
                 await config.appSettings.put('phone', popPhone);
+            }
+            if (popQueuedPaint) {
+                await config.appSettings.put('queuedPaint', popQueuedPaint);
             }
             if (popValidSize(popW, popH)) {
                 await config.appSettings.put('width', String(popW));
@@ -200,9 +230,10 @@ EMULATOR_RESOLUTION_HOOK = r"""
                 popW = await config.getWidth();
                 popH = await config.getHeight();
             }
-            if (popPhone || popWriteSize) {
+            if (popPhone || popQueuedPaint || popWriteSize) {
                 await config.saveConfig();
             }
+            if (popQueuedPaint) console.info(`PoP Mobile: queued repaint ${popQueuedPaint} for ${appId}`);
             if (popPhone) console.info(`PoP Mobile: phone type ${popPhone} for ${appId}`);
             console.info(`PoP Mobile: configured ${appId} for ${popW}x${popH}`);
             report(true);
