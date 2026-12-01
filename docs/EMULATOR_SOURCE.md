@@ -30,6 +30,7 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#25](https://github.com/PoPRuns/pop-mobile-browser/issues/25) | Warrior Within | Replace six startup polling yields in the verified `f.class` (`N()` and `h()`) with interruption-safe 1 ms sleeps, resolving intro slowdown for CRC32 `F97F4761` and `7DABC0BA`. Original animation timing and gameplay loop unchanged. |
 | [#26](https://github.com/PoPRuns/pop-mobile-browser/issues/26) | Warrior Within | Extend single-byte text decoding to two verified Compact Edition `b.class` fingerprints, resolving rendering failures for CRC32 `1BC8A118`, `478F8CA8`, `4687C3CC`, `964095C9`, `AD433632`. |
 | [#42](https://github.com/PoPRuns/pop-mobile-browser/issues/42) | The Two Thrones | Fingerprint-specific audio queue lock, frame polling and serial callback scheduling fixes for 24 builds; Nokia softkey aliases for two mixed-mapping builds. A separate SHA-specific Motorola phone profile corrects one additional build. |
+| [#44](https://github.com/PoPRuns/pop-mobile-browser/issues/44) / [#48](https://github.com/PoPRuns/pop-mobile-browser/issues/48) | The Two Thrones | Fingerprint-specific bitmap font vertical alignment correction for eight builds; frame and audio polling fixes for three builds. |
 
 All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs, frame interval targets and MIDI/media binaries remain unchanged. Precise timing equivalence has not been established.
 
@@ -80,7 +81,7 @@ release.
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `da0c58d741cae16f9c8ce592066419a5ece27afa3654696c638cf0e606ddf31c` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `cdd00793081dbef842e9d817a03b141e70c48adbebaba11edbdc68641863606b` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

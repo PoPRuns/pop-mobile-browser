@@ -1788,7 +1788,6 @@
     "Gameloft SA / **MASYAKA**"
    ],
    "notes": [
-    "Limit FPS to 15 (but even then it's too fast)",
     "Limit FPS to 15"
    ]
   },
@@ -17817,7 +17816,7 @@
    "oldFilename": "",
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-1.0) (b) (dbd0ddd81197041d2d64aa71260d1b58bb62d831384483fbdb1396fe46946708).jar",
    "device": "",
-   "notesGeneral": "Unplayable",
+   "notesGeneral": "",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "0D51BB51",
@@ -17832,7 +17831,7 @@
    "size": 142948,
    "sheetRow": 2,
    "phoneType": null,
-   "unplayable": true,
+   "unplayable": false,
    "fpsLimit": null
   },
   {
@@ -17852,7 +17851,7 @@
    "oldFilename": "128x160 (s40v2a, N5200).jar",
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-1.0) (0A5883C7).jar Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-1.0) (b) (483418248b6efa81cd4c7d5db3349b4d97a3140b14d669e35c40ca312a142eb8).jar",
    "device": "Nokia s40v2a, N5200",
-   "notesGeneral": "Unplayable",
+   "notesGeneral": "",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "0A5883C7",
@@ -17868,7 +17867,7 @@
    "size": 142774,
    "sheetRow": 3,
    "phoneType": "Nokia",
-   "unplayable": true,
+   "unplayable": false,
    "fpsLimit": null
   },
   {
@@ -20443,8 +20442,8 @@
    "oldFilename": "",
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPPTT) (c1abcc3a657fc48b038484afedf76db16f0f0db142a97d449bf91be23f2fb888).jar",
    "device": "",
-   "notesGeneral": "",
-   "notesGameplay": "Limit FPS to 15 (but even then it's too fast)",
+   "notesGeneral": "Unplayable (FPS limit does not help)",
+   "notesGameplay": "Limit FPS to 15",
    "notesGameplay2": "",
    "crc32": "F8D8CA76",
    "sha1": "8147e423452362b61cfbaae21dc23ce252e880d3",
@@ -20458,7 +20457,7 @@
    "size": 299745,
    "sheetRow": 76,
    "phoneType": null,
-   "unplayable": false,
+   "unplayable": true,
    "fpsLimit": 15
   },
   {
@@ -20478,8 +20477,8 @@
    "oldFilename": "176x220 (KG800).jar",
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (CBDB03C6).jar Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPPTT) (750e89f452e53d6b67760c71ff0629762d1ae6cdde9f7a29f46fd516aff1593a).jar",
    "device": "LG KG800",
-   "notesGeneral": "",
-   "notesGameplay": "Limit FPS to 15 (but even then it's too fast)",
+   "notesGeneral": "Unplayable (FPS limit does not help)",
+   "notesGameplay": "Limit FPS to 15",
    "notesGameplay2": "",
    "crc32": "CBDB03C6",
    "sha1": "bdcb7476a0965fa520c7b16b81d8fe3592f35123",
@@ -20494,7 +20493,7 @@
    "size": 299571,
    "sheetRow": 77,
    "phoneType": null,
-   "unplayable": false,
+   "unplayable": true,
    "fpsLimit": 15
   },
   {

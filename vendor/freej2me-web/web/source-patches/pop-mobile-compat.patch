@@ -632,7 +632,7 @@ index 0000000000000000000000000000000000000000..c7d29d6eb01ed53caad803a55fa37212
 +    }
 +}
 diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
-index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..fe7d7c01e25dc895d7b86a81673fb0330bf343a9 100644
+index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..2a2d50fe4799a202f6068ff4f6e24f4a7840aea2 100644
 --- a/src/org/recompile/mobile/MIDletLoader.java
 +++ b/src/org/recompile/mobile/MIDletLoader.java
 @@ -1,545 +1,545 @@
@@ -1688,7 +1688,7 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..fe7d7c01e25dc895d7b86a81673fb033
 +		ClassReader reader = LevelLoadingCompat.remap(TextEncodingCompat.remap(JarUrlCompat.remap(CanvasInputCompat.remap(CjspSoundCompat.remap(new ClassReader(stream))))));
 +		ClassWriter writer = new ClassWriter(0);
 +		ClassVisitor visitor = new ASMVisitor(writer);
-+		reader.accept(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), ClassReader.SKIP_DEBUG);
++		reader.accept(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), reader), ClassReader.SKIP_DEBUG);
 +		return writer.toByteArray();
 +	}
 +
@@ -1726,12 +1726,102 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..fe7d7c01e25dc895d7b86a81673fb033
 +		}
 +	}
 +}
+diff --git a/src/org/recompile/mobile/T2TFontCompat.java b/src/org/recompile/mobile/T2TFontCompat.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db756a30c4c
+--- /dev/null
++++ b/src/org/recompile/mobile/T2TFontCompat.java
+@@ -0,0 +1,84 @@
++package org.recompile.mobile;
++
++import java.security.MessageDigest;
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassVisitor;
++import org.objectweb.asm.ClassAdapter;
++import org.objectweb.asm.MethodVisitor;
++import org.objectweb.asm.MethodAdapter;
++import org.objectweb.asm.Opcodes;
++
++/** Issue #48: align the bitmap glyph atlas with the game's inclusive-bottom clip. */
++final class T2TFontCompat implements Opcodes {
++    private static final String GLYPH = "(Ljavax/microedition/lcdui/Graphics;IIIII)V";
++    private static boolean matches(String owner, String hash) {
++        if ("f".equals(owner) && "1ef0e7135a2be31dca2fa00271a4a94d93892c501f95bb032fde93d566524471".equals(hash)) return true;
++        if ("d".equals(owner) && "280018a7c78b7c9d40ff12da93efaf1ffbd995af368b800b23c43b4005e71805".equals(hash)) return true;
++        if ("c".equals(owner) && "448416d6092fc888efc6e428917c58cad595413603669a0b9cf93e24f8f22d85".equals(hash)) return true;
++        if ("e".equals(owner) && "4ac3064fa14c7a4cfb1dc5268a1137d630041c27f95e27859206824605be29ba".equals(hash)) return true;
++        if ("c".equals(owner) && "5171fa9230c6b72d67227112bc381b1a655dae7e99d61948e8cd3c2ee5ee29e2".equals(hash)) return true;
++        return false;
++    }
++
++    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
++        final String owner = reader.getClassName();
++        if (!("c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "f".equals(owner))) return downstream;
++        StringBuilder hex = new StringBuilder();
++        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
++            int n = b & 255;
++            if (n < 16) hex.append('0');
++            hex.append(Integer.toHexString(n));
++        }
++        if (!matches(owner, hex.toString())) return downstream;
++        return new ClassAdapter(downstream) {
++            private int methods, corrections, draws, clips;
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (!"a".equals(name) || !GLYPH.equals(desc)) return target;
++                methods++;
++                return new MethodAdapter(target) {
++                    private int lastOpcode = -1;
++                    public void visitInsn(int opcode) {
++                        lastOpcode = opcode;
++                        super.visitInsn(opcode);
++                    }
++                    public void visitVarInsn(int opcode, int var) {
++                        // Exact fingerprint plus structural check: the sole ILOAD 6
++                        // loads the anchor immediately before Graphics.drawImage.
++                        if (opcode == ILOAD && var == 6) {
++                            if (lastOpcode != ISUB || clips != 1 || draws != 0 || corrections != 0)
++                                throw new IllegalStateException("Unexpected T2T glyph anchor sequence");
++                            super.visitInsn(ICONST_1);
++                            super.visitInsn(IADD);
++                            corrections++;
++                        }
++                        lastOpcode = opcode;
++                        super.visitVarInsn(opcode, var);
++                    }
++                    public void visitMethodInsn(int opcode, String callee, String name, String desc) {
++                        if (opcode == INVOKEVIRTUAL && "javax/microedition/lcdui/Graphics".equals(callee)) {
++                            if ("setClip".equals(name) && "(IIII)V".equals(desc)) clips++;
++                            if ("drawImage".equals(name) && "(Ljavax/microedition/lcdui/Image;III)V".equals(desc)) {
++                                if (lastOpcode != ILOAD || corrections != 1)
++                                    throw new IllegalStateException("Unexpected T2T glyph draw sequence");
++                                draws++;
++                            }
++                        }
++                        lastOpcode = opcode;
++                        super.visitMethodInsn(opcode, callee, name, desc);
++                    }
++                    public void visitMaxs(int stack, int locals) {
++                        super.visitMaxs(stack + 1, locals);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (methods != 1 || corrections != 1 || draws != 1 || clips != 1)
++                    throw new IllegalStateException("Unexpected T2T glyph renderer layout");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied T2T issue #48 bitmap font alignment fix");
++            }
++        };
++    }
++}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fea6519283
+index 0000000000000000000000000000000000000000..e246c2e63e7fed70cb9bdfff0afe2d36a2766ed9
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,160 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1743,11 +1833,12 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +import org.objectweb.asm.Label;
 +import org.objectweb.asm.Opcodes;
 +
-+/** Issue #42: verified T2T scheduling changes from clean diagnostics G and H. */
++/** Verified T2T scheduling changes for issues #42, #44 and #48. */
 +final class T2TSchedulingCompat implements Opcodes {
 +    private static final String SLEEP = "pop42$sleep";
 +
-+    // 0 = unchanged; 1 = frame yield; 2 = serial callback; 10/100 = audio idle delay in ms.
++    // 0 = unchanged; 1 = #42 frame yield; 2 = serial callback;
++    // 3 = #44/#48 frame yield; 4 = #44 audio yield; 10/100 = audio idle delay in ms.
 +    private static int mode(String owner, String hash) {
 +        if ("h".equals(owner) && "05acd2da598413889a93fd8f58eb104b4282f53d73f481a03983d09027dc9d88".equals(hash)) return 100;
 +        if ("g".equals(owner) && "33e3de401e826d92b8e556faedebc82bea1cdd1978ac46b57cb5e89a3d816b55".equals(hash)) return 10;
@@ -1764,12 +1855,15 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +        if ("c".equals(owner) && "e648a9a017d8039e9931c772677d59ce71a6e39c29e7f670ff6d3cf2ffcd4158".equals(hash)) return 1;
 +        if ("d".equals(owner) && "63ce0820097cef9449151e86b6cf866c23c4acdd9112aab7eb515eef80c8a9ad".equals(hash)) return 1;
 +        if ("d".equals(owner) && "79b34fa4eba287d9c79aad197b5e85f1696a4386820f2882e551cfeeab1d1f7b".equals(hash)) return 2;
++        if ("f".equals(owner) && "30cb7ca02bd90a397699f3bfea2af24373f3f88b162fee27e8cba48209a14152".equals(hash)) return 4;
++        if ("b".equals(owner) && "4cc6e94ebf655aa1c311bc8693540110cc07f68e6d3e81a63f864e39b27605c6".equals(hash)) return 3;
++        if ("d".equals(owner) && "9aae63cdfde1eae6535da5d961f4d04190784421ca742b8f93f330f29ae5a626".equals(hash)) return 3;
 +        return 0;
 +    }
 +
 +    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
 +        final String owner = reader.getClassName();
-+        if (!("c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "g".equals(owner) || "h".equals(owner))) return downstream;
++        if (!("b".equals(owner) || "f".equals(owner) || "c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "g".equals(owner) || "h".equals(owner))) return downstream;
 +        StringBuilder hex = new StringBuilder();
 +        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
 +            int n = b & 255;
@@ -1778,13 +1872,14 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +        }
 +        final int mode = mode(owner, hex.toString());
 +        if (mode == 0) return downstream;
++        final String sleepName = (mode == 3 || mode == 4) ? "pop48$sleep" : SLEEP;
 +        return new ClassAdapter(downstream) {
 +            private int runs, yields, serials, idleConstants, sleeps, exits, backEdges, initializations;
 +
 +            public MethodVisitor visitMethod(int access, String name, String desc,
 +                    String signature, String[] exceptions) {
 +                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
-+                if (SLEEP.equals(name)) throw new IllegalStateException("Unexpected existing T2T helper");
++                if (sleepName.equals(name)) throw new IllegalStateException("Unexpected existing T2T helper");
 +                if (!"run".equals(name) || !"()V".equals(desc)) return target;
 +                runs++;
 +                return new MethodAdapter(target) {
@@ -1814,13 +1909,13 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +                                "callSerially".equals(name) && "(Ljava/lang/Runnable;)V".equals(desc)) {
 +                            serials++;
 +                            super.visitInsn(LCONST_1);
-+                            super.visitMethodInsn(INVOKESTATIC, owner, SLEEP, "(J)V");
++                            super.visitMethodInsn(INVOKESTATIC, owner, sleepName, "(J)V");
 +                        }
 +                        if (opcode == INVOKESTATIC && "java/lang/Thread".equals(callee)) {
-+                            if (mode == 1 && "yield".equals(name) && "()V".equals(desc)) {
++                            if ((mode == 1 || mode == 3 || mode == 4) && "yield".equals(name) && "()V".equals(desc)) {
 +                                yields++;
 +                                super.visitInsn(LCONST_1);
-+                                super.visitMethodInsn(INVOKESTATIC, owner, SLEEP, "(J)V");
++                                super.visitMethodInsn(INVOKESTATIC, owner, sleepName, "(J)V");
 +                                return;
 +                            }
 +                            if (mode >= 10 && "sleep".equals(name) && "(J)V".equals(desc)) {
@@ -1845,7 +1940,7 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +                            super.visitVarInsn(ILOAD, 4);
 +                            super.visitJumpInsn(IFEQ, skip);
 +                            super.visitLdcInsn(Long.valueOf(mode));
-+                            super.visitMethodInsn(INVOKESTATIC, owner, SLEEP, "(J)V");
++                            super.visitMethodInsn(INVOKESTATIC, owner, sleepName, "(J)V");
 +                            super.visitLabel(skip);
 +                        }
 +                        super.visitJumpInsn(opcode, label);
@@ -1857,10 +1952,10 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +                };
 +            }
 +            public void visitEnd() {
-+                if (runs != 1 || (mode == 1 ? yields != 1 : mode == 2 ? serials != 1 :
++                if (runs != 1 || ((mode == 1 || mode == 3) ? yields != 1 : mode == 4 ? yields != 2 : mode == 2 ? serials != 1 :
 +                        idleConstants != 1 || sleeps != 1 || exits != 2 || backEdges != 1 || initializations != 1))
-+                    throw new IllegalStateException("Unexpected T2T #42 bytecode layout");
-+                MethodVisitor m = super.visitMethod(ACC_PRIVATE | ACC_STATIC, SLEEP, "(J)V", null, null);
++                    throw new IllegalStateException("Unexpected T2T scheduling bytecode layout");
++                MethodVisitor m = super.visitMethod(ACC_PRIVATE | ACC_STATIC, sleepName, "(J)V", null, null);
 +                Label start = new Label(), end = new Label(), handler = new Label(), done = new Label();
 +                m.visitCode();
 +                m.visitTryCatchBlock(start, end, handler, "java/lang/InterruptedException");
@@ -1876,6 +1971,11 @@ index 0000000000000000000000000000000000000000..575a6870a44502bef735327258ff77fe
 +                m.visitMaxs(2, 2);
 +                m.visitEnd();
 +                super.visitEnd();
++                if (mode == 3 || mode == 4) {
++                    System.out.println("[POP-COMPAT] Applied T2T issues #44/#48 " +
++                        (mode == 3 ? "frame polling fix" : "audio polling fix"));
++                    return;
++                }
 +                System.out.println("[POP-COMPAT] Applied T2T issue #42 " +
 +                    (mode == 1 ? "frame polling fix" : mode == 2 ? "serial callback pacing fix" : "audio queue lock fix (" + mode + " ms)"));
 +            }
