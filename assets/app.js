@@ -97,7 +97,8 @@
       state.activeFamily = button.dataset.family;
       render();
     });
-    $('family-back').addEventListener('click', () => {state.activeFamily = null; render();});
+    // Returning to the version overview must not carry hidden edition filters.
+    $('family-back').addEventListener('click', () => {state.activeFamily = null; resetFilters();});
     fillSelect('filter-resolution', [...new Set(data.builds.map(b => b.resolution).filter(Boolean))].sort((a,b) => {
       const [aw, ah] = a.split('x').map(Number), [bw, bh] = b.split('x').map(Number);
       return (aw*ah)-(bw*bh);
