@@ -4,29 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#101416">
+  <meta name="theme-color" content="#050b10">
   <meta name="description" content="Game-specific Prince of Persia Java ME catalogue, SHA-256-verified JAR metadata and browser emulation.">
   <title>PoP Mobile · JAR Catalogue</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=ww-families-1">
+  <link rel="icon" type="image/png" href="https://speedrun.com/static/theme/mwzg4n8y/favicon.png?v=0697428">
+  <link rel="stylesheet" href="assets/site.css?v=popruns-1">
+  <!-- Shared with the rest of PoPRuns: theme tokens, then this site's mapping of them, then navbar and footer styles. -->
+  <link rel="stylesheet" href="https://popruns.github.io/static/theme.css">
+  <link rel="stylesheet" href="assets/popruns-theme.css?v=popruns-12">
+  <link rel="stylesheet" href="https://popruns.github.io/static/components.css">
+  <script defer src="https://popruns.github.io/static/js/navbar.js"></script>
+  <script defer src="https://popruns.github.io/static/js/footer.js"></script>
   <script defer src="assets/jar-library.js?v=jar-gate-2"></script>
   <script defer src="assets/app.js?v=issue34-reset-search-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to catalogue</a>
   <div class="grain" aria-hidden="true"></div>
-  <header class="site-header compact-header">
-    <div class="header-inner compact-header-inner">
-      <a class="site-title" href="index.html">Prince of Persia · Java Mobile Game Archive</a>
-      <h1 id="game-title" class="current-game-title" aria-live="polite">Loading collection…</h1>
-      <nav class="compact-header-nav" aria-label="Site navigation">
-        <a href="https://github.com/PoPRuns/pop-mobile-browser" target="_blank" rel="noopener noreferrer">Source code</a>
-      </nav>
-    </div>
-  </header>
+  <popruns-navbar tagline="Java Mobile Archive">
+    <a class="nav-link" href="index.html" title="All Prince of Persia games"><i class="fa fa-table-cells-large"></i><span class="nav-link-text">All games</span></a>
+    <a class="nav-link" href="https://github.com/PoPRuns/pop-mobile-browser" target="_blank" rel="noopener noreferrer" title="Source code on GitHub"><i class="fa fa-code-branch"></i><span class="nav-link-text">Source code</span></a>
+  </popruns-navbar>
 
   <main id="top">
     <section class="catalogue-section page-width" id="catalogue" aria-label="JAR catalogue">
+      <div class="catalogue-heading">
+        <a class="archive-link" href="index.html">Prince of Persia · Java Mobile Game Archive</a>
+        <h1 id="game-title" class="current-game-title" aria-live="polite">Loading collection…</h1>
+      </div>
       <div class="workspace">
         <aside class="filters" aria-label="Catalogue filters">
           <div class="filters-title"><h3>Refine your view</h3><button type="button" id="clear-filters" class="text-button">Clear all</button></div>
@@ -49,7 +54,9 @@
     <section class="related-files-section page-width" id="related-files-container" hidden><details><summary>Related non-JAR files in the workbook <span id="related-files-count"></span></summary><div id="related-files-list"></div></details></section>
 
   </main>
-  <footer class="site-footer"><div class="footer-inner"><span class="footer-disclaimer">NOT AFFILIATED WITH UBISOFT OR GAMELOFT</span><div class="footer-credits"><span><a href="https://cheerpj.com/" target="_blank" rel="noopener noreferrer">Built with CheerpJ</a> · <a href="https://github.com/zb3/freej2me-web" target="_blank" rel="noopener noreferrer">freej2me-web</a> · <a href="THIRD_PARTY_NOTICES.md">Licenses &amp; credits</a></span><a href="https://github.com/PoPRuns/pop-mobile-browser/issues/new?template=site-bug.md" target="_blank" rel="noopener noreferrer">Report a site issue ↗</a></div></div></footer>
+  <popruns-footer>
+    <div slot="extra" class="footer-extra"><span class="footer-disclaimer">NOT AFFILIATED WITH UBISOFT OR GAMELOFT</span><div class="footer-credits"><span><a href="https://cheerpj.com/" target="_blank" rel="noopener noreferrer">Built with CheerpJ</a> · <a href="https://github.com/zb3/freej2me-web" target="_blank" rel="noopener noreferrer">freej2me-web</a> · <a href="THIRD_PARTY_NOTICES.md">Licenses &amp; credits</a></span><a href="https://github.com/PoPRuns/pop-mobile-browser/issues/new?template=site-bug.md" target="_blank" rel="noopener noreferrer">Report a site issue ↗</a></div></div>
+  </popruns-footer>
 
   <div class="modal-backdrop" id="play-modal" hidden>
     <section class="play-dialog" role="dialog" aria-modal="true" aria-labelledby="play-heading" tabindex="-1"><div class="modal-header"><div><h2 id="play-heading">Play JAR</h2></div><button class="icon-button" id="close-play" type="button" aria-label="Close player">✕</button></div><div class="player-content">

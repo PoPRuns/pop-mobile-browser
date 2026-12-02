@@ -31,6 +31,7 @@ python3 server.py --jar-dir '/PATH/TO/YOUR/JAR collection'
 
 - `index.html`, `assets/home.*`: game selection gallery
 - `catalogue.html`, `assets/app.js`, `assets/site.css`: build catalogue and player controls
+- `assets/popruns-theme.css`: maps this site's colours and fonts onto the shared [PoPRuns](https://popruns.github.io/) theme (see below)
 - `assets/jar-library.js`, `sw-jar.js`: SHA-256 verification, browser caching, and byte-range handling
 - `data/catalogue.json`: game/build metadata and experimental gameplay groups
 - `server.py`: optional local preview and verified local-JAR serving
@@ -42,6 +43,12 @@ python3 server.py --jar-dir '/PATH/TO/YOUR/JAR collection'
 - `docs/EMULATOR_SOURCE.md`: emulator source, dependency versions, build provenance, and MIDI details
 
 The original JAR-inspection and gameplay-fingerprinting research utilities are intentionally not part of this slim website repository.
+
+## Shared PoPRuns header and footer
+
+The navbar, footer and colour theme come from the main [PoPRuns site](https://github.com/PoPRuns/popruns.github.io) (`static/theme.css`, `static/components.css`, `static/js/navbar.js` and `static/js/footer.js`), loaded from `https://popruns.github.io/static/`. A change there reaches this site without a deployment here. This site adds its own credits to the footer through `slot="extra"`, and `assets/popruns-theme.css` maps its colours and fonts onto the shared theme.
+
+The pages need a network connection even in a local preview for this reason. The navbar and footer links point to the main site wherever this site is served from.
 
 ## Update the site's data
 
