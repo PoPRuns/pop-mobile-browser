@@ -27,7 +27,7 @@ def build_site(output: Path):
         shutil.rmtree(output)
     output.mkdir(parents=True)
 
-    for rel in ('index.html', 'catalogue.html', 'sw-jar.js',
+    for rel in ('index.html', 'catalogue.html', '404.html', 'sw-jar.js',
                 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'README.md'):
         shutil.copy2(ROOT / rel, output / rel)
     # Documentation lives in Git; it is not needed in the deployed website.

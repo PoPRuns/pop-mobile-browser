@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found - PoP Mobile</title>
+    <link rel="icon" type="image/png" href="https://speedrun.com/static/theme/mwzg4n8y/favicon.png?v=0697428">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- This page is served for any missing address at any depth, so every address here is absolute -->
+    <link rel="stylesheet" href="https://popruns.github.io/static/theme.css">
+    <link rel="stylesheet" href="https://popruns.github.io/static/components.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        main {
+            display: flex;
+            flex: 1 0 auto;
+        }
+
+        .error-404-image {
+            background-image: url('https://popruns.github.io/static/images/404.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            flex: 1;
+            min-height: min(50vw, 50vh);
+        }
+    </style>
+    <script src="https://popruns.github.io/static/js/navbar.js" defer></script>
+    <script src="https://popruns.github.io/static/js/footer.js" defer></script>
+</head>
+
+<body>
+    <popruns-navbar tagline="Java Mobile Archive">
+        <a href="/pop-mobile-browser/" class="nav-link" title="Back to the Java Mobile Archive">
+            <i class="fa fa-mobile-screen"></i>
+            <span class="nav-link-text">Mobile Archive</span>
+        </a>
+    </popruns-navbar>
+    <main>
+        <div class="error-404-image" role="img" aria-label="404: page not found"></div>
+    </main>
+</body>
+
+</html>

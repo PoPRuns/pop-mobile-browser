@@ -43,6 +43,15 @@ class SharedShellTests(unittest.TestCase):
         self.assertRegex(css, r'\.modal-backdrop\s*\{[^}]*z-index:\s*1[1-9]\d\d')
         self.assertRegex(css, r'\.toast\s*\{\s*z-index:\s*1[1-9]\d\d')
 
+    def test_404_page_is_shared_styled_and_published(self):
+        html = (ROOT / '404.html').read_text(encoding='utf-8')
+        for shared in ('theme.css', 'components.css', 'js/navbar.js', 'js/footer.js', 'images/404.png'):
+            self.assertIn(SHARED + shared, html)
+        self.assertIn('<popruns-navbar tagline="Java Mobile Archive">', html)
+        # It is served for missing addresses at any depth, so it must not use relative addresses.
+        self.assertIsNone(re.search(r'(?:href|src)="(?!https?://|/)', html))
+        self.assertIn("'404.html'", (ROOT / 'tools/build_pages.py').read_text(encoding='utf-8'))
+
     def test_no_fonts_are_requested_from_google(self):
         for name in ('home.css', 'site.css', 'popruns-theme.css'):
             self.assertNotIn('fonts.googleapis.com', (ROOT / 'assets' / name).read_text(encoding='utf-8'))
