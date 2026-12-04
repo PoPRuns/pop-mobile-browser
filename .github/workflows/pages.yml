@@ -9,6 +9,7 @@ on:
       - '.github/workflows/pages.yml'
       - 'index.html'
       - 'catalogue.html'
+      - 'identify.html'
       - 'sw-jar.js'
       - 'assets/**'
       - 'data/**'
@@ -55,6 +56,7 @@ jobs:
         run: |
           node tests/test_jar_library.cjs
           node tests/test_pages_sw.cjs
+          node tests/test_identify.cjs
 
       - name: Generate static site and emulator adapter
         run: python3 tools/build_pages.py
@@ -63,6 +65,7 @@ jobs:
         run: |
           test ! -e '_site/PoP JAR Database 2026'
           test -f '_site/index.html'
+          test -f '_site/identify.html'
           test -f '_site/emulator/freej2me-web.jar'
           test -f '_site/.nojekyll'
           ! find _site/emulator/jar -type f -iname '*.jar' 2>/dev/null | grep -q .

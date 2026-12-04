@@ -518,8 +518,8 @@ class AppHandler(BaseHTTPRequestHandler):
             return self.serve_file(ROOT, 'sw-jar.js', head)
         if path == '/' or path == '/index.html':
             return self.serve_file(ROOT, 'index.html', head)
-        if path == '/catalogue.html':
-            return self.serve_file(ROOT, 'catalogue.html', head)
+        if path in ('/catalogue.html', '/identify.html'):
+            return self.serve_file(ROOT, path.lstrip('/'), head)
         if path in ('/THIRD_PARTY_NOTICES.md', '/LICENSE', '/README.md'):
             return self.serve_file(ROOT, path.lstrip('/'), head)
         if path.startswith('/assets/'):

@@ -53,6 +53,22 @@ class LocalServerTests(unittest.TestCase):
         with urllib.request.urlopen(self.url + '/LICENSE') as r:
             self.assertIn(b'GNU GENERAL PUBLIC LICENSE', r.read())
 
+    def test_identifier_route(self):
+        for path in ('/identify.html', '/identify.html?utm_source=chatgpt.com'):
+            with urllib.request.urlopen(self.url + path) as response:
+                self.assertEqual(response.status, 200)
+                html = response.read().decode('utf-8')
+                self.assertIn('id="jar-picker"', html)
+                self.assertIn('content="noindex, nofollow"', html)
+                self.assertNotIn('src="https://', html)
+                self.assertNotIn('rel="stylesheet" href="https://', html)
+        for path in ('/', '/catalogue.html'):
+            with urllib.request.urlopen(self.url + path) as response:
+                self.assertNotIn(b'href="identify.html"', response.read())
+        for path in ('/assets/identify.js', '/assets/identify.css'):
+            with urllib.request.urlopen(self.url + path) as response:
+                self.assertEqual(response.status, 200)
+
     def test_range_and_head(self):
         req = urllib.request.Request(self.url + '/assets/app.js', headers={'Range': 'bytes=0-3'})
         with urllib.request.urlopen(req) as r:

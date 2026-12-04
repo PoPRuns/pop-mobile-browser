@@ -15,6 +15,9 @@ class PagesBuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             site = build_site(Path(temp) / 'pop-mobile-browser')
             self.assertTrue((site / 'index.html').is_file())
+            self.assertTrue((site / 'identify.html').is_file())
+            self.assertTrue((site / 'assets/identify.js').is_file())
+            self.assertTrue((site / 'assets/identify.css').is_file())
             self.assertTrue((site / '.nojekyll').exists())
             self.assertTrue((site / 'sw-jar.js').exists())
             self.assertTrue((site / 'emulator/freej2me-web.jar').is_file())
@@ -42,5 +45,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('src/main.js?v=queued-paint-1', (site / 'emulator/run.html').read_text())
             for html_name in ('index.html','catalogue.html'):
                 self.assertIn('Built with CheerpJ', (site / html_name).read_text())
+                self.assertNotIn('href="identify.html"', (site / html_name).read_text())
+            self.assertIn('content="noindex, nofollow"', (site / 'identify.html').read_text())
 
 if __name__ == '__main__': unittest.main()

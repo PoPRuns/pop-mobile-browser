@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050b10">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Identify your Prince of Persia Java ME JAR and find the correct run category.">
+  <title>PoP Mobile · Identify your JAR</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css?v=issue46-1">
+  <link rel="stylesheet" href="assets/identify.css?v=6">
+  <script defer src="assets/identify.js?v=6"></script>
+</head>
+<body class="identify-body">
+  <a class="skip-link" href="#identify">Skip to JAR identification</a>
+  <main class="page-width identify-page" id="identify">
+    <a class="archive-link" href="index.html">Prince of Persia · Java Mobile Game Archive</a>
+    <h1 class="current-game-title">Identify your JAR</h1>
+    <p class="identify-intro">Find what subcategory your game belongs to before submitting a run.</p>
+    <section class="identify-panel" aria-labelledby="file-heading">
+      <h2 id="file-heading">Select your game file</h2>
+      <div id="drop-zone" class="identify-drop">
+        <span class="identify-file-icon" aria-hidden="true">⇧</span>
+        <strong>Drag and drop your JAR here</strong>
+        <span>or select it from your device</span>
+        <input type="file" id="jar-picker" accept=".jar,application/java-archive,application/octet-stream" hidden>
+        <button type="button" class="identify-primary" id="choose-jar">Choose JAR file</button>
+      </div>
+      <p class="identify-note">The file is read and hashed in your browser. This tool does not upload, execute or save your JAR.</p>
+      <form id="hash-form" class="identify-hash-form">
+        <label for="hash-input">Already know the hash?</label>
+        <div class="identify-hash-row">
+          <input type="text" id="hash-input" placeholder="CRC32 or SHA-256" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required>
+          <button type="submit" class="identify-button">Look up hash</button>
+        </div>
+      </form>
+      <p id="identify-status" class="identify-status" role="status" aria-live="polite"></p>
+      <noscript>JavaScript is required to calculate and look up hashes.</noscript>
+    </section>
+    <section id="identify-results" aria-label="Identification results" aria-live="polite" hidden></section>
+  </main>
+  <footer class="identify-footer page-width">
+    <span>NOT AFFILIATED WITH UBISOFT OR GAMELOFT</span>
+    <a href="index.html">Game archive</a>
+    <a href="https://www.speedrun.com/pop_mobile">SRC leaderboards ↗</a>
+  </footer>
+</body>
+</html>
