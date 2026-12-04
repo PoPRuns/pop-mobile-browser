@@ -8,7 +8,7 @@
   <meta name="description" content="Game-specific Prince of Persia Java ME catalogue, SHA-256-verified JAR metadata and browser emulation.">
   <title>PoP Mobile · JAR Catalogue</title>
   <link rel="icon" type="image/png" href="https://speedrun.com/static/theme/mwzg4n8y/favicon.png?v=0697428">
-  <link rel="stylesheet" href="assets/site.css?v=popruns-1">
+  <link rel="stylesheet" href="assets/site.css?v=issue46-1">
   <!-- Shared with the rest of PoPRuns: theme tokens, then this site's mapping of them, then navbar and footer styles. -->
   <link rel="stylesheet" href="https://popruns.github.io/static/theme.css">
   <link rel="stylesheet" href="assets/popruns-theme.css?v=popruns-12">
@@ -16,7 +16,7 @@
   <script defer src="https://popruns.github.io/static/js/navbar.js"></script>
   <script defer src="https://popruns.github.io/static/js/footer.js"></script>
   <script defer src="assets/jar-library.js?v=jar-gate-2"></script>
-  <script defer src="assets/app.js?v=issue34-reset-search-1"></script>
+  <script defer src="assets/app.js?v=issue46-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to catalogue</a>
@@ -36,8 +36,10 @@
         <aside class="filters" aria-label="Catalogue filters">
           <div class="filters-title"><h3>Refine your view</h3><button type="button" id="clear-filters" class="text-button">Clear all</button></div>
           <div class="filter-block"><label for="filter-search">SEARCH THE RECORDS</label><div class="search-box"><span aria-hidden="true">⌕</span><input id="filter-search" type="search" placeholder="Group, build, hash, note…" autocomplete="off"></div></div>
+          <div class="filter-block" id="filter-campaign-wrap" hidden><label for="filter-campaign">CAMPAIGN LENGTH</label><select id="filter-campaign"><option value="">All campaign lengths</option></select></div>
           <div class="filter-block"><label for="filter-resolution">SCREEN RESOLUTION</label><select id="filter-resolution"><option value="">All display sizes</option></select></div>
           <div class="filter-block"><label for="filter-language">LANGUAGE</label><select id="filter-language"><option value="">All languages</option></select></div>
+          <div class="filter-block" id="filter-content-wrap" hidden><label for="filter-content">RESEARCH CONTENT CLUSTER</label><select id="filter-content"><option value="">All content clusters</option></select></div>
           <div class="filter-block filter-unplayable" id="filter-unplayable-wrap" hidden><label class="checkline" for="filter-unplayable"><input id="filter-unplayable" type="checkbox"> Show unplayable builds</label></div>
         </aside>
         <div class="results-area">

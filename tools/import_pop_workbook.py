@@ -50,7 +50,7 @@ T2T_PREVIEWS = {
     'T2T-G03': 'assets/previews/t2t-g03.png',
 }
 # Only these collections have reviewed gameplay families and preview images.
-# Letter-suffixed group IDs remain independent research subgroup IDs.
+# Legacy workbooks keep letter suffixes; migrated workbooks derive level-count subdivisions.
 FAMILY_CONFIG = {
     'Harem Adventures': (HAREM_FAMILY, 'HA-G', HAREM_PREVIEWS),
     'SoT': (SOT_FAMILY, 'SoT-G', SOT_PREVIEWS),
@@ -103,6 +103,31 @@ def classify_queued_paint(notes):
 def as_text(value):
     return '' if value is None else str(value).strip()
 
+CAMPAIGN_FIELDS = {
+    'legacyGroup': 'Legacy Gameplay Group',
+    'campaignLevels': 'Campaign Levels',
+    'campaignVariant': 'Campaign Variant',
+    'campaignStatus': 'Campaign Status',
+    'campaignVerification': 'Campaign Verification',
+    'campaignEvidence': 'Campaign Evidence',
+    'campaignContentBasis': 'Campaign Content Basis',
+    'campaignRuntimeResult': 'Campaign Runtime Result',
+    't2tCampaignLevels': 'T2T Campaign Levels',
+    't2tCampaignVariant': 'T2T Campaign Variant',
+    'campaignStoredMaps': 'Campaign Stored Maps',
+    'campaignLoaderEntries': 'Campaign Loader Entries',
+}
+CAMPAIGN_NUMBERS = {'campaignLevels', 't2tCampaignLevels', 'campaignStoredMaps', 'campaignLoaderEntries'}
+
+
+def campaign_number(text):
+    if not text:
+        return None
+    if not re.fullmatch(r'[1-9][0-9]*(?:\.0+)?', text):
+        raise ValueError(f'expected a positive whole number or blank, got {text!r}')
+    return int(text.split('.')[0])
+
+
 def convert(input_path, output):
     w=load_workbook(input_path, read_only=True, data_only=True)
     games=[]; builds=[]; groups=[]; families=[]; related_files=[]; hashes=set(); errors=[]
@@ -127,7 +152,8 @@ def convert(input_path, output):
           'archivePaths':'Archive paths','urls':'Internet Archive URLs','device':'Device(s)',
           'notesGeneral':'Notes (general)','notesGameplay':'Notes (gameplay)',
           'notesGameplay2':'Notes #2 (gameplay)','size':'Size (Bytes)',
-          'crc32':'CRC32','sha1':'SHA-1','sha256':'SHA-256'}
+          'crc32':'CRC32','sha1':'SHA-1','sha256':'SHA-256', **CAMPAIGN_FIELDS}
+        migrated = 'campaign levels' in headers
         def cell(row,field):
             idx=headers.get(col[field].lower())
             return as_text(row[idx]) if idx is not None and idx < len(row) else ''
@@ -165,6 +191,17 @@ def convert(input_path, output):
                 values['unclassified']=True
             elif not values['group']:
                 errors.append(f'{sheet_name}!A{sheet_row}: missing gameplay group'); continue
+            if migrated:
+                try:
+                    for field in CAMPAIGN_FIELDS:
+                        text = cell(row, field)
+                        values[field] = campaign_number(text) if field in CAMPAIGN_NUMBERS else text
+                except ValueError as error:
+                    errors.append(f'{sheet_name} row {sheet_row}: {error}'); continue
+                if not values['campaignStatus']:
+                    values['campaignStatus'] = 'Unknown'
+                if not values['campaignVerification']:
+                    values['campaignVerification'] = 'Unverified'
             values['phoneType'] = classify_device(values['device'])
             # Issue #42: verified Motorola key-code profile for this exact build.
             if sha == '3a914263e82ebec742e7bb031e7bac160623b94d31ba5e470dadfdb9d8fd2643':
@@ -184,6 +221,18 @@ def convert(input_path, output):
                     errors.append(f'{sheet_name}!A{sheet_row}: unrecognized gameplay family {values["group"]!r}'); continue
                 values['family'] = prefix + match.group(1)[-2:]
                 values['variant'] = (match.group(2) or '').lower()
+                if migrated:
+                    # Column A remains the stable main group; old subdivisions are archival.
+                    values['legacyGroup'] = values['legacyGroup'] or values['group']
+                    values['variant'] = str(values['campaignLevels'] or 'unknown')
+                    values['group'] = f"{values['family']}-{values['variant']}"
+            if migrated and not values.get('unclassified'):
+                main = values.get('family', values['group'])
+                values['mainGameplayGroup'] = main
+                suffix = str(values['campaignLevels'] or 'unknown')
+                if sheet_name == 'Classic + T2T':
+                    suffix += '+' + str(values['t2tCampaignLevels'] or 'unknown')
+                values['campaignClassification'] = f'{main}-{suffix}'
             game_builds.append(values); builds.append(values)
             if values['group']: gbuilds.setdefault(values['group'], []).append(values)
         for gid, records in gbuilds.items():
@@ -212,7 +261,7 @@ def convert(input_path, output):
     w.close()
     if errors: raise ValueError('\n'.join(errors[:100]))
     result={'schemaVersion':3,'source':input_path.name,
-            'notice':'Research classifications including experimental gameplay groups are reproduced from the supplied workbook. No JAR files are bundled.',
+            'notice':'Research classifications and provisional campaign counts are imported from the supplied workbook. No JAR files are bundled.',
             'games':games, 'collections':[c[0] for c in COLLECTIONS],
             'stats':{'builds':len(builds),'groups':sum(not g['unclassified'] for g in groups),'games':len(games),
                      'resolutions':len(set(b['resolution'] for b in builds if b['resolution'])),

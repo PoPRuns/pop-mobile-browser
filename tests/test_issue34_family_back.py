@@ -30,7 +30,9 @@ async function run(gameId) {
           assert.ok(handlers.has(type), `${id} must handle ${type}`);
           handlers.get(type)(event || {target: this});
         },
-        append() {}, replaceChildren() { this.innerHTML = ''; },
+        options: [],
+        append(option) { this.options.push(option); },
+        replaceChildren() { this.innerHTML = ''; this.options = []; },
         querySelector() { return null; }
       });
     }
@@ -61,15 +63,58 @@ async function run(gameId) {
   assert.equal(get('family-selection').hidden, true);
   assert.equal(get('empty-state').hidden, true);
 
-  const first = families[0];
+  // Check every edition, including the single-length HA and SoT editions.
+  for (const family of families) {
+    get('families').fire('click', {target: {closest() {return {dataset: {family: family.id}};}}});
+    const members = data.builds.filter(b => b.game === gameId && b.family === family.id);
+    const hasUnplayable = members.some(b => b.unplayable);
+    assert.equal(get('filter-unplayable-wrap').hidden, !hasUnplayable, `${family.id}: unplayable toggle visibility`);
+    get('filter-unplayable').checked = true;
+    get('filter-unplayable').fire('change');
+    assert.equal(get('filter-unplayable').checked, hasUnplayable, `${family.id}: hidden toggle must reset`);
+    assert.equal(get('result-count').textContent, `SHOWING ${members.length} JAR BUILDS`);
+    get('filter-search').value = 'unmatchable-unplayable-test';
+    get('filter-search').fire('input');
+    assert.equal(get('filter-unplayable-wrap').hidden, !hasUnplayable, `${family.id}: search must not change toggle visibility`);
+    assert.equal(get('result-count').textContent, 'SHOWING 0 JAR BUILDS');
+    const choices = new Set(members.map(b => b.campaignLevels ?? 'unknown'));
+    const hasChoice = choices.size > 1;
+    assert.equal(get('filter-campaign-wrap').hidden, !hasChoice, `${family.id}: sidebar visibility`);
+    if (!hasChoice) {
+      assert.deepEqual(get('filter-campaign').options.map(o => o.value), ['']);
+      assert.equal(get('filter-campaign').value, '');
+    }
+    get('family-back').fire('click');
+    assert.equal(get('filter-campaign-wrap').hidden, false, `${gameId}: restore overview filter`);
+    assert.equal(get('filter-unplayable-wrap').hidden, !data.builds.some(b => b.game === gameId && b.unplayable), `${gameId}: restore overview toggle visibility`);
+    assert.equal(get('filter-unplayable').checked, false);
+  }
+
+  // Exercise an edition with multiple lengths for the filter/reset checks.
+  const first = families.find(f => new Set(data.builds.filter(b => b.family === f.id).map(b => b.campaignLevels ?? 'unknown')).size > 1);
+  assert.ok(first);
   get('families').fire('click', {target: {closest() {return {dataset: {family: first.id}};}}});
   assert.equal(classes.has('family-overview-mode'), false);
   assert.equal(get('family-selection').hidden, false);
+
+  // Issue #46: the sidebar campaign dropdown constrains the selected family's build list.
+  const representative = data.builds.find(b => b.family === first.id && !b.unplayable && b.campaignLevels != null);
+  const level = String(representative.campaignLevels);
+  assert.ok(get('filter-campaign').options.some(o => o.value === level));
+  get('filter-campaign').value = level;
+  get('filter-campaign').fire('change');
+  const matching = data.builds.filter(b => b.family === first.id && !b.unplayable && String(b.campaignLevels) === level);
+  assert.equal(get('result-count').textContent, `SHOWING ${matching.length} JAR BUILDS`);
+  get('filter-content').value = representative.campaignVariant;
+  get('filter-content').fire('change');
+  assert.equal(get('result-count').textContent, `SHOWING ${matching.filter(b => b.campaignVariant === representative.campaignVariant).length} JAR BUILDS`);
 
   // Reproduce #34: a search inside the selected edition yields no builds.
   get('filter-search').value = 'unmatchable-issue34-string';
   get('filter-search').fire('input');
   assert.equal(get('result-count').textContent, 'SHOWING 0 JAR BUILDS');
+  assert.equal(get('filter-campaign-wrap').hidden, false, 'search must not hide campaign controls');
+  assert.equal(get('filter-campaign').value, level, 'search must preserve campaign selection');
   assert.equal(get('empty-state').hidden, false);
   // Also exercise settings hidden by the overview; they must not leak back.
   get('filter-resolution').value = '999x999';
@@ -84,6 +129,8 @@ async function run(gameId) {
   assert.equal(get('filter-resolution').value, '', 'resolution should reset on Back');
   assert.equal(get('filter-language').value, '', 'language should reset on Back');
   assert.equal(get('filter-unplayable').checked, false, 'unplayable toggle should reset');
+  assert.equal(get('filter-campaign').value, '');
+  assert.equal(get('filter-content').value, '');
   assert.equal(classes.has('family-overview-mode'), true);
   assert.equal(get('family-selection').hidden, true);
   assert.equal(get('families').hidden, false);

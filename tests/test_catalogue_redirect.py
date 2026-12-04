@@ -51,7 +51,8 @@ async function run(url, response = {ok:true, json:async()=>data}) {
     fetch:async path=>path==='data/catalogue.json'?response:{ok:false}});
   await new Promise(resolve=>setImmediate(resolve));
   return {redirects, count:get('result-count').textContent, workerCalls,
-    familyOverview:classes.has('family-overview-mode')};
+    familyOverview:classes.has('family-overview-mode'),
+    unplayableHidden:get('filter-unplayable-wrap').hidden};
 }
 (async()=>{
   for (const root of ['https://popruns.github.io/pop-mobile-browser/', 'http://localhost:8000/']) {
@@ -68,6 +69,7 @@ async function run(url, response = {ok:true, json:async()=>data}) {
       assert.equal(result.familyOverview,
         (data.families || []).some(f => f.game === game.id));
       assert.equal(result.workerCalls,1);
+      assert.equal(result.unplayableHidden, !data.builds.some(b => b.game === game.id && b.unplayable), game.id);
     }
     const defaultGame = await run(root+'catalogue.html');
     assert.equal(defaultGame.count,expectedCount(data.games.find(g => g.id === 'harem-adventures')));

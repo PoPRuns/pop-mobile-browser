@@ -87,8 +87,6 @@
     state.buildMap = new Map(data.builds.map(b => [b.id, b]));
     state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     state.activeFamily = null;
-    const flagged = data.builds.some(b => b.unplayable);
-    $('filter-unplayable-wrap').hidden = !flagged;
     $('filter-unplayable').checked = false;
     $('filter-unplayable').addEventListener('change', render);
     $('families').addEventListener('click', event => {
@@ -104,7 +102,8 @@
       return (aw*ah)-(bw*bh);
     }));
     fillSelect('filter-language', [...new Set(data.builds.map(b => b.language).filter(Boolean))].sort());
-    for (const id of ['filter-search', 'filter-resolution', 'filter-language']) {
+    $('filter-content-wrap').hidden = !data.builds.some(b => b.campaignVariant);
+    for (const id of ['filter-search', 'filter-resolution', 'filter-language', 'filter-campaign', 'filter-content']) {
       $(id).addEventListener(id === 'filter-search' ? 'input' : 'change', render);
     }
     $('clear-filters').addEventListener('click', resetFilters);
@@ -169,6 +168,8 @@
     $('filter-search').value = '';
     $('filter-resolution').value = '';
     $('filter-language').value = '';
+    $('filter-campaign').value = '';
+    $('filter-content').value = '';
     $('filter-unplayable').checked = false;
     render();
   }
@@ -177,6 +178,8 @@
     const q = $('filter-search').value.trim().toLocaleLowerCase();
     if ($('filter-resolution').value && b.resolution !== $('filter-resolution').value) return false;
     if ($('filter-language').value && b.language !== $('filter-language').value) return false;
+    if ($('filter-campaign')?.value && campaignKey(b) !== $('filter-campaign').value) return false;
+    if ($('filter-content')?.value && contentKey(b) !== $('filter-content').value) return false;
     if (!q) return true;
     // An exact checksum identifies a build, even if other builds' notes refer
     // to it (e.g. 'Same gameplay as CRC32: 4F113839'). Prioritize full hashes.
@@ -189,7 +192,7 @@
     }
     // Search this JAR's own fields, not aggregated group notes. A note about
     // one build must never make its entire gameplay family match a query.
-    const searchText = [b.group, b.name, b.displayTitle, b.vendor, b.version, b.language, b.resolution, b.device, b.oldFilename, b.sourceFilenames, b.sha256, b.sha1, b.crc32, b.notesGeneral, b.notesGameplay, b.notesGameplay2].join(' ').toLocaleLowerCase();
+    const searchText = [b.group, b.legacyGroup, b.campaignClassification, b.campaignVariant, b.t2tCampaignVariant, b.campaignStatus, b.campaignEvidence, b.name, b.displayTitle, b.vendor, b.version, b.language, b.resolution, b.device, b.oldFilename, b.sourceFilenames, b.sha256, b.sha1, b.crc32, b.notesGeneral, b.notesGameplay, b.notesGameplay2].join(' ').toLocaleLowerCase();
     return q.split(/\s+/).every(term => searchText.includes(term));
   }
   const FAMILY_LABELS = Object.freeze({
@@ -216,22 +219,78 @@
     'T2T-G02': 'assets/previews/t2t-g02.png',
     'T2T-G03': 'assets/previews/t2t-g03.png'
   });
+  function campaignKey(b) {
+    const primary = b.campaignLevels == null ? 'unknown' : String(b.campaignLevels);
+    return b.collection === 'Classic + T2T' ? primary + '+' + (b.t2tCampaignLevels ?? 'unknown') : primary;
+  }
+  function campaignLabel(key) {
+    const parts = key.split('+');
+    if (parts.length === 2) return `Classic: ${parts[0]} · T2T: ${parts[1]}`;
+    return key === 'unknown' ? 'Level count unknown' : `${key}-level campaign`;
+  }
+  function campaignDetailsLabel(b) {
+    const levels = n => n == null ? 'Unknown' : `${n} ${n === 1 ? 'level' : 'levels'}`;
+    if (b.unclassified) return 'Not classified';
+    if (b.collection === 'Classic + T2T') return `Classic: ${levels(b.campaignLevels)} · T2T: ${levels(b.t2tCampaignLevels)}`;
+    return levels(b.campaignLevels);
+  }
+  function contentKey(b) {
+    return b.collection === 'Classic + T2T'
+      ? `${b.campaignVariant || 'unknown'} / ${b.t2tCampaignVariant || 'unknown'}`
+      : b.campaignVariant || 'unknown';
+  }
+  function campaignCounts(members) {
+    const counts = new Map();
+    for (const b of members) {
+      if (!Object.hasOwn(b, 'campaignLevels')) continue;
+      const key = campaignKey(b);
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return [...counts].sort(([a],[b]) => a.localeCompare(b, undefined, {numeric:true}));
+  }
+  function refreshCampaignFilters(members) {
+    const counts = campaignCounts(members);
+    const setOptions = (id, entries, allLabel) => {
+      const el = $(id), previous = el.value;
+      el.replaceChildren();
+      const addOption = (key,label) => {const option = document.createElement('option'); option.value = key; option.textContent = label; el.append(option);};
+      addOption('', allLabel);
+      entries.forEach(([key,label]) => addOption(key,label));
+      el.value = '';
+      if (entries.some(([key]) => key === previous)) el.value = previous;
+    };
+    // Only offer campaign filtering where the current edition/collection has
+    // a real choice. Use its full membership, not the current search results,
+    // so the controls do not disappear while filtering.
+    const hasCampaignChoice = !state.data.game.ungrouped && counts.length > 1;
+    $('filter-campaign-wrap').hidden = !hasCampaignChoice;
+    setOptions('filter-campaign', hasCampaignChoice ? counts.map(([key]) => [key, campaignLabel(key)]) : [], 'All campaign lengths');
+    const clusters = [...new Set(members.filter(b => Object.hasOwn(b,'campaignLevels')).map(contentKey))].sort();
+    setOptions('filter-content', clusters.map(key => [key,key === 'unknown' ? 'Unknown cluster' : key]), 'All content clusters');
+  }
   function renderFamilyCard(family) {
     const members = state.data.builds.filter(b => b.family === family.id);
     const hidden = members.filter(b => b.unplayable).length;
     const image = FAMILY_IMAGES[family.id] || family.image;
+    const campaigns = campaignCounts(members);
     return `<button class="family-card" type="button" data-family="${escape(family.id)}"
       aria-label="Browse ${escape(FAMILY_LABELS[family.id] || family.id)}">
       ${image ? `<img src="${escape(image)}" alt="First-level screenshot for ${escape(FAMILY_LABELS[family.id] || family.id)}" loading="lazy">` : `<div class="family-image-placeholder" aria-hidden="true">◇</div>`}
       <span class="family-card-content">
       <strong>${escape(FAMILY_LABELS[family.id] || family.id)}</strong>
-      <span>${members.length} JAR builds${hidden ? ` · ${hidden} marked unplayable` : ''}</span></span>
+      <span>${members.length} JAR builds${hidden ? ` · ${hidden} marked unplayable` : ''}</span>${campaigns.length ? `<span class="family-campaign-summary">${campaigns.map(([key,count]) => `${escape(campaignLabel(key))} (${count})`).join(' · ')}</span>` : ''}</span>
     </button>`;
   }
   function render() {
     if (!state.data) return;
+    const members = state.activeFamily ? state.data.builds.filter(b => b.family === state.activeFamily) : state.data.builds;
+    // Scope the opt-in to the full edition, not the currently filtered results.
+    const hasUnplayable = members.some(b => b.unplayable);
+    $('filter-unplayable-wrap').hidden = !hasUnplayable;
+    if (!hasUnplayable) $('filter-unplayable').checked = false;
+    refreshCampaignFilters(members);
     const filteredBuilds = state.data.builds.filter(matchesBuild);
-    filteredBuilds.sort((a,b) => a.group.localeCompare(b.group));
+    filteredBuilds.sort((a,b) => a.group.localeCompare(b.group, undefined, {numeric:true}));
     const families = state.data.families || [];
     const hasFamilies = families.length > 0;
     const overviewMode = hasFamilies && !state.activeFamily;
@@ -267,7 +326,7 @@
     const available = isAvailable(b);
     const expanded = state.expandedBuilds.has(b.id);
     const detailsId = `build-details-${b.id}`;
-    return `<article class="jar-row"><div class="jar-summary"><div class="jar-core"><div class="jar-eyebrow">${b.unclassified?'NEEDS REVIEW':escape(b.group)} <span aria-hidden="true">/</span> ${escape(b.resolution||'Screen unknown')} <span aria-hidden="true">/</span> ${escape(b.language || 'Unknown language')}</div><h3 class="jar-title">${escape(b.name || 'Untitled MIDlet')}${b.unplayable ? ' <span class="unplayable-badge">Unplayable</span>' : ''}</h3><div class="jar-sub">${escape(b.vendor||'Unknown vendor')} · v${escape(b.version||'?')} · ${fmtBytes(b.size)}</div><div class="jar-sha"><span>SHA-256</span><code tabindex="0" aria-label="SHA-256 checksum: ${escape(b.sha256)}">${escape(b.sha256)}</code></div></div><div class="jar-actions"><button type="button" data-action="details" data-build="${escape(b.id)}" aria-expanded="${expanded}" aria-controls="${escape(detailsId)}">${expanded ? 'Hide details' : 'Details'}</button><button type="button" data-action="play" data-build="${escape(b.id)}" class="jar-go" ${available?'':'disabled title="No matching local JAR"'}>Play</button></div></div><div class="inline-build-details" id="${escape(detailsId)}" ${expanded ? '' : 'hidden'}>${expanded ? renderBuildDetails(b) : ''}</div></article>`;
+    return `<article class="jar-row"><div class="jar-summary"><div class="jar-core"><div class="jar-eyebrow">${b.unclassified?'NEEDS REVIEW':escape(b.group)} <span aria-hidden="true">/</span> ${escape(b.resolution||'Screen unknown')} <span aria-hidden="true">/</span> ${escape(b.language || 'Unknown language')}</div><h3 class="jar-title">${escape(b.name || 'Untitled MIDlet')}${b.unplayable ? ' <span class="unplayable-badge">Unplayable</span>' : ''}</h3><div class="jar-sub">${escape(b.vendor||'Unknown vendor')} · v${escape(b.version||'?')} · ${fmtBytes(b.size)}</div>${b.campaignStatus && !['No known issue','Unknown'].includes(b.campaignStatus) ? `<div class="campaign-warning">${escape(b.campaignStatus)}</div>` : ''}<div class="jar-sha"><span>SHA-256</span><code tabindex="0" aria-label="SHA-256 checksum: ${escape(b.sha256)}">${escape(b.sha256)}</code></div></div><div class="jar-actions"><button type="button" data-action="details" data-build="${escape(b.id)}" aria-expanded="${expanded}" aria-controls="${escape(detailsId)}">${expanded ? 'Hide details' : 'Details'}</button><button type="button" data-action="play" data-build="${escape(b.id)}" class="jar-go" ${available?'':'disabled title="No matching local JAR"'}>Play</button></div></div><div class="inline-build-details" id="${escape(detailsId)}" ${expanded ? '' : 'hidden'}>${expanded ? renderBuildDetails(b) : ''}</div></article>`;
   }
   function handleResultAction(e) {
     const button = e.target.closest('button[data-action]'); if (!button) return;
@@ -301,9 +360,14 @@
     // Issue-report links identify the precise JAR, not the first member of its group.
     const sha = new URLSearchParams(location.search).get('sha256')?.toLowerCase();
     const match = /^#group\/([A-Za-z0-9_+.-]+)$/.exec(location.hash);
-    const id = state.buildMap.has(sha) ? sha : (match && state.groupMap.get(match[1])?.buildIds[0]);
+    const id = state.buildMap.has(sha) ? sha : (match && (state.groupMap.get(match[1])?.buildIds[0] || state.data.builds.find(b => b.legacyGroup === match[1] || b.mainGameplayGroup === match[1] || b.campaignClassification === match[1])?.id));
     if (id) {
       const build = state.buildMap.get(id);
+      $('filter-search').value = '';
+      $('filter-resolution').value = '';
+      $('filter-language').value = '';
+      $('filter-campaign').value = '';
+      $('filter-content').value = '';
       if (build?.unplayable) $('filter-unplayable').checked = true;
       if (build?.family && state.data.families?.length) state.activeFamily = build.family;
       render();
@@ -335,6 +399,14 @@
       ['Applet version', b.version], ['In-game version', b.aboutVersion],
       ['In-game author', b.aboutAuthor], ['File size', fmtBytes(b.size)]
     ];
+    if (Object.hasOwn(b, 'campaignLevels')) {
+      fields.push(['Campaign length', campaignDetailsLabel(b)],
+        ['Campaign variant', b.campaignVariant], ['Verification', b.campaignVerification],
+        ['Campaign status', b.campaignStatus], ['Content comparison', b.campaignContentBasis],
+        ['Legacy group', b.legacyGroup], ['Stored maps', b.campaignStoredMaps],
+        ['Loader entries', b.campaignLoaderEntries]);
+      if (b.t2tCampaignVariant) fields.push(['T2T content cluster', b.t2tCampaignVariant]);
+    }
     return `<div class="meta-grid">${fields.map(([k,v]) => `<div class="meta-field"><span>${escape(k.toUpperCase())}</span><strong>${escape(v || 'Not recorded')}</strong></div>`).join('')}</div>
       <div class="hash-fields">${[['CRC32',b.crc32],['SHA-1',b.sha1],['SHA-256',b.sha256]].map(([k,v]) => `<div class="hash-row"><span class="hash-label">${k}</span><code tabindex="0" aria-label="${k} checksum: ${escape(v || 'Not recorded')}">${escape(v || 'Not recorded')}</code>${v ? `<button type="button" data-action="copy" data-copy="${escape(v)}" aria-label="Copy ${k}">Copy</button>` : ''}</div>`).join('')}</div>`;
   }
