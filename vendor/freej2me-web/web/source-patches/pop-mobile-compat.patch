@@ -632,7 +632,7 @@ index 0000000000000000000000000000000000000000..c7d29d6eb01ed53caad803a55fa37212
 +    }
 +}
 diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
-index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..2a2d50fe4799a202f6068ff4f6e24f4a7840aea2 100644
+index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..8a31f3697852c1439e2ab65ce13268e43fdda1de 100644
 --- a/src/org/recompile/mobile/MIDletLoader.java
 +++ b/src/org/recompile/mobile/MIDletLoader.java
 @@ -1,545 +1,545 @@
@@ -1689,7 +1689,7 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..2a2d50fe4799a202f6068ff4f6e24f4a
 +		ClassWriter writer = new ClassWriter(0);
 +		ClassVisitor visitor = new ASMVisitor(writer);
 +		reader.accept(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), reader), ClassReader.SKIP_DEBUG);
-+		return writer.toByteArray();
++		return SiemensHACompat.apply(writer.toByteArray(), reader);
 +	}
 +
 +	private class ASMVisitor extends ClassAdapter {
@@ -2191,4 +2191,63 @@ index 0000000000000000000000000000000000000000..a8685aaa46783610cd993b83ef0fc8af
 +        System.out.println("[POP-COMPAT] Applied Warrior Within issue #" + (issue26 ? "26" : issue22 ? "22" : issue21 ? "21" : "17") + " single-byte text decoding fix");
 +        return result;
 +    }
++}
+diff --git a/src/org/recompile/mobile/SiemensHACompat.java b/src/org/recompile/mobile/SiemensHACompat.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ec8fba1e61caa01e41fd7fc768424e1ed56348b
+--- /dev/null
++++ b/src/org/recompile/mobile/SiemensHACompat.java
+@@ -0,0 +1,53 @@
++package org.recompile.mobile;
++import java.security.MessageDigest;
++import org.objectweb.asm.*;
++import org.objectweb.asm.tree.*;
++/** Fingerprint-specific Siemens Harem Adventures fixes for issues #68 and #69. */
++public final class SiemensHACompat implements Opcodes {
++ private static final String OWNER="org/recompile/mobile/SiemensHACompat";
++ private static String hash(byte[] bytes) throws Exception {
++  StringBuilder s=new StringBuilder(); for(byte b:MessageDigest.getInstance("SHA-256").digest(bytes)){int n=b&255;if(n<16)s.append('0');s.append(Integer.toHexString(n));}return s.toString();
++ }
++ private static String startupField(String h) {
++  if (h.equals("c7a1640a7f7f1227a750f053347e05106ec1220f261c0849ecce4ec4d8572a7e")) return "void";
++  if (h.equals("7fef19d8704592cd8c52ad3b96913fe12723bca2da90cd3e05c625160ae439d2")) return "b";
++  if (h.equals("98819ce7ffbad34fa1f5a2ca32af7253538d8ebc10f4e4ba72e20fb4789050a1")||h.equals("a97f11ea8da743cf4036633dcc7a4f0f24c18d6cbf5593ee4aa69d91da629158")) return "null";
++  return null;
++ }
++ private static boolean frameFix(String h) {
++  return h.equals("c7a1640a7f7f1227a750f053347e05106ec1220f261c0849ecce4ec4d8572a7e")
++   || h.equals("7fef19d8704592cd8c52ad3b96913fe12723bca2da90cd3e05c625160ae439d2")
++   || h.equals("fb9691cff00de832934c19176e7145f5bdb0a22e6e900d900cc0ad817b6dae73")
++   || h.equals("9d8e3b46f471d7f80966e47add184c06e9ec89bbc2ea19f6324e1495714ae94a");
++ }
++ public static void frameSleep(){try{Thread.sleep(1L);}catch(InterruptedException e){Thread.currentThread().interrupt();}}
++ public static byte[] apply(byte[] bytes,ClassReader original){
++  // Avoid hashing every unrelated game class.
++  String name=original.getClassName();if(!name.equals("Prince_C55/k")&&!name.equals("Prince_M50/n")&&!name.equals("Prince_M50/k"))return bytes;
++  try{
++   String h=hash(original.b);String fix=startupField(h);boolean frame=frameFix(h);if(fix==null&&!frame)return bytes;
++   ClassNode c=new ClassNode();new ClassReader(bytes).accept(c,0);int starts=0,frameSites=0;
++   for(Object mo:c.methods){MethodNode m=(MethodNode)mo;
++    if(frame&&m.name.equals("run")&&m.desc.equals("()V")){
++     for(AbstractInsnNode ins:m.instructions.toArray())if(ins.getOpcode()==IFLE&&ins instanceof JumpInsnNode){
++      LabelNode target=((JumpInsnNode)ins).label;
++      if(m.instructions.indexOf(target)>=m.instructions.indexOf(ins))continue;
++      AbstractInsnNode call=target.getNext();while(call!=null&&call.getOpcode()<0)call=call.getNext();
++      if(call instanceof MethodInsnNode){MethodInsnNode a=(MethodInsnNode)call;
++       if(a.getOpcode()==INVOKESTATIC&&a.owner.equals("java/lang/System")&&a.name.equals("currentTimeMillis")&&a.desc.equals("()J")){
++        m.instructions.insertBefore(call,new MethodInsnNode(INVOKESTATIC,OWNER,"frameSleep","()V"));frameSites++;
++       }
++      }
++     }
++    }
++    if(fix==null)continue;
++    if(m.name.equals("<clinit>")&&m.desc.equals("()V"))for(AbstractInsnNode ins:m.instructions.toArray())if(ins.getOpcode()==RETURN){
++     InsnList p=new InsnList();p.add(new InsnNode(ICONST_M1));p.add(new FieldInsnNode(PUTSTATIC,c.name,fix,"I"));m.instructions.insertBefore(ins,p);starts++;
++    }
++   }
++   if((frame&&frameSites!=1)||(fix!=null&&starts!=1))throw new IllegalStateException("unexpected patch sites");
++   System.out.println("[PoP HA #68/#69] "+name+" startup="+(fix!=null)+" frameSleep="+frame);
++   ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);return w.toByteArray();
++  }catch(Exception e){throw new IllegalStateException("PoP Siemens HA patch failed for "+name,e);}
++ }
 +}

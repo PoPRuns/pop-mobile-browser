@@ -32,21 +32,15 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#42](https://github.com/PoPRuns/pop-mobile-browser/issues/42) | The Two Thrones | Fingerprint-specific audio queue lock, frame polling and serial callback scheduling fixes for 24 builds; Nokia softkey aliases for two mixed-mapping builds. A separate SHA-specific Motorola phone profile corrects one additional build. |
 | [#44](https://github.com/PoPRuns/pop-mobile-browser/issues/44) / [#48](https://github.com/PoPRuns/pop-mobile-browser/issues/48) | The Two Thrones | Fingerprint-specific bitmap font vertical alignment correction for eight builds; frame and audio polling fixes for three builds. |
 | [#50](https://github.com/PoPRuns/pop-mobile-browser/issues/50) | The Two Thrones | Add an interruption-safe 1 ms sleep at the verified `e.run()` audio polling loop header (CRC32 `337769D5`), leaving frame timing unchanged. |
+| [#68](https://github.com/PoPRuns/pop-mobile-browser/issues/68) / [#69](https://github.com/PoPRuns/pop-mobile-browser/issues/69) | Harem Adventures – Alternate Edition (Siemens C55/M50) | Initialize the pending menu-transition sentinel to -1 before first paint and add an interruption-safe 1 ms sleep inside the frame-deadline polling loop for six JARs (CRC32 `A791260A`, `6A1A60CE`, `94AD1927`, `B654CC46`, `9586EB5D`, `11103A1F`). Original 100 ms frame deadline retained. |
 
 All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs, frame interval targets and MIDI/media binaries remain unchanged. Precise timing equivalence has not been established.
 
 ## Rebuild the Java emulator
 
-All 18 previously separate source patches have been consolidated into
-[`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch).
-The cumulative patch preserves the Java source of the original ordered patch
-chain and includes subsequent compatibility fixes. The individual issue patches remain available in Git history; do not apply
-them in addition to the cumulative patch. The issue table above records the
-individual compatibility fixes.
+All 18 previously separate source patches have been consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). The cumulative patch preserves the Java source of the original ordered patch chain and includes subsequent compatibility fixes. The individual issue patches remain available in Git history; do not apply them in addition to the cumulative patch. The issue table above records the individual compatibility fixes.
 
-Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant.
-Run the following from the root of the PoP Mobile Browser repository (the clone
-will be created in a new sibling directory):
+Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
 
 ```sh
 SITE_ROOT="$(pwd)"
@@ -60,8 +54,7 @@ git apply "$PATCH"
 ant -Dant.build.javac.source=1.8
 ```
 
-To use the rebuilt Java emulator in a local site checkout, copy the resulting
-JAR (this replaces the vendored Java binary):
+To use the rebuilt Java emulator in a local site checkout, copy the resulting JAR (this replaces the vendored Java binary):
 
 ```sh
 cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
@@ -69,22 +62,17 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 The issue #50 binary update was built incrementally from the distributed JAR using the updated `T2TSchedulingCompat.java` source and `javac --release 8`; only that class and its nested classes were replaced. The full pinned-source Ant build remains the documented reproduction method.
 
-A local build may
-have a different archive hash, for example due to compiler or ZIP metadata. The
-published-binary fingerprint checks below still refer to the distributed JAR;
-replacing it for a new release requires the usual binary validation and release
-metadata updates. Rebuilding the Java component does not rebuild the media or
-MIDI WebAssembly modules.
+The issue #68/#69 binary update was built incrementally from the distributed issue #50 JAR with the new `SiemensHACompat.java` helper and the matching `MIDletLoader` instrumentation hook. The full pinned-source Ant build remains the documented reproduction method. No experimental GB4ME changes are included.
 
-The v0.1.0 corresponding-source archive, the cumulative patch and the current
-site adapter sources together constitute the corresponding source for the current
-release.
+A local build may have a different archive hash, for example due to compiler or ZIP metadata. The published-binary fingerprint checks below still refer to the distributed JAR; replacing it for a new release requires the usual binary validation and release metadata updates. Rebuilding the Java component does not rebuild the media or MIDI WebAssembly modules.
+
+The v0.1.0 corresponding-source archive, the cumulative patch and the current site adapter sources together constitute the corresponding source for the current release.
 
 ## Published binary fingerprints
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `fc32c3a9993952a88996f9ac257e4050b66662d0aabdf5d991a27baae870150c` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `580741c6490826e28da23921e9bbc16f5447bdd93a7c408066024bfdec479cb9` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
