@@ -6,10 +6,10 @@ DATA=json.loads((ROOT/'data/catalogue.json').read_text(encoding='utf8'))
 class FullCatalogueTests(unittest.TestCase):
  def test_game_and_build_counts(self):
   self.assertEqual(len(DATA['games']),9)
-  self.assertEqual(len(DATA['builds']),950)
-  self.assertEqual(len({b['sha256'] for b in DATA['builds']}),950)
+  self.assertEqual(len(DATA['builds']),944)
+  self.assertEqual(len({b['sha256'] for b in DATA['builds']}),944)
   self.assertEqual(sum(g['groups'] for g in DATA['games']), DATA['stats']['groups'])
-  self.assertEqual(sum(g['count'] for g in DATA['games']),950)
+  self.assertEqual(sum(g['count'] for g in DATA['games']),944)
   self.assertEqual(len(DATA['relatedFiles']),19)
  def test_integrity_metadata_and_game_references(self):
   ids={g['id'] for g in DATA['games']}

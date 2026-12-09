@@ -114,7 +114,7 @@ class ResolutionTests(unittest.TestCase):
             const resolutions = JSON.parse(process.argv[1]);
             const catalogue = resolutions.map(s => [s, chooseEmulatorResolution(s)]);
             const expected = {
-                '96x65':'96x65','90x96':'96x96','101x80':'104x80',
+                '96x65':'96x65','90x96':'96x96','101x80':'104x80','101x64':'104x80',
                 '128x128':'128x128','128x140':'128x160',
                 '128x151':'128x160','128x160':'128x160',
                 '128x189':'176x208','176x208':'176x208','176x220':'176x220'

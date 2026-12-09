@@ -46,7 +46,7 @@ class LocalServerTests(unittest.TestCase):
             self.assertNotIn('Many kingdoms', html)
             self.assertNotIn('id="approach"', html)
         with urllib.request.urlopen(self.url + '/data/catalogue.json') as r:
-            self.assertEqual(len(json.load(r)['builds']), 950)
+            self.assertEqual(len(json.load(r)['builds']), 944)
         with urllib.request.urlopen(self.url + '/THIRD_PARTY_NOTICES.md') as r:
             self.assertEqual(r.status, 200)
             self.assertIn(b'CheerpJ', r.read())
