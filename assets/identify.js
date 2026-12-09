@@ -10,7 +10,10 @@
   const leaderboardQueries = Object.freeze({
     'HA-G01': '?h=harem-adventures-standard&x=wk67pnxd-2lgx09en.q5vwr9nl',
     'HA-G02': '?h=harem-adventures-compact&x=wk67pnxd-2lgx09en.lx52nvr1',
-    'HA-G03': '?h=harem-adventures-alternate&x=wk67pnxd-2lgx09en.14omz5jq',
+    'HA-G03-4': '?h=harem-adventures-alternate-4-levels&x=wk67pnxd-2lgx09en.qvv5vp5q',
+    'HA-G03-6': '?h=harem-adventures-alternate-6-levels&x=wk67pnxd-2lgx09en.139n98k1',
+    'HA-G03-7': '?h=harem-adventures-alternate-7-levels&x=wk67pnxd-2lgx09en.qox6xpgq',
+    'HA-G03-8': '?h=harem-adventures-alternate-8-levels&x=wk67pnxd-2lgx09en.14omz5jq',
     'SoT-G01': '?h=sands-of-time-standard&x=9kvmp78k-68kxk63n.ln8vx8dl',
     'SoT-G02-8': '?h=sands-of-time-compact-8-levels&x=9kvmp78k-68kxk63n.1gnzweml',
     'SoT-G02-6': '?h=sands-of-time-compact-6-levels&x=9kvmp78k-68kxk63n.10vn4v5l',
@@ -64,7 +67,7 @@
   const editions = Object.freeze({
     'HA-G01': {name: 'Standard', levels: [7]},
     'HA-G02': {name: 'Compact', levels: [7]},
-    'HA-G03': {name: 'Alternate', levels: [6, 7]},
+    'HA-G03': {name: 'Alternate', levels: [4, 6, 7, 8], suffix: true},
     'SoT-G01': {name: 'Standard', levels: [8]},
     'SoT-G02': {name: 'Compact', levels: [6, 8], suffix: true},
     'WW-G01': {name: 'Standard', levels: [8, 10], suffix: true},

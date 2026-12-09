@@ -22,7 +22,7 @@ const builds = catalogue.builds;
   assert.equal(lookup(builds, {sha256:'0'.repeat(64), crc32:'FAFECD5C'}).length, 0);
   assert.equal(lookup([exact, {...exact, sha256:'1'.repeat(64)}], {crc32:'FAFECD5C'}).length, 2);
   const expected = {
-    'HA-G01-7':'Standard','HA-G02-7':'Compact','HA-G03-6':'Alternate','HA-G03-7':'Alternate',
+    'HA-G01-7':'Standard','HA-G02-7':'Compact','HA-G03-4':'Alternate (4 levels)','HA-G03-6':'Alternate (6 levels)','HA-G03-7':'Alternate (7 levels)','HA-G03-8':'Alternate (8 levels)',
     'SoT-G01-8':'Standard','SoT-G02-6':'Compact (6 levels)','SoT-G02-8':'Compact (8 levels)',
     'WW-G01-8':'Standard (8 levels)','WW-G01-10':'Standard (10 levels)','WW-G02-6':'Compact (6 levels)','WW-G02-7':'Compact (7 levels)',
     'T2T-G01-7':'Standard (7 levels)','T2T-G01-9':'Standard (9 levels)',
@@ -30,7 +30,7 @@ const builds = catalogue.builds;
     'T2T-G03-6':'Alternate (6 levels)','T2T-G03-7':'Alternate (7 levels)','T2T-G03-9':'Alternate (9 levels)'
   };
   for (const [group, edition] of Object.entries(expected)) {
-    const candidates = builds.filter(b => b.group === group && !b.unplayable && b.campaignStatus === 'No known issue');
+    const candidates = builds.filter(b => b.group === group && !b.unplayable && !b.unclassified && (!b.campaignStatus || ['No known issue', 'Unknown'].includes(b.campaignStatus)));
     assert.ok(candidates.length, group);
     for (const b of candidates) assert.equal(srcClassification(b).edition, edition, group);
   }
@@ -45,8 +45,11 @@ const builds = catalogue.builds;
   const expectedLinks = {
     'HA-G01-7': ['harem-adventures-standard','wk67pnxd-2lgx09en.q5vwr9nl'],
     'HA-G02-7': ['harem-adventures-compact','wk67pnxd-2lgx09en.lx52nvr1'],
-    'HA-G03-6': ['harem-adventures-alternate','wk67pnxd-2lgx09en.14omz5jq'],
-    'HA-G03-7': ['harem-adventures-alternate','wk67pnxd-2lgx09en.14omz5jq'],
+    'HA-G03-4': ['harem-adventures-alternate-4-levels','wk67pnxd-2lgx09en.qvv5vp5q'],
+    'HA-G03-6': ['harem-adventures-alternate-6-levels','wk67pnxd-2lgx09en.139n98k1'],
+    'HA-G03-7': ['harem-adventures-alternate-7-levels','wk67pnxd-2lgx09en.qox6xpgq'],
+    'HA-G03-8': ['harem-adventures-alternate-8-levels','wk67pnxd-2lgx09en.14omz5jq'],
+
     'SoT-G01-8': ['sands-of-time-standard','9kvmp78k-68kxk63n.ln8vx8dl'],
     'SoT-G02-8': ['sands-of-time-compact-8-levels','9kvmp78k-68kxk63n.1gnzweml'],
     'SoT-G02-6': ['sands-of-time-compact-6-levels','9kvmp78k-68kxk63n.10vn4v5l'],
@@ -62,7 +65,34 @@ const builds = catalogue.builds;
     'T2T-G03-7': ['the-two-thrones-alternate-7-levels','ndxmj7r2-jlz1ogxn.ln8j4ydl'],
     'T2T-G03-6': ['the-two-thrones-alternate-6-levels','ndxmj7r2-jlz1ogxn.14omwpkq']
   };
-  let linked = 0;
+  const haAlternateBuilds = {
+    4: ['A791260A', '6A1A60CE'],
+    6: ['CB27E450'],
+    7: ['9C620B88', 'D2E3E06A', 'B654CC46'],
+    8: ['94AD1927', '9586EB5D', '11103A1F']
+};
+for (const [levels, crcs] of Object.entries(haAlternateBuilds)) {
+    const group = `HA-G03-${levels}`;
+    const [slug, variable] = expectedLinks[group];
+    const url = `https://www.speedrun.com/pop_mobile?h=${slug}&x=${variable}`;
+    for (const crc32 of crcs) {
+        const matches = lookup(builds, {crc32});
+        assert.equal(matches.length, 1, crc32);
+        const b = matches[0];
+        assert.equal(b.group, group, crc32);
+        assert.equal(b.campaignLevels, Number(levels), crc32);
+        assert.equal(srcClassification(b).edition, `Alternate (${levels} levels)`, crc32);
+        assert.equal(leaderboardUrl(b), url, crc32);
+        assert.ok(submissionText(b, srcClassification(b)).includes(`Gameplay edition: Alternate (${levels} levels)`), crc32);
+        assert.equal(leaderboardUrl(b, true), null, crc32);
+        assert.equal(leaderboardUrl({...b, unplayable: true}), null, crc32);
+        assert.equal(leaderboardUrl({...b, campaignLevels: 5}), null, crc32);
+        assert.equal(leaderboardUrl({...b, campaignLevels: null}), null, crc32);
+        assert.equal(leaderboardUrl({...b, campaignStatus: 'Broken level 1'}), null, crc32);
+    }
+}
+
+let linked = 0;
   for (const b of builds) {
     const target = expectedLinks[b.group];
     const expectedUrl = target && srcClassification(b).edition
