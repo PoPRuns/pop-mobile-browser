@@ -101,10 +101,10 @@
   },
   {
    "id": "needs-review",
-   "sheet": "Needs review",
-   "title": "Needs review",
+   "sheet": "Other",
+   "title": "Others",
    "year": "—",
-   "description": "Unclassified related files, experiments and versions requiring research.",
+   "description": "Console emulator wrappers, mods, reskins and related applications.",
    "count": 7,
    "groups": 0,
    "resolutions": 2,
@@ -121,7 +121,7 @@
   "Classic + T2T",
   "2008",
   "TFS",
-  "Needs review"
+  "Other"
  ],
  "stats": {
   "builds": 944,
@@ -7413,8 +7413,8 @@
   {
    "id": "NR-ROW002",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "09e22d485da39c29494564f5954f07619cd8a7a134a5a01e1709d19e172fd412"
@@ -7437,8 +7437,8 @@
   {
    "id": "NR-ROW003",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "31cdb01832412919ece2b435eecd3124ef420ef2d9d4a9b8a02d1b722d8a7007"
@@ -7461,8 +7461,8 @@
   {
    "id": "NR-ROW004",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "e463673b3d5dd23ef695a285573a3738e84269b642197379a15a09310daf346c"
@@ -7485,8 +7485,8 @@
   {
    "id": "NR-ROW005",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "afc32e38be7b08df8d7e21a854d33866f72c682431db128e00c7535632c9e897"
@@ -7502,13 +7502,15 @@
    "vendors": [
     "Made in China"
    ],
-   "notes": []
+   "notes": [
+    "Limit FPS to 60"
+   ]
   },
   {
    "id": "NR-ROW006",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "866df5dee6f9c6682dd627b113d171fbc304e4a8c279d27ac10ec3d724ea6cbe"
@@ -7531,8 +7533,8 @@
   {
    "id": "NR-ROW007",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "d47b14113962be2f4af225c79e9b4bc5ef1e91eba8c5a3386eb91f102c40e3d9"
@@ -7553,8 +7555,8 @@
   {
    "id": "NR-ROW008",
    "game": "needs-review",
-   "collection": "Needs review",
-   "title": "Needs review",
+   "collection": "Other",
+   "title": "Others",
    "unclassified": true,
    "buildIds": [
     "d75a14dda9426e349dcf0dbe6d200332fb9b0ac8e9bb1aff31eb45ce782ce2ea"
@@ -55299,13 +55301,14 @@
    "sha256": "09e22d485da39c29494564f5954f07619cd8a7a134a5a01e1709d19e172fd412",
    "id": "09e22d485da39c29494564f5954f07619cd8a7a134a5a01e1709d19e172fd412",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Chris%20White%29%20%280.1%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28JavaGear%29%20%2809e22d485da39c29494564f5954f07619cd8a7a134a5a01e1709d19e172fd412%29.jar"
    ],
    "size": 142184,
    "sheetRow": 2,
    "unclassified": true,
+   "otherType": "Sega Master System Version",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",
@@ -55347,13 +55350,14 @@
    "sha256": "31cdb01832412919ece2b435eecd3124ef420ef2d9d4a9b8a02d1b722d8a7007",
    "id": "31cdb01832412919ece2b435eecd3124ef420ef2d9d4a9b8a02d1b722d8a7007",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20%28F%29%20%5B%21%5D%2FPrince%20of%20Persia%20%28F%29%20%5B%21%5D%20%28Real%20Soft%20Makers%29%20%281.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28nescube%29%20%2831cdb01832412919ece2b435eecd3124ef420ef2d9d4a9b8a02d1b722d8a7007%29.jar"
    ],
    "size": 113245,
    "sheetRow": 3,
    "unclassified": true,
+   "otherType": "NES Version",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",
@@ -55395,13 +55399,14 @@
    "sha256": "e463673b3d5dd23ef695a285573a3738e84269b642197379a15a09310daf346c",
    "id": "e463673b3d5dd23ef695a285573a3738e84269b642197379a15a09310daf346c",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Real%20%20Soft%20Makers%29%20%282.2%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28NescubeMIDlet%29%20%28e463673b3d5dd23ef695a285573a3738e84269b642197379a15a09310daf346c%29.jar"
    ],
    "size": 220435,
    "sheetRow": 4,
    "unclassified": true,
+   "otherType": "NES Version",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",
@@ -55436,20 +55441,21 @@
    "archivePaths": "Prince of Persia [emu-mobi.com]/Prince of Persia [emu-mobi.com] (Made in China) (1.0) (CLDC-1.0, MIDP-2.0) (GB4ME) (afc32e38be7b08df8d7e21a854d33866f72c682431db128e00c7535632c9e897).jar",
    "device": "",
    "notesGeneral": "GB / GBC Version (Emuator, GB)",
-   "notesGameplay": "",
+   "notesGameplay": "Limit FPS to 60",
    "notesGameplay2": "",
    "crc32": "3F298FFB",
    "sha1": "887f4b10545279608e793bccbf18d3562928df38",
    "sha256": "afc32e38be7b08df8d7e21a854d33866f72c682431db128e00c7535632c9e897",
    "id": "afc32e38be7b08df8d7e21a854d33866f72c682431db128e00c7535632c9e897",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20%5Bemu-mobi.com%5D%2FPrince%20of%20Persia%20%5Bemu-mobi.com%5D%20%28Made%20in%20China%29%20%281.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GB4ME%29%20%28afc32e38be7b08df8d7e21a854d33866f72c682431db128e00c7535632c9e897%29.jar"
    ],
    "size": 267724,
    "sheetRow": 5,
    "unclassified": true,
+   "otherType": "Game Boy / Game Boy Color Version",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",
@@ -55464,7 +55470,7 @@
    "campaignLoaderEntries": null,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null
+   "fpsLimit": 60
   },
   {
    "group": "NR-ROW006",
@@ -55491,13 +55497,14 @@
    "sha256": "866df5dee6f9c6682dd627b113d171fbc304e4a8c279d27ac10ec3d724ea6cbe",
    "id": "866df5dee6f9c6682dd627b113d171fbc304e4a8c279d27ac10ec3d724ea6cbe",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20persia%20DENDY%2FPrince%20of%20persia%20DENDY%20%28Real%20Soft%20Makers%29%20%281.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28nescube%29%20%28866df5dee6f9c6682dd627b113d171fbc304e4a8c279d27ac10ec3d724ea6cbe%29.jar"
    ],
    "size": 113395,
    "sheetRow": 6,
    "unclassified": true,
+   "otherType": "NES Version",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",
@@ -55539,13 +55546,14 @@
    "sha256": "d47b14113962be2f4af225c79e9b4bc5ef1e91eba8c5a3386eb91f102c40e3d9",
    "id": "d47b14113962be2f4af225c79e9b4bc5ef1e91eba8c5a3386eb91f102c40e3d9",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%20Trivia%2FPrince%20Of%20Persia%20Trivia%20%28Crown%20Clown%20Apps%29%20%281.0%29%20%28CLDC-1.1%2C%20MIDP-2.1%29%20%28Trivia%29%20%28d47b14113962be2f4af225c79e9b4bc5ef1e91eba8c5a3386eb91f102c40e3d9%29.jar"
    ],
    "size": 248534,
    "sheetRow": 7,
    "unclassified": true,
+   "otherType": "Trivia Game",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",
@@ -55587,13 +55595,14 @@
    "sha256": "d75a14dda9426e349dcf0dbe6d200332fb9b0ac8e9bb1aff31eb45ce782ce2ea",
    "id": "d75a14dda9426e349dcf0dbe6d200332fb9b0ac8e9bb1aff31eb45ce782ce2ea",
    "game": "needs-review",
-   "collection": "Needs review",
+   "collection": "Other",
    "urls": [
     "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%2C%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-1.0%29%20%28F2092F72%29.jarPrince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%2C%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-1.0%29%20%28CMIDlet%29%20%28d75a14dda9426e349dcf0dbe6d200332fb9b0ac8e9bb1aff31eb45ce782ce2ea%29.jar"
    ],
    "size": 80884,
    "sheetRow": 8,
    "unclassified": true,
+   "otherType": "Mod / Reskin",
    "legacyGroup": "",
    "campaignLevels": null,
    "campaignVariant": "",

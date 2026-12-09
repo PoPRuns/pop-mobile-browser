@@ -16,7 +16,7 @@ COLLECTIONS = [
  ('Classic + T2T','classic-two-thrones','Prince of Persia: Classic + The Two Thrones','2007','The two-in-one mobile pack.'),
  ('2008','prince-2008','Prince of Persia (2008)','2008','The 2008 mobile adaptation.'),
  ('TFS','forgotten-sands','Prince of Persia: The Forgotten Sands','2010','The Forgotten Sands across phones, languages and devices.'),
- ('Needs review','needs-review','Needs review','—','Unclassified related files, experiments and versions requiring research.'),
+ ('Other','needs-review','Others','—','Console emulator wrappers, mods, reskins and related applications.'),
 ]
 FIELDS=['group','name','displayTitle','version','vendor','cldc','midp','resolution','language',
         'aboutName','aboutVersion','aboutAuthor','sourceFilenames','oldFilename','archivePaths',
@@ -86,6 +86,26 @@ def classify_device(device):
     return None
 
 
+def classify_other_type(notes_general):
+    """Display category for an Other build; independent of playback flags."""
+    text = notes_general or ''
+    if re.search(r'\bsega\s+master\s+system\b', text, re.IGNORECASE):
+        return 'Sega Master System Version'
+    if re.search(r'\bNES\b', text, re.IGNORECASE):
+        return 'NES Version'
+    if re.search(r'\b(?:GB\s*/\s*GBC|Game\s*Boy\s*/\s*(?:Game\s*Boy\s*)?Color)\b', text, re.IGNORECASE):
+        return 'Game Boy / Game Boy Color Version'
+    if re.search(r'\b(?:GBC|Game\s*Boy\s+Color)\b', text, re.IGNORECASE):
+        return 'Game Boy Color Version'
+    if re.search(r'\b(?:GB|Game\s*Boy)\s+Version\b', text, re.IGNORECASE):
+        return 'Game Boy Version'
+    if re.search(r'\btrivia\b', text, re.IGNORECASE):
+        return 'Trivia Game'
+    if re.search(r'\b(?:mod|reskin)\b', text, re.IGNORECASE):
+        return 'Mod / Reskin'
+    return 'Other'
+
+
 def classify_notes(notes):
     """Extract playback hints from all three free-text Notes fields."""
     joined = '\n'.join(n for n in notes if n)
@@ -132,13 +152,19 @@ def convert(input_path, output):
     w=load_workbook(input_path, read_only=True, data_only=True)
     games=[]; builds=[]; groups=[]; families=[]; related_files=[]; hashes=set(); errors=[]
     for sheet_name,slug,title,year,description in COLLECTIONS:
-        s=w[sheet_name]
+        if sheet_name == 'Other':
+            if 'Other' in w.sheetnames and 'Needs review' in w.sheetnames:
+                raise ValueError('Workbook contains both Other and Needs review; keep only one tab')
+            source_sheet = 'Other' if 'Other' in w.sheetnames else 'Needs review'
+        else:
+            source_sheet = sheet_name
+        s=w[source_sheet]
         rows=s.iter_rows(values_only=True)
         headers={as_text(v).lower():i for i,v in enumerate(next(rows)) if v}
         # Gameplay Group is a column name, not a fixed label.  For example,
         # both 'Gameplay Group' and 'Gameplay Group (experimental)' are valid.
         group_headers=[name for name in headers if name.startswith('gameplay group')]
-        if sheet_name != 'Needs review':
+        if sheet_name != 'Other':
             if not group_headers:
                 raise ValueError(f'{sheet_name}: missing column whose header starts with Gameplay Group')
             if len(group_headers) > 1:
@@ -186,9 +212,10 @@ def convert(input_path, output):
             values={field:cell(row,field) for field in FIELDS if field not in ('urls','size')}
             values.update(id=sha, sha256=sha, sha1=sha1, game=slug, collection=sheet_name,
                           urls=urls, size=int(size), sheetRow=sheet_row)
-            if sheet_name=='Needs review':
+            if sheet_name=='Other':
                 values['group']=f'NR-ROW{sheet_row:03d}' # Navigation key only; not a gameplay equivalence.
                 values['unclassified']=True
+                values['otherType'] = classify_other_type(values['notesGeneral'])
             elif not values['group']:
                 errors.append(f'{sheet_name}!A{sheet_row}: missing gameplay group'); continue
             if migrated:
@@ -239,7 +266,7 @@ def convert(input_path, output):
             def distinct(prop): return list(dict.fromkeys(r[prop] for r in records if r[prop]))
             notes=list(dict.fromkeys(n for r in records for n in
                            (r['notesGameplay'],r['notesGameplay2']) if n))
-            groups.append({'id':gid,'game':slug,'collection':sheet_name,'title':title,'unclassified':sheet_name=='Needs review',
+            groups.append({'id':gid,'game':slug,'collection':sheet_name,'title':title,'unclassified':sheet_name=='Other',
                            'buildIds':[r['id'] for r in records],'count':len(records),
                            'resolutions':distinct('resolution'),'languages':distinct('language'),
                            'devices':distinct('device'),'vendors':distinct('vendor'),
@@ -254,10 +281,10 @@ def convert(input_path, output):
                                      'buildIds':[b['sha256'] for b in members],
                                      'count':len(members)})
         games.append({'id':slug,'sheet':sheet_name,'title':title,'year':year,
-                      'description':description,'count':len(game_builds),'groups':(0 if sheet_name=='Needs review' else len(gbuilds)),
+                      'description':description,'count':len(game_builds),'groups':(0 if sheet_name=='Other' else len(gbuilds)),
                       'resolutions':len(set(r['resolution'] for r in game_builds if r['resolution'])),
                       'languages':len(set(r['language'] for r in game_builds if r['language'])),
-                      'ungrouped': sheet_name=='Needs review'})
+                      'ungrouped': sheet_name=='Other'})
     w.close()
     if errors: raise ValueError('\n'.join(errors[:100]))
     result={'schemaVersion':3,'source':input_path.name,
