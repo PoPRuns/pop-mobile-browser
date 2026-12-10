@@ -205,7 +205,11 @@
     'WW-G02': 'Compact Edition',
     'T2T-G01': 'Standard Edition',
     'T2T-G02': 'Compact Edition',
-    'T2T-G03': 'Alternate Edition'
+    'T2T-G03': 'Alternate Edition',
+    'Classic-G01': 'Standard Edition',
+    'Classic-G02': 'Compact Edition 1',
+    'Classic-G03': 'Compact Edition 2',
+    'Classic-G04': 'Alternate Edition'
   });
   const FAMILY_IMAGES = Object.freeze({
     'HA-G01': 'assets/previews/harem-g01.png',
@@ -217,7 +221,11 @@
     'WW-G02': 'assets/previews/ww-g02.png',
     'T2T-G01': 'assets/previews/t2t-g01.png',
     'T2T-G02': 'assets/previews/t2t-g02.png',
-    'T2T-G03': 'assets/previews/t2t-g03.png'
+    'T2T-G03': 'assets/previews/t2t-g03.png',
+    'Classic-G01': 'assets/previews/classic-g01.png',
+    'Classic-G02': 'assets/previews/classic-g02.png',
+    'Classic-G03': 'assets/previews/classic-g03.png',
+    'Classic-G04': 'assets/previews/classic-g04.png'
   });
   function campaignKey(b) {
     const primary = b.campaignLevels == null ? 'unknown' : String(b.campaignLevels);
@@ -296,6 +304,7 @@
     const overviewMode = hasFamilies && !state.activeFamily;
     document.body.classList.toggle('family-overview-mode', overviewMode);
     document.body.classList.toggle('two-family-overview-mode', overviewMode && families.length === 2);
+    document.body.classList.toggle('four-family-overview-mode', overviewMode && families.length === 4);
     $('families').hidden = !hasFamilies;
     $('family-selection').hidden = !hasFamilies || !state.activeFamily;
     if (overviewMode) {

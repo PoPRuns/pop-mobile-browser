@@ -1,6 +1,6 @@
 {
  "schemaVersion": 3,
- "source": "PoP Java Games (2026 database).xlsm",
+ "source": "PoP Java Games (2026 database)(1).xlsm",
  "notice": "Research classifications and provisional campaign counts are imported from the supplied workbook. No JAR files are bundled.",
  "games": [
   {
@@ -58,7 +58,7 @@
    "year": "2007",
    "description": "Classic reimagined for Java ME devices.",
    "count": 186,
-   "groups": 4,
+   "groups": 11,
    "resolutions": 30,
    "languages": 6,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 214,
+  "groups": 221,
   "games": 9,
   "resolutions": 57,
   "languages": 11,
@@ -1232,7 +1232,7 @@
    "notes": []
   },
   {
-   "id": "Classic-G01",
+   "id": "Classic-G01-14",
    "game": "classic",
    "collection": "Classic",
    "title": "Prince of Persia: Classic",
@@ -1308,6 +1308,81 @@
     "0843ae2867e11b96d83228aa172045690c6001cd02249e53fea56a22166d4b1a",
     "e75280503ce563788e34b4821e5757a7e1958cd388fedce489a3fe614edbdb45",
     "1b81ca02589116d2a4be00db5d93ab28cd522713cc36e4b4d72ef85d4e66f258",
+    "54fabf271469ca476281dbbce9b4bea2c62f09da04922c5bcf2ad4d18e5be4a1",
+    "b6597eca7735f76353f84d0695e20253dc17bc4c07ef82899a162d3836bd54a9",
+    "78bc0f10ef3bb45d9e7cc7acf01ea867829a90477bb013cb06e17a6b38751243",
+    "9a260f90eaed88a3e498c89b087c62ced64958144259152d3b02c650722861b2",
+    "a34cd4a319f2cd0f3c93d131001fcff2bbb26957d20bc5864a85c8332b2fa151",
+    "e9ae197431870faa6dd7635b2f355a6555d9896a85be78beae01bfe03dac455b",
+    "f1d1e6d8082b59cd31f62832e5826107b570e5d23027b7ede3de5ddb0a86fd43",
+    "5e843748d1a10ec3a153f482a7630bbb28f1e6bec65f37a45b97d5f005e0400a"
+   ],
+   "count": 78,
+   "resolutions": [
+    "480x800",
+    "240x320",
+    "352x416",
+    "176x220",
+    "240x230",
+    "320x240",
+    "240x300",
+    "176x208",
+    "240x306",
+    "240x297",
+    "240x304",
+    "176x205",
+    "320x213",
+    "240x260",
+    "240x298"
+   ],
+   "languages": [
+    "English",
+    "Russian",
+    "Italian",
+    "Brazilian Portuguese",
+    "Czech",
+    "French"
+   ],
+   "devices": [
+    "Motorola",
+    "Nokia N73",
+    "Nokia N80",
+    "Nokia N86 8MP",
+    "Samsung SGH-ZV10",
+    "Sony Ericsson W810i",
+    "Nokia 6280",
+    "Sony Ericsson K800i, K770, K790, K810, K850, S500, T650, W580, W850, W880",
+    "Sony Ericsson K800i",
+    "Nokia C3-00 and Nokia E71",
+    "Motorola RAZR V3x, V6",
+    "Nokia 3250",
+    "LG KE970",
+    "Nokia 5300",
+    "Samsung SGH-F400",
+    "Samsung SGH-L700, ZV60, Z140v",
+    "Nokia N95",
+    "LG KU800, KU970, KF510",
+    "Samsung SGH-i617",
+    "Samsung SGH-E900",
+    "Samsung SGH-i900",
+    "Samsung SGH-F480",
+    "LG KU990"
+   ],
+   "vendors": [
+    "Gameloft SA",
+    "Gameloft SA xsmart.ru",
+    "mob.ua",
+    "Gameloft SA/BiNPDA"
+   ],
+   "notes": []
+  },
+  {
+   "id": "Classic-G01-8",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
     "45523da2ceaf40087abc55042c7bea47723d097ef03caf748d9eaa56a13a5a19",
     "0246eae748874367748ea96291c6bc8f8ea1f5861724c668e285585137f39fad",
     "06070210ceffe93ea191820b604934d2606ccfaa9fa9e3c8c739cbf93155c1ca",
@@ -1355,75 +1430,25 @@
     "ec1c27f26f363873577dbade40ef08014079bcba8d17518c2d06eeedd72770a3",
     "d7fa852c4c306c47bac737b712c093bb9d4661ec3efa31677b199042ce056349",
     "d37c1a438356ea82c0b0abaa29507a5f1112dda9c7dbbb5584a316aa1ba37ec8",
-    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e",
-    "54fabf271469ca476281dbbce9b4bea2c62f09da04922c5bcf2ad4d18e5be4a1",
-    "b6597eca7735f76353f84d0695e20253dc17bc4c07ef82899a162d3836bd54a9",
-    "78bc0f10ef3bb45d9e7cc7acf01ea867829a90477bb013cb06e17a6b38751243",
-    "9a260f90eaed88a3e498c89b087c62ced64958144259152d3b02c650722861b2",
-    "a34cd4a319f2cd0f3c93d131001fcff2bbb26957d20bc5864a85c8332b2fa151",
-    "e9ae197431870faa6dd7635b2f355a6555d9896a85be78beae01bfe03dac455b",
-    "f1d1e6d8082b59cd31f62832e5826107b570e5d23027b7ede3de5ddb0a86fd43",
-    "5e843748d1a10ec3a153f482a7630bbb28f1e6bec65f37a45b97d5f005e0400a",
-    "6c241e11fbd938589b2cef82cb9903bae46c869821701728d13869c8ca12cba4",
-    "cf59887465b59f499197e5420407fa9f00fd5de6a65d6b2ac0a4d5522fe91290",
-    "6cecc25978632a58ae615d5f4d389deb842acfe51e4673baf5b25bc241f97192",
-    "16c64d05a9edc181743f638026b5f0d4cd5f9ff7a1b79fdbf7e9b1c256604768",
-    "2e288e6b7cd9fe074f922e0fbbd4d51404e0a1d1e308e00da6fe441197d08e9f",
-    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334",
-    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e"
    ],
-   "count": 133,
+   "count": 48,
    "resolutions": [
-    "480x800",
-    "240x320",
-    "352x416",
     "176x220",
-    "240x230",
-    "320x240",
-    "240x300",
-    "176x208",
-    "240x306",
-    "240x297",
-    "240x304",
-    "176x205",
-    "320x213",
     "208x208",
+    "176x208",
     "176x195",
     "220x176",
-    "176x204",
-    "240x260",
-    "240x298",
-    "176x206"
+    "240x320",
+    "176x205",
+    "176x204"
    ],
    "languages": [
-    "English",
     "Russian",
-    "Italian",
-    "Brazilian Portuguese",
     "Czech",
-    "French"
+    "English"
    ],
    "devices": [
-    "Motorola",
-    "Nokia N73",
-    "Nokia N80",
-    "Nokia N86 8MP",
-    "Samsung SGH-ZV10",
-    "Sony Ericsson W810i",
-    "Nokia 6280",
-    "Sony Ericsson K800i, K770, K790, K810, K850, S500, T650, W580, W850, W880",
-    "Sony Ericsson K800i",
-    "Nokia C3-00 and Nokia E71",
-    "Motorola RAZR V3x, V6",
-    "Nokia 3250",
-    "LG KE970",
-    "Nokia 5300",
-    "Samsung SGH-F400",
-    "Samsung SGH-L700, ZV60, Z140v",
-    "Nokia N95",
-    "LG KU800, KU970, KF510",
-    "Samsung SGH-i617",
-    "Samsung SGH-E900",
     "Sony Ericsson K700i, K750i",
     "Sony Ericsson K750i, K700i",
     "Nokia 6230i",
@@ -1435,24 +1460,19 @@
     "Nokia 6600",
     "Motorola KRZR K1",
     "Motorola RAZR V3",
+    "Motorola",
     "Motorola RAZR V8",
     "Nokia 6500 Slide",
+    "Nokia 5300",
     "Samsung SGH-D900, D600",
     "Sony Ericsson W910i",
     "Nokia 5000d",
-    "Nokia E50",
-    "Samsung SGH-i900",
-    "Samsung SGH-F480",
-    "LG KU990",
-    "LG KG800",
-    "Motorola E1000, RAZR V3xx"
+    "Nokia E50"
    ],
    "vendors": [
     "Gameloft SA",
-    "Gameloft SA xsmart.ru",
-    "mob.ua",
-    "Gameloft SA/BiNPDA",
-    "Gameloft SA/Dedomil"
+    "Gameloft SA/Dedomil",
+    "Gameloft SA/BiNPDA"
    ],
    "notes": [
     "Limit FPS to 15",
@@ -1460,7 +1480,87 @@
    ]
   },
   {
-   "id": "Classic-G02",
+   "id": "Classic-G01-5",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "6c241e11fbd938589b2cef82cb9903bae46c869821701728d13869c8ca12cba4",
+    "cf59887465b59f499197e5420407fa9f00fd5de6a65d6b2ac0a4d5522fe91290",
+    "6cecc25978632a58ae615d5f4d389deb842acfe51e4673baf5b25bc241f97192"
+   ],
+   "count": 3,
+   "resolutions": [
+    "176x206"
+   ],
+   "languages": [
+    "Russian",
+    "English"
+   ],
+   "devices": [
+    "LG KG800"
+   ],
+   "vendors": [
+    "Gameloft SA"
+   ],
+   "notes": [
+    "Limit FPS to 15"
+   ]
+  },
+  {
+   "id": "Classic-G01-6",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "16c64d05a9edc181743f638026b5f0d4cd5f9ff7a1b79fdbf7e9b1c256604768",
+    "2e288e6b7cd9fe074f922e0fbbd4d51404e0a1d1e308e00da6fe441197d08e9f"
+   ],
+   "count": 2,
+   "resolutions": [
+    "176x220"
+   ],
+   "languages": [
+    "English",
+    "Russian"
+   ],
+   "devices": [],
+   "vendors": [
+    "Gameloft SA"
+   ],
+   "notes": []
+  },
+  {
+   "id": "Classic-G01-unknown",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334",
+    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+   ],
+   "count": 2,
+   "resolutions": [
+    "208x208",
+    "240x300"
+   ],
+   "languages": [
+    "English"
+   ],
+   "devices": [
+    "Motorola E1000, RAZR V3xx"
+   ],
+   "vendors": [
+    "Gameloft SA/Dedomil",
+    "Gameloft SA"
+   ],
+   "notes": []
+  },
+  {
+   "id": "Classic-G02-8",
    "game": "classic",
    "collection": "Classic",
    "title": "Prince of Persia: Classic",
@@ -1468,7 +1568,32 @@
    "buildIds": [
     "b8523434f9ecfd8a9e021b0c97346261e395022d3cd5203905304de4e82e16c9",
     "71eeb055ce083e67e5462c666743f102b481ed7e2d0b468438b9934495743a5b",
-    "be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1",
+    "be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1"
+   ],
+   "count": 3,
+   "resolutions": [
+    "176x204"
+   ],
+   "languages": [
+    "Russian",
+    "English"
+   ],
+   "devices": [
+    "Motorola",
+    "Motorola RAZR V3"
+   ],
+   "vendors": [
+    "Gameloft SA"
+   ],
+   "notes": []
+  },
+  {
+   "id": "Classic-G02-10",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
     "3a6f6cc4716b75e7234f96910f13270d241ddca8a76603933ed87b40f01bfc8d",
     "cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d",
     "f701967d6a1ad30e02c99ced3c2705e7520742128bf6d77eb6fdd9c2fb25d515",
@@ -1484,40 +1609,30 @@
     "65518c000eea7bb210972d3c9c3dc96a98863ec8c0afebcf1dc85904e286433a",
     "ddda8affaf52b0bc244e64c16766d71177d043a1338add9d870f384480371240",
     "c2aa6f4dcfa574c41d6d4afcfab5398eb0af705e04d19a479ebe605bfaa307a4",
-    "199a44c3aa3d1e748db6dbd542fac6682c317ef9f5b7c98dc99230477509ea25",
-    "1be63935d5144a4318b6c339d3d43bad3d14d330d9b8ce07d19c3a01bb15b03b",
-    "28ee09659402c08dda8797ec9ee80ebd00f4b9ecc002753f443f205900366e88",
-    "74dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4",
-    "80dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3"
+    "199a44c3aa3d1e748db6dbd542fac6682c317ef9f5b7c98dc99230477509ea25"
    ],
-   "count": 23,
+   "count": 16,
    "resolutions": [
-    "176x204",
     "132x176",
     "130x130",
     "128x160",
-    "128x128",
-    "128x149",
-    "128x116"
+    "128x128"
    ],
    "languages": [
     "Russian",
-    "English",
     "Czech",
+    "English",
     "French"
    ],
    "devices": [
-    "Motorola",
-    "Motorola RAZR V3",
     "Siemens",
     "Sony Ericsson K500i",
-    "Nokia 5200",
-    "Motorola L6"
+    "Nokia 5200"
    ],
    "vendors": [
-    "Gameloft SA",
     "Gameloft",
     "Gameloft SA / supplied by DrugsFan",
+    "Gameloft SA",
     "Gameloft SA/Supplied By Movilmaniacz.foros.ws",
     "Gameloft SA/Dedomil"
    ],
@@ -1526,7 +1641,36 @@
    ]
   },
   {
-   "id": "Classic-G03",
+   "id": "Classic-G02-9",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "1be63935d5144a4318b6c339d3d43bad3d14d330d9b8ce07d19c3a01bb15b03b",
+    "28ee09659402c08dda8797ec9ee80ebd00f4b9ecc002753f443f205900366e88",
+    "74dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4",
+    "80dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3"
+   ],
+   "count": 4,
+   "resolutions": [
+    "128x149",
+    "128x116"
+   ],
+   "languages": [
+    "English"
+   ],
+   "devices": [
+    "Motorola L6",
+    "Motorola"
+   ],
+   "vendors": [
+    "Gameloft SA"
+   ],
+   "notes": []
+  },
+  {
+   "id": "Classic-G03-7",
    "game": "classic",
    "collection": "Classic",
    "title": "Prince of Persia: Classic",
@@ -1545,11 +1689,9 @@
     "cd7240aeba5b036f8d867bbc55e775928bc703dd2f96aeb8bc50525f01ec3c81",
     "f5a7474538a702ce54e56f1d9bd899c4b49a532ae22234482c5a4c423fdecb42",
     "97510a48a52a662a2a54100270ab7c30b8b1e9bcee0f9796df39f7dd999b0310",
-    "dc72164d5d6257808fbefb6e7938a2a6277a15cb577128f570bca470ae934a54",
-    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
-    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
+    "dc72164d5d6257808fbefb6e7938a2a6277a15cb577128f570bca470ae934a54"
    ],
-   "count": 16,
+   "count": 14,
    "resolutions": [
     "128x160",
     "128x140",
@@ -1572,7 +1714,30 @@
    "notes": []
   },
   {
-   "id": "Classic-G04",
+   "id": "Classic-G03-6",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
+   ],
+   "count": 2,
+   "resolutions": [
+    "128x160"
+   ],
+   "languages": [
+    "Russian"
+   ],
+   "devices": [],
+   "vendors": [
+    "Gameloft SA"
+   ],
+   "notes": []
+  },
+  {
+   "id": "Classic-G04-6",
    "game": "classic",
    "collection": "Classic",
    "title": "Prince of Persia: Classic",
@@ -6872,6 +7037,224 @@
     "31f38a294cdffae1686d041cea2a825e8913ef7462c688a5141446b3074ff5d9"
    ],
    "count": 26
+  },
+  {
+   "id": "Classic-G01",
+   "game": "classic",
+   "image": "assets/previews/classic-g01.png",
+   "buildIds": [
+    "f585af380925ef8e50111e88e372beffb2295fec427b53e6d3fc0999c4af7bc8",
+    "55c3bc8c05c8e6a5874d7e47624677c2f2ce5184fe39f4ad89d225bf45bf58a9",
+    "bef8571fd6bc9b8899502568fcd085b0417a91ab51531a571a35b0be61c5feaf",
+    "2096487895c82c0a1fefbc2caf41e2ffdf7ff3ffd7d1d24a2ec5f89f7df7203c",
+    "b2a3054fee62376a051396697ba568d0d421b42ddefa4531faf58ccf2881125b",
+    "ce1277b7f942fa7773820781b79f0f036816051ed9c10a3f7d35a014b6da9eee",
+    "f5b8350127b492fb1034e34f0a35a5a114df69c6c0d4fd221c31bbe3cebb4829",
+    "8009053c14b4e2f33161b8b9680375644d4b08b0b87578bc6a30caf1da5067e0",
+    "bfdf5dbd4e90b3eb487b8a5201cb4fa45f0fec551cb2724d3b0dbc26c80ac846",
+    "d0b2914b6ad5fe186f354510f752bee223e40724982147b5bebccd42a8e1c27f",
+    "fb2bd3bb9e470072ca386cae52b32910802d290e667a8f576e0b3a289aab4754",
+    "ac51fd48f2d5796bbbbee1eb7536bf077a7fbf439a69993917964326f36c819a",
+    "38a65a812ad6224c23b256ff99161aee1f678d1c0c4e44670e4261b825936dc5",
+    "5ef348f0a107ed6cca1eea9440642319ce9d07579368b541976bb53a39421205",
+    "de4ca53518a687a339c83a13305c0c7f02bacccf9ab3e1d11a297337d1521597",
+    "b19a3dcf36094ddf450cb7ef794a6c37ca6ad1d467e0233aee386acf2d40e012",
+    "27248ed390513202b448ece3659cc0b520d171dc37dc212300aa1d633a33fbba",
+    "910f416babd1caaa421fd32cd2fa3cff1abb16c973fa274e1c4968f1d3698d54",
+    "3ec17f82f6372724c94745102acf57cb19e3783a8059832f9326775f36e64626",
+    "4073fdda21ef284dc5daebaa1601b12353f449f2c1fc886fe40b08b2d887ff52",
+    "903d703b87b6fdd24bea457939159294fa35ac3648df81408786ffad7c478436",
+    "3f601c09107a4010f767bd4978367e674d85fa5c31b82bf0c53145b3e64e7402",
+    "6b2d0c304700ca3fc72c8ba87dab6a092e8dcc22ad491e11900b8f0db6bfafe2",
+    "31cb2e019bdd577d343e0c74da08fd9f82f4124edb0416f661d1bdd7567ae72c",
+    "5881ea060e1fc5ef65c22a0eb493f0720d16148c853e110edcf9873d2ed7a21c",
+    "9f01d6626e524b6470f549f0af35226641212c8eb2a8602264af64705e9b009b",
+    "782518fe13a8877b974343dcab76509feb59b595556601b60d9e9da85022f02a",
+    "6323bc71fafd99bc372437ec772cdff19933e5204d69b153fea2c62429cf8967",
+    "512dfd73147bde8452c3a00f4fc33e19b33131fb6d6d3380c5ca2994f55d627b",
+    "e368dd93f2b0e63b8820ab0ce1efdc4edd37e9ea8ba4c9833c76434e1843c018",
+    "9fe9f4228006437519323327c3035839ebe2d463bac8066a4efe3b2edea72e9a",
+    "5c16e6e78f0d7504b44d3ecc59d651551a03dd5bcb53c427745ea498cfb1ced1",
+    "776faa73f6fd6c95ed750d0e5dc905dcf067fcd27f9b9a8e99b4055ff516563d",
+    "dde55708082fcfcebf809cff6a69be895b169c36f03eaed77bfcccd5fe59a2fb",
+    "085b24f5fb0512be3cbe494aee3ffc3b0c818d319cf360870b3f2fc15339309d",
+    "ef2c552989d1831bb906e6e19e764bee11bff8c1a5601d8beffe5d29ce722359",
+    "35e433e651499c37829fac7289705c02f0ec388ae558615de1a97a15db6e8464",
+    "030ca3fe1bd19eb2076d3c9c07fa82d561241c88dd7fbc683a77395a8ebcc1d4",
+    "c7cfbd2700e73840a16029eaac5747c22265883232b377002e7c173862c58c3a",
+    "023d0174b15b58722437c3db1dd21a57f7edeb419bc62881a452c806a41503cc",
+    "a16b4231dd299eaf3aa5882df5f835ef112c5b9f19f4d7e4d3bde0525cb3a1b0",
+    "fb5270efc15b4ad06f2c8b670231b73b87f77185c6d284d602bc8e75dc6c887c",
+    "930b1b191adb6239ac1245e7f9d89a6e139bbd302d2938f2f9b038140868cf6e",
+    "710600575829c4478f56ace07cd06dd847e1cb977e4f703bb6b880cb9ee9d761",
+    "c3dced7794374629f346915576a46216f91e2ee9bd2979da071f180b885685f1",
+    "a60eca7fbf0644386de463a4ba27e6ee379e11d912495bdd5bebdb54924223ef",
+    "23be9ca0104bae548bc6860911f2915da01e04c2a3f5f0ea9207f29549b6d3b7",
+    "a6ddaacbe8f33663a95ca5816b530ea9523a17f3344dea251da96fdd7bdf6c33",
+    "b857fd0f25846fbed33f03e7fcd427019eed8fcf8cf59923db5095a6c2e8fc89",
+    "219b5e1cdd9472c50aef928f5a406ec24e0ee6211a462c5e693d4205760280b3",
+    "7e074620a57b48d7ee1c801b740821e4aeaf1daaec45034bf37e3bc172cfaa17",
+    "96799e639190f33ebc478a4b602ba0f976eb7b2f5c2f112eb75c61e03ef118d7",
+    "a1de90aff8393b45a4ab14ce9fd5470b6f20d7671291923dbc7e119dc8209522",
+    "c7e3bcedc56a024949bfa1aa6f9bc774a15ac77d45f56e80a7a75eedeac77d19",
+    "3004846e9f29a1999e164db25235ca6dc40598fc5a6437f8db983de1413ba869",
+    "ff4d2e0ffdd863c60d892cc261adc2abcfe381b6aa1a5afa02db61484eaf4941",
+    "9c75e7e34b8c7f255eb7e8d7b8c059abc8cb0634c6d4fa8c74d5f23fb40a6fa7",
+    "c9bc7f8ce9ba821fc99686e03337d153847c1e50b0ca85af74a1685e6f287e8b",
+    "d80337cba0b09d25e8d99349ca582a5e7e5da0b91fa24bfddf5be47d5e124ef5",
+    "416f16bd628341890620133a90bad19fa93b935c3d4806c2eb29847bb63a1322",
+    "d0363849659912375451afec1a0f028844be1cf11b9e28fc700f5a36ff2d08be",
+    "f85d05d446e707cd5872469f8246a6a12215ad84188822555ffe212b3b2d54e8",
+    "fbcc1a63624f55b2679e2a270abab1c811badde9e7ba34922467fb5fed97beba",
+    "cfc7ffd1ccdd0a5d6fd969113208795452e6330a23399f2e82320f550ef994ee",
+    "b23e23f340b1b8379c7f715646b8753ce7fff119f3809b2012789ad86f0d363b",
+    "9775c09e45249a60ea8c7563947e54c17f47eeb6f6ce6f8578078daeb465c5d3",
+    "f8d24c83f08c20ed2c49a4b8934686b613816cbd17c13fc93337a2592256dc38",
+    "0843ae2867e11b96d83228aa172045690c6001cd02249e53fea56a22166d4b1a",
+    "e75280503ce563788e34b4821e5757a7e1958cd388fedce489a3fe614edbdb45",
+    "1b81ca02589116d2a4be00db5d93ab28cd522713cc36e4b4d72ef85d4e66f258",
+    "45523da2ceaf40087abc55042c7bea47723d097ef03caf748d9eaa56a13a5a19",
+    "0246eae748874367748ea96291c6bc8f8ea1f5861724c668e285585137f39fad",
+    "06070210ceffe93ea191820b604934d2606ccfaa9fa9e3c8c739cbf93155c1ca",
+    "8c917832bd97eab307c13655b18a09752695de24dfb59fab3e5d9ab109245ee8",
+    "b823808193f070d46b734a4d4d97c53043727aab8efaf4688d980ab8db70b48a",
+    "11dd0a400b08e4ca511df9c3fa5e5595e1016673f90f3009e2e3cd29989b597b",
+    "d0528ecc80ff6e282280ec17f077b634fc0cb519b21a0bfc276df9927838e2e2",
+    "217de27cb90d2192330b996c02f7fbadb25aa512ab03afefc0ac1ea34770facb",
+    "9be6d3bf9ada0c9c57bba73014da49e2bd5facca17387c8a2af5d81be212f4f4",
+    "d5ce41f0e099af3af04dc3d4219dee630878f72b425d9137ee01741271d0d6a1",
+    "f5e898ea0ce87d42f1e9b132bcdbe875c3ebc092edafbc66cdaee151ff44c0df",
+    "9f5c6c2311d6200cfde6a457a94562e2800932e48bfd58342270d8eeb556d338",
+    "65dd3f5d2db912e6eba944cac426b458d0b1e83b089dabaa78c939c31c76a270",
+    "0fb3d95a282ccd1c201bae7b752947127e065517bc9a42532148228efd8c5088",
+    "349dbf59e08f2fc4530195c131e9437b9ffd5cdbed93b15420ce46e8c3f678f8",
+    "bb9077b3e926f8849f5d4cea9b084b097e4519d30dbe388935840e310b22e34a",
+    "e9f44bdd91b3ee117ec1dab29d6911174a49fd917ff61ed709b9f421ed29e174",
+    "0653406c197e8ef83cef6776b31e1b288efb7f5dec4a8c6a291a8d62353b01a9",
+    "0dfd8c5641fc2f3b3474a645dda9f05805ab87c1d7349d7b27a2174cb5c772f2",
+    "2841f64aecf719e9db3d63ff9c8bd23e0467aa4fe883b00426ac250479f9f837",
+    "372e7a56294f69f5107e9bfe0cfcefe7cf6a3f77556f6c7716d25e62d6d5d164",
+    "97fa2a211f1b936ababee0f7901bbae94b8b8c8e1626b1503307d1350cc58453",
+    "f4c257d316ef1b2856ff2c47ebc97932e45d54d98f34dcf5a84ad6570abe6670",
+    "91f3130d88535185034356ac67db51d21ee6f516ce9dbf7794beff1f3adc323d",
+    "9fe47485060bcace7262a7ddb42f87a18f8b5e8df97a35e03682f34c5dff7fe9",
+    "682cc34929b285ab00634b991bf323abd7d0796b231f85f9ca8a884b86d1e0b7",
+    "d2f175aa29bb49c8c6f1982861f441003ac12c080940fb465f6888a55c8e4872",
+    "6aa88fda4bdfafd6b69f381897e37a06ad817e11858ca1234500ebea5f05beb2",
+    "e9429af5ddc9113f108ba470040dfbbfc470b579460b2b3420a7925474efb68b",
+    "85996007e10ff62e903c1bff6971e17145f235e540a152630bb5393beb5a34ec",
+    "deab37f4ed3ee68bc1f3b0678ad469fb3ae502da4f356cb2d4d978da8f7b19d5",
+    "055d7cf2f60ce4bf8e2323e11542fcf9a9d644e8786798350adbef34e02f0e29",
+    "5d2b8b5d4f3a32bea1c350d02d8a65f5fc990f787e0508700f1783e01159f32a",
+    "a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786",
+    "489454dd957a14ef797860b6c173fe1c9964920b58cf1a2ab1540cb0e478d89a",
+    "e141ae3a32720416529cb4fc58c0c98a09613527150194d4372c1641490e4a95",
+    "dc4c1b8b2440aa4e08f6978d7f0fd8eb04fce65bea8778b7ba261129620468bc",
+    "f9a322a084604e5bf8f433d0e7b5f86f36b206824c6f05ec1c3c2c3713cf4a75",
+    "4ef09c787d86c356112fc9485a3dbe4698a4453490ea62244f16c547f077d06b",
+    "359860813fc36f369289ea738322605f17e87a45a7834816367a9c5a7eaccc73",
+    "d5305faacba616f1b7a2a2f327272cb961f750edab8cdc2981487641adfe21bb",
+    "3c4e0bb4b4e0cca8a5f142333f4cb0bf6345efa8e18ade1dc4ef6cc6c13bf282",
+    "5eaa4fa3f62c04863d2614c2d5bb3326472d7fb5d5e50240ecc4db82b581a8ce",
+    "b297c64960bfa3dd7e382579a9e206e9776064b6614354c84a368db3008032cb",
+    "ec1c27f26f363873577dbade40ef08014079bcba8d17518c2d06eeedd72770a3",
+    "d7fa852c4c306c47bac737b712c093bb9d4661ec3efa31677b199042ce056349",
+    "d37c1a438356ea82c0b0abaa29507a5f1112dda9c7dbbb5584a316aa1ba37ec8",
+    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e",
+    "54fabf271469ca476281dbbce9b4bea2c62f09da04922c5bcf2ad4d18e5be4a1",
+    "b6597eca7735f76353f84d0695e20253dc17bc4c07ef82899a162d3836bd54a9",
+    "78bc0f10ef3bb45d9e7cc7acf01ea867829a90477bb013cb06e17a6b38751243",
+    "9a260f90eaed88a3e498c89b087c62ced64958144259152d3b02c650722861b2",
+    "a34cd4a319f2cd0f3c93d131001fcff2bbb26957d20bc5864a85c8332b2fa151",
+    "e9ae197431870faa6dd7635b2f355a6555d9896a85be78beae01bfe03dac455b",
+    "f1d1e6d8082b59cd31f62832e5826107b570e5d23027b7ede3de5ddb0a86fd43",
+    "5e843748d1a10ec3a153f482a7630bbb28f1e6bec65f37a45b97d5f005e0400a",
+    "6c241e11fbd938589b2cef82cb9903bae46c869821701728d13869c8ca12cba4",
+    "cf59887465b59f499197e5420407fa9f00fd5de6a65d6b2ac0a4d5522fe91290",
+    "6cecc25978632a58ae615d5f4d389deb842acfe51e4673baf5b25bc241f97192",
+    "16c64d05a9edc181743f638026b5f0d4cd5f9ff7a1b79fdbf7e9b1c256604768",
+    "2e288e6b7cd9fe074f922e0fbbd4d51404e0a1d1e308e00da6fe441197d08e9f",
+    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334",
+    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+   ],
+   "count": 133
+  },
+  {
+   "id": "Classic-G02",
+   "game": "classic",
+   "image": "assets/previews/classic-g02.png",
+   "buildIds": [
+    "b8523434f9ecfd8a9e021b0c97346261e395022d3cd5203905304de4e82e16c9",
+    "71eeb055ce083e67e5462c666743f102b481ed7e2d0b468438b9934495743a5b",
+    "be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1",
+    "3a6f6cc4716b75e7234f96910f13270d241ddca8a76603933ed87b40f01bfc8d",
+    "cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d",
+    "f701967d6a1ad30e02c99ced3c2705e7520742128bf6d77eb6fdd9c2fb25d515",
+    "11db1acd3f461a9bbacd53c52ab580a139f971789e12df73b582e97ca0cd98b8",
+    "535c29278c261d9b1e3103661a55cf8b581383a8e77ec68e9d6ab2983bbff417",
+    "5b1bd2a8050a255f4ca8a46d5f7207617ddf393a93622d96fcd8edafc66b15be",
+    "280aee907acbb01bc03da71003221fa16d86bbb57aa8694f7d2d31710692b6ab",
+    "a043f6cd80bda0482c62a573bd26aee563cb78f638ab222456a729f47b954abb",
+    "e71a9a4065f271411289a6d8a3841ef1356c2c2c720ce5886d8ef6b8c0277111",
+    "3d7332b0e7affd45bdd0cb763d9f73907451c75a2be13772439d9ce9b8a56850",
+    "c68ffe30f9885e482dfdd7e13cef57e11a02bedbf643d102fffd1d39d1f2564c",
+    "d17f709e500397737ba03ecfe7e59681d20bf69541df3c8b531cdb9c3fe15342",
+    "65518c000eea7bb210972d3c9c3dc96a98863ec8c0afebcf1dc85904e286433a",
+    "ddda8affaf52b0bc244e64c16766d71177d043a1338add9d870f384480371240",
+    "c2aa6f4dcfa574c41d6d4afcfab5398eb0af705e04d19a479ebe605bfaa307a4",
+    "199a44c3aa3d1e748db6dbd542fac6682c317ef9f5b7c98dc99230477509ea25",
+    "1be63935d5144a4318b6c339d3d43bad3d14d330d9b8ce07d19c3a01bb15b03b",
+    "28ee09659402c08dda8797ec9ee80ebd00f4b9ecc002753f443f205900366e88",
+    "74dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4",
+    "80dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3"
+   ],
+   "count": 23
+  },
+  {
+   "id": "Classic-G03",
+   "game": "classic",
+   "image": "assets/previews/classic-g03.png",
+   "buildIds": [
+    "957e5070d88a421debf3c729604816eec96ecf585bba3c27664587075e020f23",
+    "c495735199a43746fceaf07bb6144429e092cf71c8edebec92a5ae54edb99598",
+    "861a82eb0a12d190e5a412552de6fc610c59f50aa630da0d46aebb407eb50016",
+    "d2f3236648d64035771529ba0f8e91aa00609dad8aeb0dd420a689cda0927aa6",
+    "1db878fe78360fe27887f52712d20a6bb103979f7e1e77373dd5c8b9c043da15",
+    "e93233c66de48763f591ce3d87d2378e38272262b67ec2e3d71c3775a7c209b0",
+    "833515c06f3ee6668c2fd739a8bf7838a88981f0ef17a150be1f8b1d9c3f7d86",
+    "845be527d7038e949548c4e8243a0f7869c739d92af4ff84043875cdc038b44c",
+    "5bd767ab3427555ba69c03769ac7451af2c9c6bcb30e1efede97c208cdfc0b27",
+    "57ff0874dd337e51066201c5fa70892f4aeb58d2a0df7741ccd6091a85a837e2",
+    "cd7240aeba5b036f8d867bbc55e775928bc703dd2f96aeb8bc50525f01ec3c81",
+    "f5a7474538a702ce54e56f1d9bd899c4b49a532ae22234482c5a4c423fdecb42",
+    "97510a48a52a662a2a54100270ab7c30b8b1e9bcee0f9796df39f7dd999b0310",
+    "dc72164d5d6257808fbefb6e7938a2a6277a15cb577128f570bca470ae934a54",
+    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
+   ],
+   "count": 16
+  },
+  {
+   "id": "Classic-G04",
+   "game": "classic",
+   "image": "assets/previews/classic-g04.png",
+   "buildIds": [
+    "9301d6f223266cacbc28047f6a27c6c036741b0eec1eafb765d8e02557745d32",
+    "0091617074d37793afb880b0d290962bcd50b33cd2d22b818da70c3cf377184d",
+    "3f3a6a027186999261ca27c75f48dba22f8016c6012a480d863d589873a84383",
+    "418ca08397d765a9682f91b57721ed9bdf388e023eee0cafc2b41a0cb3377f55",
+    "6fce00cea0d82c3c4e2182dd28c90fa8f3a4571648e65d5edfcd7f4833a4b355",
+    "82939a38fbdde09f5b2ab24fffb15a6c8a000c0a4e16df43d74e4df499726fa7",
+    "be6b100bf66106317ac4c204d096c3b9ece425a7134f713f14a1cce12f8c29cf",
+    "11c8e5a706bf7ffe1459d8f501dec7084075ba46f5096cfe4081e2ecb715ebdb",
+    "53b9f96b51a57f3acabef8a2a62ef58de9cdb8ba2534de8f2faece8873b64e07",
+    "b6b65ab08fc5c7fb12a4288e578cae607ed500b28c6061818d173bf060da928c",
+    "32eb9a2c15677405a561b567a5488a8bf29722c4bc04cf4cad62b8d70767adf9",
+    "19fbe1bad56bc2264a26aa1b2d41420d6b168eb16b8ddd752d407c2d331a3210",
+    "e9810497d90e76f6579d6afb32d25d6fa4ec880f5b80e95ac2d725eb30bcca97",
+    "e4f05843a318abaef2246b05414544fc587b8df544203bf46ac804d19cd8a641"
+   ],
+   "count": 14
   }
  ],
  "builds": [
@@ -26671,7 +27054,7 @@
    "campaignClassification": "T2T-G03-6"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -26716,11 +27099,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0",
@@ -26765,11 +27150,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0",
@@ -26814,11 +27201,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -26863,11 +27252,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -26913,11 +27304,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -26962,11 +27355,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -27012,11 +27407,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -27062,11 +27459,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -27112,11 +27511,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27161,11 +27562,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27211,11 +27614,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27261,11 +27666,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27308,11 +27715,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27358,11 +27767,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27408,11 +27819,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -27458,11 +27871,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27508,11 +27923,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27558,11 +27975,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27608,11 +28027,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27657,11 +28078,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27707,11 +28130,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27756,11 +28181,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27805,11 +28232,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic by piratesxxl.110mb.com",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27854,11 +28283,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -27904,11 +28335,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -27954,11 +28387,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28004,11 +28439,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -28054,11 +28491,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28104,11 +28543,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic by DJ Sined",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28153,11 +28594,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28203,11 +28646,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28252,11 +28697,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28301,11 +28748,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28350,11 +28799,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28400,11 +28851,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -28450,11 +28903,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -28500,11 +28955,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28549,11 +29006,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28599,11 +29058,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28649,11 +29110,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28699,11 +29162,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28748,11 +29213,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28798,11 +29265,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28848,11 +29317,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28898,11 +29369,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28948,11 +29421,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic xsmart.ru",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -28997,11 +29472,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -29047,11 +29524,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -29097,11 +29576,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29146,11 +29627,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29196,11 +29679,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29246,11 +29731,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29296,11 +29783,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29345,11 +29834,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29395,11 +29886,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -29445,11 +29938,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29494,11 +29989,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29543,11 +30040,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -29593,11 +30092,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29642,11 +30143,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29691,11 +30194,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29740,11 +30245,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29789,11 +30296,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29839,11 +30348,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29889,11 +30400,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29939,11 +30452,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -29988,11 +30503,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30038,11 +30555,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.4",
@@ -30088,11 +30607,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.5",
@@ -30138,11 +30659,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -30188,11 +30711,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -30238,11 +30763,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30288,11 +30815,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30337,11 +30866,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30387,11 +30918,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30437,11 +30970,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -30487,11 +31022,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30537,11 +31074,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30587,11 +31126,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30637,11 +31178,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30687,11 +31230,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -30737,11 +31282,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -30787,11 +31334,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -30837,11 +31386,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -30887,11 +31438,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -30936,11 +31489,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -30986,11 +31541,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31035,11 +31592,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31085,11 +31644,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31134,11 +31695,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31184,11 +31747,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic [Mabila.US]",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31233,11 +31798,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic [SP-C.ru]",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31282,11 +31849,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31332,11 +31901,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31382,11 +31953,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31431,11 +32004,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic [SP-C.ru]",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31480,11 +32055,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31529,11 +32106,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -31579,11 +32158,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -31629,11 +32210,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -31679,11 +32262,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -31729,11 +32314,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -31779,11 +32366,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31828,11 +32417,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -31877,11 +32468,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -31927,11 +32520,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -31976,11 +32571,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32026,11 +32623,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32076,11 +32675,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32125,11 +32726,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32175,11 +32778,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32225,11 +32830,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32275,11 +32882,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32325,11 +32934,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -32376,11 +32987,13 @@
    "unplayable": false,
    "fpsLimit": null,
    "queuedPaint": true,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -32426,11 +33039,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -32476,11 +33091,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -32526,11 +33143,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32575,11 +33194,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32625,11 +33246,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32674,11 +33297,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32723,11 +33348,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32772,11 +33399,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32822,11 +33451,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32872,11 +33503,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-14",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32922,11 +33555,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "14",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-5",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32972,11 +33607,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "5",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-5"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-5",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -33021,11 +33658,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "5",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-5"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-5",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -33071,11 +33710,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": 15,
+   "family": "Classic-G01",
+   "variant": "5",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-5"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -33121,11 +33762,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-6"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-6",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -33171,11 +33814,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-6"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-unknown",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33220,11 +33865,13 @@
    "phoneType": null,
    "unplayable": true,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "unknown",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-unknown"
   },
   {
-   "group": "Classic-G01",
+   "group": "Classic-G01-unknown",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -33270,11 +33917,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "unknown",
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-unknown"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33320,11 +33969,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-8"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33370,11 +34021,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-8"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33420,11 +34073,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-8"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -33471,11 +34126,13 @@
    "unplayable": false,
    "fpsLimit": null,
    "queuedPaint": true,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33521,11 +34178,13 @@
    "phoneType": "Siemens",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -33571,11 +34230,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33621,11 +34282,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33670,11 +34333,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33719,11 +34384,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33769,11 +34436,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33819,11 +34488,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33868,11 +34539,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33918,11 +34591,13 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33967,11 +34642,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34016,11 +34693,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -34066,11 +34745,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -34116,11 +34797,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -34166,11 +34849,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-10",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34216,11 +34901,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "10",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-10"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-9",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34265,11 +34952,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "9",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-9"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-9",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34315,11 +35004,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "9",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-9"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-9",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -34365,11 +35056,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "9",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-9"
   },
   {
-   "group": "Classic-G02",
+   "group": "Classic-G02-9",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -34414,11 +35107,13 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G02",
+   "variant": "9",
    "mainGameplayGroup": "Classic-G02",
    "campaignClassification": "Classic-G02-9"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -34464,11 +35159,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34514,11 +35211,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34564,11 +35263,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34614,11 +35315,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34664,11 +35367,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34713,11 +35418,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34763,11 +35470,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34813,11 +35522,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34863,11 +35574,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34913,11 +35626,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -34963,11 +35678,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -35013,11 +35730,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35063,11 +35782,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-7",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35112,11 +35833,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.1.2",
@@ -35162,11 +35885,13 @@
    "phoneType": null,
    "unplayable": true,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-6"
   },
   {
-   "group": "Classic-G03",
+   "group": "Classic-G03-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.1.2",
@@ -35212,11 +35937,13 @@
    "phoneType": null,
    "unplayable": true,
    "fpsLimit": null,
+   "family": "Classic-G03",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35261,11 +35988,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -35311,11 +36040,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.6",
@@ -35361,11 +36092,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.7",
@@ -35411,11 +36144,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.7",
@@ -35461,11 +36196,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.7",
@@ -35510,11 +36247,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -35560,11 +36299,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -35610,11 +36351,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35660,11 +36403,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35710,11 +36455,13 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35760,11 +36507,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.5",
@@ -35809,11 +36558,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.5",
@@ -35859,11 +36610,13 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },
   {
-   "group": "Classic-G04",
+   "group": "Classic-G04-6",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -35909,6 +36662,8 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "Classic-G04",
+   "variant": "6",
    "mainGameplayGroup": "Classic-G04",
    "campaignClassification": "Classic-G04-6"
   },

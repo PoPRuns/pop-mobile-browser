@@ -253,6 +253,11 @@ body.family-overview-mode .results-footer{margin-top:auto;padding-top:28px}
 body.two-family-overview-mode .family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:650px){body.two-family-overview-mode .family-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* Four-edition overviews: full row on desktop, 2 columns on tablets, 1 on mobile. */
+body.four-family-overview-mode .family-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1150px){body.four-family-overview-mode .family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body.four-family-overview-mode .family-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* Issue #46: campaign lengths are independent of resolution and content clusters. */
 #filter-campaign-wrap[hidden],#filter-content-wrap[hidden]{display:none!important}
 .family-campaign-summary{font-size:13px;line-height:1.5;overflow-wrap:anywhere}

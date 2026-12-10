@@ -31,6 +31,7 @@ HAREM_FAMILY = re.compile(r'^(HA-G[0-9]{2})(?:-([a-z]+))?$', re.IGNORECASE)
 SOT_FAMILY = re.compile(r'^(SoT-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 WW_FAMILY = re.compile(r'^(WW-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 T2T_FAMILY = re.compile(r'^(T2T-G0[123])(?:-([a-z]+))?$', re.IGNORECASE)
+CLASSIC_FAMILY = re.compile(r'^(Classic-G0[1-4])(?:-([a-z]+))?$', re.IGNORECASE)
 HAREM_PREVIEWS = {
     'HA-G01': 'assets/previews/harem-g01.png',
     'HA-G02': 'assets/previews/harem-g02.png',
@@ -49,6 +50,12 @@ T2T_PREVIEWS = {
     'T2T-G02': 'assets/previews/t2t-g02.png',
     'T2T-G03': 'assets/previews/t2t-g03.png',
 }
+CLASSIC_PREVIEWS = {
+    'Classic-G01': 'assets/previews/classic-g01.png',
+    'Classic-G02': 'assets/previews/classic-g02.png',
+    'Classic-G03': 'assets/previews/classic-g03.png',
+    'Classic-G04': 'assets/previews/classic-g04.png',
+}
 # Only these collections have reviewed gameplay families and preview images.
 # Legacy workbooks keep letter suffixes; migrated workbooks derive level-count subdivisions.
 FAMILY_CONFIG = {
@@ -56,6 +63,7 @@ FAMILY_CONFIG = {
     'SoT': (SOT_FAMILY, 'SoT-G', SOT_PREVIEWS),
     'WW': (WW_FAMILY, 'WW-G', WW_PREVIEWS),
     'T2T': (T2T_FAMILY, 'T2T-G', T2T_PREVIEWS),
+    'Classic': (CLASSIC_FAMILY, 'Classic-G', CLASSIC_PREVIEWS),
 }
 
 # Manufacturer names explicitly supported by the bundled FreeJ2ME phone menu.
