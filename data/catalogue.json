@@ -1244,8 +1244,6 @@
     "9a260f90eaed88a3e498c89b087c62ced64958144259152d3b02c650722861b2",
     "a34cd4a319f2cd0f3c93d131001fcff2bbb26957d20bc5864a85c8332b2fa151",
     "e9ae197431870faa6dd7635b2f355a6555d9896a85be78beae01bfe03dac455b",
-    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
-    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
     "f585af380925ef8e50111e88e372beffb2295fec427b53e6d3fc0999c4af7bc8",
     "957e5070d88a421debf3c729604816eec96ecf585bba3c27664587075e020f23",
     "c495735199a43746fceaf07bb6144429e092cf71c8edebec92a5ae54edb99598",
@@ -1261,12 +1259,12 @@
     "cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d",
     "a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786"
    ],
-   "count": 22,
+   "count": 20,
    "resolutions": [
     "240x260",
     "240x298",
-    "128x160",
     "480x640",
+    "128x160",
     "132x176",
     "176x220",
     "240x320",
@@ -1276,8 +1274,8 @@
    ],
    "languages": [
     "English",
-    "Russian",
-    "Czech"
+    "Czech",
+    "Russian"
    ],
    "devices": [
     "Samsung SGH-i900",
@@ -1296,6 +1294,77 @@
    ],
    "notes": [
     "Queue repaint calls",
+    "Limit FPS to 15"
+   ]
+  },
+  {
+   "id": "Classic-G02",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
+    "f701967d6a1ad30e02c99ced3c2705e7520742128bf6d77eb6fdd9c2fb25d515",
+    "11db1acd3f461a9bbacd53c52ab580a139f971789e12df73b582e97ca0cd98b8",
+    "535c29278c261d9b1e3103661a55cf8b581383a8e77ec68e9d6ab2983bbff417",
+    "5b1bd2a8050a255f4ca8a46d5f7207617ddf393a93622d96fcd8edafc66b15be",
+    "280aee907acbb01bc03da71003221fa16d86bbb57aa8694f7d2d31710692b6ab",
+    "a043f6cd80bda0482c62a573bd26aee563cb78f638ab222456a729f47b954abb",
+    "e71a9a4065f271411289a6d8a3841ef1356c2c2c720ce5886d8ef6b8c0277111",
+    "3d7332b0e7affd45bdd0cb763d9f73907451c75a2be13772439d9ce9b8a56850",
+    "c68ffe30f9885e482dfdd7e13cef57e11a02bedbf643d102fffd1d39d1f2564c",
+    "d17f709e500397737ba03ecfe7e59681d20bf69541df3c8b531cdb9c3fe15342",
+    "e9429af5ddc9113f108ba470040dfbbfc470b579460b2b3420a7925474efb68b",
+    "85996007e10ff62e903c1bff6971e17145f235e540a152630bb5393beb5a34ec",
+    "deab37f4ed3ee68bc1f3b0678ad469fb3ae502da4f356cb2d4d978da8f7b19d5",
+    "055d7cf2f60ce4bf8e2323e11542fcf9a9d644e8786798350adbef34e02f0e29",
+    "5d2b8b5d4f3a32bea1c350d02d8a65f5fc990f787e0508700f1783e01159f32a",
+    "b8523434f9ecfd8a9e021b0c97346261e395022d3cd5203905304de4e82e16c9",
+    "71eeb055ce083e67e5462c666743f102b481ed7e2d0b468438b9934495743a5b",
+    "be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1",
+    "65518c000eea7bb210972d3c9c3dc96a98863ec8c0afebcf1dc85904e286433a",
+    "ddda8affaf52b0bc244e64c16766d71177d043a1338add9d870f384480371240",
+    "c2aa6f4dcfa574c41d6d4afcfab5398eb0af705e04d19a479ebe605bfaa307a4",
+    "199a44c3aa3d1e748db6dbd542fac6682c317ef9f5b7c98dc99230477509ea25",
+    "1be63935d5144a4318b6c339d3d43bad3d14d330d9b8ce07d19c3a01bb15b03b",
+    "28ee09659402c08dda8797ec9ee80ebd00f4b9ecc002753f443f205900366e88",
+    "74dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4",
+    "80dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3"
+   ],
+   "count": 28,
+   "resolutions": [
+    "128x160",
+    "176x208",
+    "176x205",
+    "176x204",
+    "128x128",
+    "128x149",
+    "128x116"
+   ],
+   "languages": [
+    "Russian",
+    "Czech",
+    "English",
+    "French"
+   ],
+   "devices": [
+    "Sony Ericsson K500i",
+    "Nokia 6600",
+    "Nokia N70",
+    "Motorola KRZR K1",
+    "Motorola RAZR V3",
+    "Motorola",
+    "Nokia 5200",
+    "Motorola L6"
+   ],
+   "vendors": [
+    "Gameloft SA",
+    "Gameloft SA/Supplied By Movilmaniacz.foros.ws",
+    "Gameloft SA/Dedomil"
+   ],
+   "notes": [
     "Limit FPS to 15"
    ]
   },
@@ -1496,75 +1565,6 @@
    "notes": [
     "Limit FPS to 15",
     "Queue repaint calls"
-   ]
-  },
-  {
-   "id": "Classic-G02",
-   "game": "classic",
-   "collection": "Classic",
-   "title": "Prince of Persia: Classic",
-   "unclassified": false,
-   "buildIds": [
-    "f701967d6a1ad30e02c99ced3c2705e7520742128bf6d77eb6fdd9c2fb25d515",
-    "11db1acd3f461a9bbacd53c52ab580a139f971789e12df73b582e97ca0cd98b8",
-    "535c29278c261d9b1e3103661a55cf8b581383a8e77ec68e9d6ab2983bbff417",
-    "5b1bd2a8050a255f4ca8a46d5f7207617ddf393a93622d96fcd8edafc66b15be",
-    "280aee907acbb01bc03da71003221fa16d86bbb57aa8694f7d2d31710692b6ab",
-    "a043f6cd80bda0482c62a573bd26aee563cb78f638ab222456a729f47b954abb",
-    "e71a9a4065f271411289a6d8a3841ef1356c2c2c720ce5886d8ef6b8c0277111",
-    "3d7332b0e7affd45bdd0cb763d9f73907451c75a2be13772439d9ce9b8a56850",
-    "c68ffe30f9885e482dfdd7e13cef57e11a02bedbf643d102fffd1d39d1f2564c",
-    "d17f709e500397737ba03ecfe7e59681d20bf69541df3c8b531cdb9c3fe15342",
-    "e9429af5ddc9113f108ba470040dfbbfc470b579460b2b3420a7925474efb68b",
-    "85996007e10ff62e903c1bff6971e17145f235e540a152630bb5393beb5a34ec",
-    "deab37f4ed3ee68bc1f3b0678ad469fb3ae502da4f356cb2d4d978da8f7b19d5",
-    "055d7cf2f60ce4bf8e2323e11542fcf9a9d644e8786798350adbef34e02f0e29",
-    "5d2b8b5d4f3a32bea1c350d02d8a65f5fc990f787e0508700f1783e01159f32a",
-    "b8523434f9ecfd8a9e021b0c97346261e395022d3cd5203905304de4e82e16c9",
-    "71eeb055ce083e67e5462c666743f102b481ed7e2d0b468438b9934495743a5b",
-    "be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1",
-    "65518c000eea7bb210972d3c9c3dc96a98863ec8c0afebcf1dc85904e286433a",
-    "ddda8affaf52b0bc244e64c16766d71177d043a1338add9d870f384480371240",
-    "c2aa6f4dcfa574c41d6d4afcfab5398eb0af705e04d19a479ebe605bfaa307a4",
-    "199a44c3aa3d1e748db6dbd542fac6682c317ef9f5b7c98dc99230477509ea25",
-    "1be63935d5144a4318b6c339d3d43bad3d14d330d9b8ce07d19c3a01bb15b03b",
-    "28ee09659402c08dda8797ec9ee80ebd00f4b9ecc002753f443f205900366e88",
-    "74dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4",
-    "80dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3"
-   ],
-   "count": 26,
-   "resolutions": [
-    "128x160",
-    "176x208",
-    "176x205",
-    "176x204",
-    "128x128",
-    "128x149",
-    "128x116"
-   ],
-   "languages": [
-    "Czech",
-    "English",
-    "French",
-    "Russian"
-   ],
-   "devices": [
-    "Sony Ericsson K500i",
-    "Nokia 6600",
-    "Nokia N70",
-    "Motorola KRZR K1",
-    "Motorola RAZR V3",
-    "Motorola",
-    "Nokia 5200",
-    "Motorola L6"
-   ],
-   "vendors": [
-    "Gameloft SA",
-    "Gameloft SA/Supplied By Movilmaniacz.foros.ws",
-    "Gameloft SA/Dedomil"
-   ],
-   "notes": [
-    "Limit FPS to 15"
    ]
   },
   {
@@ -26867,7 +26867,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.0) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (9a260f90eaed88a3e498c89b087c62ced64958144259152d3b02c650722861b2).jar",
    "device": "",
-   "notesGeneral": "Unplayable (malformed archive; contains an intact copy of 757474BC with extra appended data)",
+   "notesGeneral": "Malformed archive; contains an intact copy of 757474BC with extra appended data",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "880E4C45",
@@ -26882,22 +26882,22 @@
    "size": 692777,
    "sheetRow": 5,
    "legacyGroup": "Classic-G05",
-   "campaignLevels": null,
-   "campaignVariant": "",
-   "campaignStatus": "Extraction incomplete",
-   "campaignVerification": "Unverified",
-   "campaignEvidence": "Not decoded or not fully readable in phase 4; Original scan missing or unreadable",
-   "campaignContentBasis": "unresolved",
+   "campaignLevels": 14,
+   "campaignVariant": "CL-05",
+   "campaignStatus": "No known issue",
+   "campaignVerification": "Static progression",
+   "campaignEvidence": "Static progression boundary; Numeric or alternate packed engine; no validated level count",
+   "campaignContentBasis": "collision",
    "campaignRuntimeResult": "",
    "t2tCampaignLevels": null,
    "t2tCampaignVariant": "",
    "campaignStoredMaps": null,
    "campaignLoaderEntries": null,
    "phoneType": null,
-   "unplayable": true,
+   "unplayable": false,
    "fpsLimit": null,
    "mainGameplayGroup": "?",
-   "campaignClassification": "?-unknown"
+   "campaignClassification": "?-14"
   },
   {
    "group": "?",
@@ -26916,7 +26916,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.0) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (a34cd4a319f2cd0f3c93d131001fcff2bbb26957d20bc5864a85c8332b2fa151).jar",
    "device": "",
-   "notesGeneral": "Unplayable (malformed archive; contains an intact copy of 1A0471D3 with extra appended data)",
+   "notesGeneral": "Malformed archive; contains an intact copy of 1A0471D3 with extra appended data",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "EC642B51",
@@ -26931,22 +26931,22 @@
    "size": 678198,
    "sheetRow": 6,
    "legacyGroup": "Classic-G06",
-   "campaignLevels": null,
-   "campaignVariant": "",
-   "campaignStatus": "Extraction incomplete",
-   "campaignVerification": "Unverified",
-   "campaignEvidence": "Not decoded or not fully readable in phase 4; Original scan missing or unreadable",
-   "campaignContentBasis": "unresolved",
+   "campaignLevels": 14,
+   "campaignVariant": "CL-05",
+   "campaignStatus": "No known issue",
+   "campaignVerification": "Static progression",
+   "campaignEvidence": "Static progression boundary; Numeric or alternate packed engine; no validated level count",
+   "campaignContentBasis": "collision",
    "campaignRuntimeResult": "",
    "t2tCampaignLevels": null,
    "t2tCampaignVariant": "",
    "campaignStoredMaps": null,
    "campaignLoaderEntries": null,
    "phoneType": null,
-   "unplayable": true,
+   "unplayable": false,
    "fpsLimit": null,
    "mainGameplayGroup": "?",
-   "campaignClassification": "?-unknown"
+   "campaignClassification": "?-14"
   },
   {
    "group": "?",
@@ -26999,7 +26999,7 @@
    "campaignClassification": "?-14"
   },
   {
-   "group": "?",
+   "group": "Classic-G02",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.1.2",
@@ -27015,7 +27015,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E39E5DA8).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02).jar",
    "device": "",
-   "notesGeneral": "Demo",
+   "notesGeneral": "Unplayable (demo)",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "E39E5DA8",
@@ -27043,13 +27043,13 @@
    "campaignStoredMaps": 6,
    "campaignLoaderEntries": 6,
    "phoneType": null,
-   "unplayable": false,
+   "unplayable": true,
    "fpsLimit": null,
-   "mainGameplayGroup": "?",
-   "campaignClassification": "?-6"
+   "mainGameplayGroup": "Classic-G02",
+   "campaignClassification": "Classic-G02-6"
   },
   {
-   "group": "?",
+   "group": "Classic-G02",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.1.2",
@@ -27065,7 +27065,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E7853287).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc).jar",
    "device": "",
-   "notesGeneral": "Demo",
+   "notesGeneral": "Unplayable (demo)",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "E7853287",
@@ -27093,10 +27093,10 @@
    "campaignStoredMaps": 6,
    "campaignLoaderEntries": 6,
    "phoneType": null,
-   "unplayable": false,
+   "unplayable": true,
    "fpsLimit": null,
-   "mainGameplayGroup": "?",
-   "campaignClassification": "?-6"
+   "mainGameplayGroup": "Classic-G02",
+   "campaignClassification": "Classic-G02-6"
   },
   {
    "group": "?",
@@ -27615,7 +27615,7 @@
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.2) (CLDC-1.1, MIDP-2.0) (893EE597).jar Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.2) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (e141ae3a32720416529cb4fc58c0c98a09613527150194d4372c1641490e4a95).jar",
    "device": "Motorola RAZR V8",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Limit FPS to 15",
    "notesGameplay2": "",
    "crc32": "893EE597",
    "sha1": "6ce3504f78ac1fd74397a7af4cdbe4de62d5bc87",
@@ -27643,7 +27643,7 @@
    "campaignLoaderEntries": null,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null,
+   "fpsLimit": 15,
    "mainGameplayGroup": "?",
    "campaignClassification": "?-8"
   },
@@ -27712,7 +27712,7 @@
    "sourceFilenames": "Prince of Persia Classic (Gameloft SA  supplied by DrugsFan) (1.0.3) (CLDC-1.1, MIDP-2.0) (0B560BDE).jar",
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft SA  supplied by DrugsFan) (1.0.3) (CLDC-1.1, MIDP-2.0) (0B560BDE).jar Prince of Persia Classic/Prince of Persia Classic (Gameloft SA  supplied by DrugsFan) (1.0.3) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d).jar",
-   "device": "",
+   "device": "Siemens",
    "notesGeneral": "",
    "notesGameplay": "",
    "notesGameplay2": "",
@@ -27740,7 +27740,7 @@
    "t2tCampaignVariant": "",
    "campaignStoredMaps": null,
    "campaignLoaderEntries": null,
-   "phoneType": null,
+   "phoneType": "Siemens",
    "unplayable": false,
    "fpsLimit": null,
    "mainGameplayGroup": "?",
