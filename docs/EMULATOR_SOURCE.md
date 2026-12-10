@@ -33,8 +33,9 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#44](https://github.com/PoPRuns/pop-mobile-browser/issues/44) / [#48](https://github.com/PoPRuns/pop-mobile-browser/issues/48) | The Two Thrones | Fingerprint-specific bitmap font vertical alignment correction for eight builds; frame and audio polling fixes for three builds. |
 | [#50](https://github.com/PoPRuns/pop-mobile-browser/issues/50) | The Two Thrones | Add an interruption-safe 1 ms sleep at the verified `e.run()` audio polling loop header (CRC32 `337769D5`), leaving frame timing unchanged. |
 | [#68](https://github.com/PoPRuns/pop-mobile-browser/issues/68) / [#69](https://github.com/PoPRuns/pop-mobile-browser/issues/69) | Harem Adventures – Alternate Edition (Siemens C55/M50) | Initialize the pending menu-transition sentinel to -1 before first paint and add an interruption-safe 1 ms sleep inside the frame-deadline polling loop for six JARs (CRC32 `A791260A`, `6A1A60CE`, `94AD1927`, `B654CC46`, `9586EB5D`, `11103A1F`). Original 100 ms frame deadline retained. |
+| [#70](https://github.com/PoPRuns/pop-mobile-browser/issues/70) | Classic (LG U8360) | Change the two 50 ms clock divisors in verified `e.run()` to 76 ms (CRC32 `3F3FA186`), matching the LG U880 reference in emulator tests. CRC32 `08598551` instead uses the workbook `Queue repaint calls` setting. |
 
-All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs, frame interval targets and MIDI/media binaries remain unchanged. Precise timing equivalence has not been established.
+All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs and MIDI/media binaries remain unchanged; #70 intentionally adjusts a frame interval target. Precise timing equivalence has not been established.
 
 ## Rebuild the Java emulator
 
@@ -64,15 +65,17 @@ The issue #50 binary update was built incrementally from the distributed JAR usi
 
 The issue #68/#69 binary update was built incrementally from the distributed issue #50 JAR with the new `SiemensHACompat.java` helper and the matching `MIDletLoader` instrumentation hook. The full pinned-source Ant build remains the documented reproduction method. No experimental GB4ME changes are included.
 
+The issue #70 binary update replaces only `T2TSchedulingCompat` and its nested classes in the supplied runtime (`e0ef3f43eaaa24289fd8d1b32b7e7c085a66c3158f623e34c5cfd04c8b48de81`), compiled with `javac --release 8`. That runtime also contains `GB67RenderCompat` and `GB67Flush` not represented in the cumulative source patch. The #70 update preserves these classes and their hooks unchanged; the corresponding #67 source must be restored before claiming a complete source rebuild of the distributed binary.
+
 A local build may have a different archive hash, for example due to compiler or ZIP metadata. The published-binary fingerprint checks below still refer to the distributed JAR; replacing it for a new release requires the usual binary validation and release metadata updates. Rebuilding the Java component does not rebuild the media or MIDI WebAssembly modules.
 
-The v0.1.0 corresponding-source archive, the cumulative patch and the current site adapter sources together constitute the corresponding source for the current release.
+The v0.1.0 corresponding-source archive, cumulative patch and current site adapter sources document the runtime changes, except for the pre-existing #67 source gap noted above.
 
 ## Published binary fingerprints
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `580741c6490826e28da23921e9bbc16f5447bdd93a7c408066024bfdec479cb9` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `806fcc94b778f8928dba15659a3657527890b56affde720d4fa7a7df1783fed0` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

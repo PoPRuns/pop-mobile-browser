@@ -1818,10 +1818,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..54729fef53544c33a95367dcfc22f6e5516f9d63
+index 0000000000000000000000000000000000000000..b6eef6f3fa4e88545448216e17c22e4078cfc775
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,212 @@
+@@ -0,0 +1,243 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1833,7 +1833,7 @@ index 0000000000000000000000000000000000000000..54729fef53544c33a95367dcfc22f6e5
 +import org.objectweb.asm.Label;
 +import org.objectweb.asm.Opcodes;
 +
-+/** Verified T2T scheduling changes for issues #42, #44, #48 and #50. */
++/** Verified T2T scheduling changes and Classic issue #70 timing adjustment. */
 +final class T2TSchedulingCompat implements Opcodes {
 +    private static final String SLEEP = "pop42$sleep";
 +
@@ -1870,6 +1870,9 @@ index 0000000000000000000000000000000000000000..54729fef53544c33a95367dcfc22f6e5
 +            if (n < 16) hex.append('0');
 +            hex.append(Integer.toHexString(n));
 +        }
++        // #70: the LG U8360 build runs too fast at its original 50 ms interval.
++        if ("e".equals(owner) && "1b22302bdf47f36a5812ababb6101d2bf9626816b58f875d38101b46aa6ea2bb".equals(hex.toString()))
++            return wrapClassic70(downstream);
 +        // #50: all three audio polling back edges target the first instruction.
 +        if ("e".equals(owner) && "d539fed4be999afb27184953c4400f8795e8e16a8790dd26e285827c5ed3646f".equals(hex.toString()))
 +            return wrap50(downstream, owner);
@@ -2029,6 +2032,34 @@ index 0000000000000000000000000000000000000000..54729fef53544c33a95367dcfc22f6e5
 +                m.visitEnd();
 +                super.visitEnd();
 +                System.out.println("[POP-COMPAT] Applied T2T issue #50 audio polling fix");
++            }
++        };
++    }
++
++    private static ClassVisitor wrapClassic70(ClassVisitor downstream) {
++        return new ClassAdapter(downstream) {
++            private int runs, edits;
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (!"run".equals(name) || !"()V".equals(desc)) return target;
++                runs++;
++                return new MethodAdapter(target) {
++                    public void visitLdcInsn(Object value) {
++                        if (Long.valueOf(50L).equals(value)) {
++                            edits++;
++                            super.visitLdcInsn(Long.valueOf(76L));
++                        } else {
++                            super.visitLdcInsn(value);
++                        }
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (runs != 1 || edits != 2)
++                    throw new IllegalStateException("Unexpected Classic #70 timing sites");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied Classic issue #70 timing fix (50 -> 76 ms)");
 +            }
 +        };
 +    }

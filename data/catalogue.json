@@ -1489,7 +1489,8 @@
     "Gameloft SA/BiNPDA"
    ],
    "notes": [
-    "Limit FPS to 15"
+    "Limit FPS to 15",
+    "Queue repaint calls"
    ]
   },
   {
@@ -32080,7 +32081,7 @@
    "device": "Nokia 5000d",
    "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Queue repaint calls",
    "crc32": "08598551",
    "sha1": "40a8e2daf07a7d24287d6fe2768d55d39368e814",
    "sha256": "ec1c27f26f363873577dbade40ef08014079bcba8d17518c2d06eeedd72770a3",
@@ -32108,6 +32109,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "queuedPaint": true,
    "mainGameplayGroup": "Classic-G01",
    "campaignClassification": "Classic-G01-8"
   },
