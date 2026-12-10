@@ -184,7 +184,9 @@ class ResolutionTests(unittest.TestCase):
         script = r'''
             const assert = require('node:assert/strict');
             const crypto = require('node:crypto').webcrypto;
-            const bytes = new Uint8Array([80,75,3,4,5,6,7,8]);
+            const normal = Buffer.from([80,75,3,4,5,6,7,8]);
+            const prefix = Buffer.from('Content-Type: application/x-zip-compressed\r\n\r\n');
+            const bytes = new Uint8Array(process.argv[1] === 'mime' ? Buffer.concat([prefix,normal]) : normal);
             const sha = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
             const filename = sha + '.jar';
             const path = '/str/' + filename;
@@ -204,7 +206,7 @@ class ResolutionTests(unittest.TestCase):
                     assert.equal(request.url, `https://example.com/pop-mobile-browser/emulator/jar/${filename}`);
                     if(entry === 'missing') return undefined;
                     const payload = bytes.slice();
-                    if(entry === 'corrupt') payload[4] ^= 1;
+                    if(entry === 'corrupt') payload[payload.length-1] ^= 1;
                     return new Response(payload,{headers:{
                         'X-PoP-Verified-SHA256':sha,'X-PoP-JAR-Size':String(bytes.length)
                     }});
@@ -238,8 +240,10 @@ class ResolutionTests(unittest.TestCase):
             }
             run().catch(e=>{console.error(e);process.exitCode=1;});
         '''
-        result = subprocess.run(['node', '-e', script], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        for variant in ('normal', 'mime'):
+            with self.subTest(variant=variant):
+                result = subprocess.run(['node', '-e', script, variant], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     @unittest.skipUnless(shutil.which('node'), 'Node.js optional: browser logic checked when available')
     def test_resolution_override_survives_native_and_site_restart(self):

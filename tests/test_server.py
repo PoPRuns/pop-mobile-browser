@@ -165,6 +165,44 @@ class LocalServerTests(unittest.TestCase):
         finally:
             handler.builds, handler.local_jars, handler.jar_dir, handler.scan_stats = original
 
+    def test_mime_prefixed_jar_preserves_original_identity(self):
+        import io
+        import zipfile
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, 'w') as z:
+            z.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\n')
+        prefix = b'Content-Type: application/x-zip-compressed\r\n\r\n'
+        payload = prefix + archive.getvalue()
+        sha = hashlib.sha256(payload).hexdigest()
+        build = {'sha256': sha, 'size': len(payload)}
+        invalid = b'arbitrary prefix' + archive.getvalue()
+        bad_sha = hashlib.sha256(invalid).hexdigest()
+        handler = server.AppHandler
+        original = handler.builds, handler.local_jars
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                jar = root / 'mime.jar'
+                jar.write_bytes(payload)
+                (root / 'invalid.jar').write_bytes(invalid)
+                handler.builds = {sha: build, bad_sha: {'sha256': bad_sha, 'size': len(invalid)}}
+                handler.local_jars, _ = server.index_local_jars(root, handler.builds)
+                self.assertEqual(handler.local_jars, {sha: jar})
+                url = self.url + '/emulator/jar/' + sha + '.jar'
+                with urllib.request.urlopen(url) as r:
+                    self.assertEqual(r.read(), payload)
+                with urllib.request.urlopen(urllib.request.Request(url, method='HEAD')) as r:
+                    self.assertEqual(int(r.headers['Content-Length']), len(payload))
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'Range': 'bytes=46-49'})) as r:
+                    self.assertEqual(r.status, 206)
+                    self.assertEqual(r.read(), b'PK\x03\x04')
+                    self.assertEqual(r.headers['Content-Range'], f'bytes 46-49/{len(payload)}')
+                jar.write_bytes(payload[:-1] + bytes([payload[-1] ^ 1]))
+                with self.assertRaises(ValueError):
+                    server.load_verified_local_jar(build, jar)
+        finally:
+            handler.builds, handler.local_jars = original
+
     def test_range_parser(self):
         self.assertEqual(server.parse_byte_range('bytes=10-19', 100), (10, 19))
         self.assertEqual(server.parse_byte_range('bytes=-5', 100), (95, 99))

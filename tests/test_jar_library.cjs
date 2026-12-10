@@ -90,6 +90,27 @@ vm.runInNewContext(fs.readFileSync(path.join(base,'sw-jar.js'),'utf8'), context)
   assert.equal((await resp.arrayBuffer()).byteLength,0);
   assert.equal(await lib.forget(build),true);
   assert.equal(await lib.cached(build),false);
+  // #65: Accept the exact MIME prefix, preserving original bytes and identity.
+  const prefix = Buffer.from('Content-Type: application/x-zip-compressed\r\n\r\n');
+  const prefixed = Buffer.concat([prefix, bytes]);
+  const identify = payload => ({sha256:crypto.createHash('sha256').update(payload).digest('hex'),size:payload.length});
+  const mimeBuild = identify(prefixed);
+  await lib.storeBytes(mimeBuild, Uint8Array.from(prefixed).buffer);
+  assert.equal(await lib.cached(mimeBuild),true);
+  const mimeUrl = new URL('emulator/jar/'+mimeBuild.sha256+'.jar',origin);
+  resp = await swFetch(new Request(mimeUrl));
+  assert.deepEqual(Buffer.from(await resp.arrayBuffer()),prefixed);
+  resp = await swFetch(new Request(mimeUrl,{headers:{Range:`bytes=${prefix.length}-${prefix.length+3}`}}));
+  assert.equal(resp.status,206);
+  assert.equal(resp.headers.get('Content-Range'),`bytes ${prefix.length}-${prefix.length+3}/${prefixed.length}`);
+  assert.deepEqual(Buffer.from(await resp.arrayBuffer()),bytes.subarray(0,4));
+  const changed = Buffer.from(prefixed); changed[changed.length-1] ^= 1;
+  await assert.rejects(lib.storeBytes(mimeBuild,Uint8Array.from(changed).buffer),/SHA-256 mismatch/);
+  for (const bad of [Buffer.concat([Buffer.from('arbitrary prefix'),bytes]),prefix,Buffer.concat([prefix,Buffer.from('PKxx')])]) {
+    await assert.rejects(lib.storeBytes(identify(bad),Uint8Array.from(bad).buffer),/not a JAR\/ZIP/);
+    assert.equal(await lib.cached(identify(bad)),false);
+  }
+  await lib.forget(mimeBuild);
   // Static GitHub Pages: the emulator JAR itself must receive range responses
   // even if the upstream static host returns a full-file HTTP 200.
   const runtime = new URL('emulator/freej2me-web.jar', origin);

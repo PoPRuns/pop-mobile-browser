@@ -27,6 +27,8 @@ To use a local collection of JAR files:
 python3 server.py --jar-dir '/PATH/TO/YOUR/JAR collection'
 ```
 
+JARs with the known `Content-Type: application/x-zip-compressed` MIME prefix (issue #65) are accepted without removing the prefix. The original size and SHA-256 must still match the catalogue.
+
 ## Repository layout
 
 - `index.html`, `assets/home.*`: game selection gallery

@@ -82,12 +82,22 @@
     return size;
   }
 
+  function hasGameJarSignature(bytes) {
+    // Some archived JARs retain this MIME header before the ZIP local header.
+    // Accept only this known prefix, not arbitrary data before a ZIP signature.
+    const prefix = 'Content-Type: application/x-zip-compressed\r\n\r\n';
+    const zipAt = offset => bytes.length >= offset + 4 &&
+      bytes[offset] === 80 && bytes[offset + 1] === 75 &&
+      bytes[offset + 2] === 3 && bytes[offset + 3] === 4;
+    return zipAt(0) || (zipAt(prefix.length) &&
+      Array.from(prefix).every((c, i) => bytes[i] === c.charCodeAt(0)));
+  }
+
   async function storeBytes(build, bytes) {
     await ensureWorker();
     const size = verifyInfo(build);
     if (bytes.byteLength !== size) throw new Error(`Wrong file size: expected ${size} bytes, got ${bytes.byteLength}`);
-    const magic = new Uint8Array(bytes, 0, 4);
-    if (magic[0] !== 80 || magic[1] !== 75 || magic[2] !== 3 || magic[3] !== 4)
+    if (!hasGameJarSignature(new Uint8Array(bytes)))
       throw new Error('This is not a JAR/ZIP file');
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
       .map(n => n.toString(16).padStart(2, '0')).join('');

@@ -64,6 +64,17 @@ EMULATOR_JAR_ARGS_REPLACEMENT = r"""
         }
 """
 EMULATOR_CACHED_JAR_HELPER = r"""
+function hasGameJarSignature(bytes) {
+  // Some archived JARs retain this MIME header before the ZIP local header.
+  // Accept only this known prefix, not arbitrary data before a ZIP signature.
+  const prefix = 'Content-Type: application/x-zip-compressed\r\n\r\n';
+  const zipAt = offset => bytes.length >= offset + 4 &&
+    bytes[offset] === 80 && bytes[offset + 1] === 75 &&
+    bytes[offset + 2] === 3 && bytes[offset + 3] === 4;
+  return zipAt(0) || (zipAt(prefix.length) &&
+    Array.from(prefix).every((c, i) => bytes[i] === c.charCodeAt(0)));
+}
+
 async function popGameJarPath(params, webRoot) {
     const filename = params.get('jar') || 'game.jar';
     // Local preview and upstream standalone launcher retain the HTTP route.
@@ -81,7 +92,7 @@ async function popGameJarPath(params, webRoot) {
         throw new Error('Verified JAR is missing from browser storage');
     }
     const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.length !== size || bytes[0] !== 80 || bytes[1] !== 75 || bytes[2] !== 3 || bytes[3] !== 4) {
+    if (bytes.length !== size || !hasGameJarSignature(bytes)) {
         throw new Error('Cached JAR size or ZIP signature is invalid');
     }
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
@@ -385,6 +396,15 @@ def parse_byte_range(header: str | None, length: int):
     return start, end
 
 
+# Keep the accepted signatures in sync with the browser and launcher checks.
+GAME_JAR_MIME_PREFIX = b'Content-Type: application/x-zip-compressed\r\n\r\n'
+GAME_JAR_ZIP_MAGIC = b'PK\x03\x04'
+
+
+def has_game_jar_signature(payload: bytes) -> bool:
+    return payload.startswith((GAME_JAR_ZIP_MAGIC, GAME_JAR_MIME_PREFIX + GAME_JAR_ZIP_MAGIC))
+
+
 def index_local_jars(folder: Path, builds: dict) -> tuple[dict[str, Path], dict]:
     """Recursively index JARs by their actual SHA-256, not their filenames.
 
@@ -410,7 +430,7 @@ def index_local_jars(folder: Path, builds: dict) -> tuple[dict[str, Path], dict]
                 continue
             digest = hashlib.sha256()
             with path.open('rb') as file:
-                if not file.read(4).startswith(b'PK'):
+                if not has_game_jar_signature(file.read(len(GAME_JAR_MIME_PREFIX) + len(GAME_JAR_ZIP_MAGIC))):
                     stats['unknownFiles'] += 1
                     continue
                 file.seek(0)
@@ -438,7 +458,7 @@ def load_verified_local_jar(build: dict, path: Path) -> bytes:
         payload = file.read(expected_size + 1)
     if len(payload) != expected_size:
         raise ValueError('Local JAR size changed since catalogue matching')
-    if hashlib.sha256(payload).hexdigest() != build['sha256'] or not payload.startswith(b'PK'):
+    if hashlib.sha256(payload).hexdigest() != build['sha256'] or not has_game_jar_signature(payload):
         raise ValueError('Local JAR SHA-256 mismatch; file may have changed since startup')
     return payload
 
