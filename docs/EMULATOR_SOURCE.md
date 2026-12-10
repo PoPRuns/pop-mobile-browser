@@ -100,8 +100,14 @@ The catalogue importer derives a `phoneType` hint from the workbook's `Device(s)
 
 The player's manual phone profile override is saved in browser storage per JAR SHA-256. Existing catalogues without `phoneType` retain the emulator's previous behavior until reimported. Older manual settings are not automatically migrated because they may be shared by multiple builds.
 
+## Classic graphics and input compatibility (#59/#60)
+
+The vendored JavaScript bridge ignores negative `drawArc` dimensions and non-positive `fillArc` dimensions as required by MIDP. Pointer press, drag and release (mouse and touch) share the same canvas-relative coordinate conversion using client coordinates and the bounding rectangle. These are frontend changes; no Java or MIDI binary rebuild is required.
+
+For CRC32 `86C839F8`, use `Queue repaint calls; Phone type: Siemens` in the workbook notes. The explicit `Phone type:` directive accepts Nokia, Siemens, Motorola and SonyEricsson, overrides automatic device inference, and preserves the historical device column. Manual per-JAR profile overrides remain available.
+
 ## Pages build and validation
 
-`tools/build_pages.py` generates the browser-ready `emulator/src/main.js` from unmodified upstream `web/src/main.js` using resolution, phone profile, FPS and numpad hooks defined in `server.py`. The source-only `docs/` directory is intentionally excluded from the Pages artifact. The released site includes the required license/third-party notices and links to the corresponding-source release above.
+`tools/build_pages.py` generates the browser-ready `emulator/src/main.js` from the vendored `web/src/main.js` using resolution, phone profile, FPS and numpad hooks defined in `server.py`. The source-only `docs/` directory is intentionally excluded from the Pages artifact. The released site includes the required license/third-party notices and links to the corresponding-source release above.
 
 Test locally with `python3 -m unittest discover -s tests -p 'test_*.py'`, `node tests/test_jar_library.cjs`, `node tests/test_pages_sw.cjs`, and `python3 tools/build_pages.py`. A browser audio acceptance test is still useful after future binary changes.

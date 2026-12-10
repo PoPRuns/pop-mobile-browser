@@ -1258,9 +1258,10 @@
     "489454dd957a14ef797860b6c173fe1c9964920b58cf1a2ab1540cb0e478d89a",
     "e141ae3a32720416529cb4fc58c0c98a09613527150194d4372c1641490e4a95",
     "9301d6f223266cacbc28047f6a27c6c036741b0eec1eafb765d8e02557745d32",
-    "cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d"
+    "cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d",
+    "a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786"
    ],
-   "count": 21,
+   "count": 22,
    "resolutions": [
     "240x260",
     "240x298",
@@ -1271,7 +1272,8 @@
     "176x220",
     "240x320",
     "128x128",
-    "130x130"
+    "130x130",
+    "176x204"
    ],
    "languages": [
     "English",
@@ -1284,6 +1286,7 @@
     "Nokia 6101",
     "Samsung SGH-F480",
     "LG KU990",
+    "Siemens",
     "Motorola",
     "Motorola RAZR V8"
    ],
@@ -1292,7 +1295,10 @@
     "Gameloft",
     "Gameloft SA / supplied by DrugsFan"
    ],
-   "notes": []
+   "notes": [
+    "Queue repaint calls",
+    "Limit FPS to 15"
+   ]
   },
   {
    "id": "Classic-G01",
@@ -1515,7 +1521,6 @@
     "deab37f4ed3ee68bc1f3b0678ad469fb3ae502da4f356cb2d4d978da8f7b19d5",
     "055d7cf2f60ce4bf8e2323e11542fcf9a9d644e8786798350adbef34e02f0e29",
     "5d2b8b5d4f3a32bea1c350d02d8a65f5fc990f787e0508700f1783e01159f32a",
-    "a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786",
     "b8523434f9ecfd8a9e021b0c97346261e395022d3cd5203905304de4e82e16c9",
     "71eeb055ce083e67e5462c666743f102b481ed7e2d0b468438b9934495743a5b",
     "be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1",
@@ -1528,7 +1533,7 @@
     "74dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4",
     "80dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3"
    ],
-   "count": 27,
+   "count": 26,
    "resolutions": [
     "128x160",
     "176x208",
@@ -27459,10 +27464,10 @@
    "sourceFilenames": "Prince of Persia Classic (Gameloft) (1.0.2) (CLDC-1.1, MIDP-2.0) (86C839F8).jar",
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft) (1.0.2) (CLDC-1.1, MIDP-2.0) (86C839F8).jar Prince of Persia Classic/Prince of Persia Classic (Gameloft) (1.0.2) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (3a6f6cc4716b75e7234f96910f13270d241ddca8a76603933ed87b40f01bfc8d).jar",
-   "device": "",
+   "device": "Siemens",
    "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Queue repaint calls",
    "crc32": "86C839F8",
    "sha1": "517412fcbbd0d4f63342fcd3b06ab46c4cb4e287",
    "sha256": "3a6f6cc4716b75e7234f96910f13270d241ddca8a76603933ed87b40f01bfc8d",
@@ -27487,9 +27492,10 @@
    "t2tCampaignVariant": "",
    "campaignStoredMaps": null,
    "campaignLoaderEntries": null,
-   "phoneType": null,
+   "phoneType": "Siemens",
    "unplayable": false,
    "fpsLimit": null,
+   "queuedPaint": true,
    "mainGameplayGroup": "?",
    "campaignClassification": "?-10"
   },
@@ -34197,7 +34203,7 @@
    "campaignClassification": "Classic-G02-8"
   },
   {
-   "group": "Classic-G02",
+   "group": "?",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -34205,7 +34211,7 @@
    "cldc": "1.0",
    "midp": "2.0",
    "resolution": "176x204",
-   "language": "English",
+   "language": "Russian",
    "aboutName": "NA",
    "aboutVersion": "v1.0.3",
    "aboutAuthor": "2007 Gameloft",
@@ -34214,7 +34220,7 @@
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786).jar",
    "device": "Motorola",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Limit FPS to 15",
    "notesGameplay2": "",
    "crc32": "A8C1F61B",
    "sha1": "fe5ea27c3bd025fd7ebafbee3790424898f410ef",
@@ -34241,9 +34247,9 @@
    "campaignLoaderEntries": null,
    "phoneType": "Motorola",
    "unplayable": false,
-   "fpsLimit": null,
-   "mainGameplayGroup": "Classic-G02",
-   "campaignClassification": "Classic-G02-8"
+   "fpsLimit": 15,
+   "mainGameplayGroup": "?",
+   "campaignClassification": "?-8"
   },
   {
    "group": "Classic-G02",

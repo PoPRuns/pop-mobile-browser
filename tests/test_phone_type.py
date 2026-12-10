@@ -40,6 +40,15 @@ class PhoneTypeTests(unittest.TestCase):
             with self.subTest(device=device):
                 self.assertEqual(importer.classify_device(device), expected)
 
+    def test_explicit_phone_profile_note(self):
+        self.assertEqual(importer.classify_phone_override(['Queue repaint calls; phone TYPE: siemens']), 'Siemens')
+        self.assertEqual(importer.classify_phone_override(['Phone type: Nokia', 'Phone type: nokia']), 'Nokia')
+        self.assertIsNone(importer.classify_phone_override(['Try phone type: Siemens']))
+        with self.assertRaisesRegex(ValueError, 'conflicting phone types'):
+            importer.classify_phone_override(['Phone type: Nokia', 'Phone type: Siemens'])
+        with self.assertRaisesRegex(ValueError, 'unsupported phone type'):
+            importer.classify_phone_override(['Phone type: unknown'])
+
     @unittest.skipUnless(shutil.which('node'), 'Node.js required for bridge mock')
     def test_launcher_and_per_build_overrides(self):
         app = (ROOT / 'assets/app.js').read_text()

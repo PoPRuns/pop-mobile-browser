@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create a no-Python GitHub Pages deployment from the tracked PoP Mobile source.
 
-The vendored upstream freej2me-web source remains untouched. The generated
+The generated
 emulator/src/main.js includes the same resolution/numpad adapters that the
 local preview server adds at request time.
 """
@@ -59,7 +59,7 @@ def build_site(output: Path):
     # Bust cached launcher modules when the player adapter changes.
     run_html = emulator / 'run.html'
     run_html.write_text(run_html.read_text(encoding='utf-8').replace(
-        'src="src/main.js"', 'src="src/main.js?v=jar-gate-3"', 1), encoding='utf-8')
+        'src="src/main.js"', 'src="src/main.js?v=classic-arc-1"', 1), encoding='utf-8')
     # Preserve upstream license in the downloadable static distribution.
     shutil.copy2(ROOT / 'vendor/freej2me-web/LICENSE', emulator / 'LICENSE')
     # Avoid Jekyll filtering underscore-named files on a project Pages site.

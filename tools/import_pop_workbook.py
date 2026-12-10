@@ -120,6 +120,23 @@ def classify_queued_paint(notes):
     return any(QUEUED_PAINT_NOTE.search(note) for note in notes if note)
 
 
+def classify_phone_override(notes):
+    """Explicit playback profile, independent of historical device metadata."""
+    names = {name.lower(): name for name in PHONE_TYPES}
+    matches = set()
+    for note in notes:
+        for part in re.split(r'[;\n]', note or ''):
+            match = re.fullmatch(r'\s*phone\s+type\s*:\s*(.*?)\s*', part, re.IGNORECASE)
+            if match:
+                profile = names.get(match.group(1).lower())
+                if profile is None:
+                    raise ValueError('unsupported phone type: ' + match.group(1))
+                matches.add(profile)
+    if len(matches) > 1:
+        raise ValueError('conflicting phone types: ' + ', '.join(sorted(matches)))
+    return next(iter(matches), None)
+
+
 def as_text(value):
     return '' if value is None else str(value).strip()
 
@@ -237,6 +254,9 @@ def convert(input_path, output):
             notes = [values[k] for k in ('notesGeneral', 'notesGameplay', 'notesGameplay2')]
             try:
                 values['unplayable'], values['fpsLimit'] = classify_notes(notes)
+                override = classify_phone_override(notes)
+                if override is not None:
+                    values['phoneType'] = override
             except ValueError as error:
                 errors.append(f'{sheet_name} row {sheet_row}: {error}'); continue
             if classify_queued_paint(notes):

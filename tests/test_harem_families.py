@@ -55,7 +55,7 @@ class FamilyTests(unittest.TestCase):
         ws = wb['Harem Adventures']
         for i, (group, notes) in enumerate([
             ('HA-G01-a', ['', '', '']),
-            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls']),
+            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls; Phone type: Siemens']),
             ('HA-G02', ['', 'Unplayable, text broken', '']),
             ('HA-G03', ['Limit FPS to 30', '', '']),
         ], 1):
@@ -78,7 +78,7 @@ class FamilyTests(unittest.TestCase):
             self.assertEqual([g['count'] for g in result['families']], [2, 1, 1])
             self.assertEqual([b['family'] for b in result['builds']], ['HA-G01','HA-G01','HA-G02','HA-G03'])
             self.assertEqual([b['variant'] for b in result['builds']], ['a','b','',''])
-            self.assertEqual([b['phoneType'] for b in result['builds']], ['Siemens','Nokia',None,'SonyEricsson'])
+            self.assertEqual([b['phoneType'] for b in result['builds']], ['Siemens','Siemens',None,'SonyEricsson'])
             self.assertEqual(result['builds'][0]['device'], 'Siemens S55')
             self.assertEqual([b['fpsLimit'] for b in result['builds']], [None,15,None,30])
             self.assertEqual([b.get('queuedPaint', False) for b in result['builds']], [False,True,False,False])
