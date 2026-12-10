@@ -42,10 +42,11 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('pop-mobile:resolution', main)
             self.assertIn("next.searchParams.set('popNativeRestart', '1')", main)
             self.assertIn('...popFpsNatives', main)
-            self.assertIn('libcanvasgraphics.js?v=classic-arc-1', main)
+            self.assertIn('libcanvasgraphics.js?v=classic-clip-1', main)
             self.assertIn('...pointerCoordinates(e)', main)
             self.assertIn('if (width < 0 || height < 0) return;', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
-            self.assertIn('src/main.js?v=classic-archive-1', (site / 'emulator/run.html').read_text())
+            self.assertIn('Math.max(0, clipWidth), Math.max(0, clipHeight)', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
+            self.assertIn('src/main.js?v=classic-clip-1', (site / 'emulator/run.html').read_text())
             for html_name in ('index.html','catalogue.html'):
                 self.assertIn('Built with CheerpJ', (site / html_name).read_text())
                 self.assertNotIn('href="identify.html"', (site / html_name).read_text())

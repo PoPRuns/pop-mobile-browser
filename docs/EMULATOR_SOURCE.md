@@ -106,6 +106,10 @@ The vendored JavaScript bridge ignores negative `drawArc` dimensions and non-pos
 
 For CRC32 `86C839F8`, use `Queue repaint calls; Phone type: Siemens` in the workbook notes. The explicit `Phone type:` directive accepts Nokia, Siemens, Motorola and SonyEricsson, overrides automatic device inference, and preserves the historical device column. Manual per-JAR profile overrides remain available.
 
+## Classic empty clipping regions (#58)
+
+The JavaScript graphics bridge clamps negative clip width and height to zero before constructing the HTML Canvas clipping path. MIDP requires a zero or negative dimension to produce an empty clip. In the affected Classic menu, a background restoration draw with clip `(102400, 102400, -204800, -204800)` would otherwise overwrite the entire menu. The correction retains the game’s original incremental rendering and animation logic, and does not change the Java or MIDI binaries.
+
 ## Pages build and validation
 
 `tools/build_pages.py` generates the browser-ready `emulator/src/main.js` from the vendored `web/src/main.js` using resolution, phone profile, FPS and numpad hooks defined in `server.py`. The source-only `docs/` directory is intentionally excluded from the Pages artifact. The released site includes the required license/third-party notices and links to the corresponding-source release above.
