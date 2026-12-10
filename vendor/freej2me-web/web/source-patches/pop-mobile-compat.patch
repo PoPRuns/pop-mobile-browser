@@ -1818,10 +1818,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..3998bfad46cd69cf23771058cafbfb60545b834b
+index 0000000000000000000000000000000000000000..c0b13573be78b7fd775b56eed3d81faea9bca2cc
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,326 @@
+@@ -0,0 +1,360 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1879,6 +1879,9 @@ index 0000000000000000000000000000000000000000..3998bfad46cd69cf23771058cafbfb60
 +            return wrapClassicPolling(downstream, owner, 1, 1, "#71 frame");
 +        if ("f".equals(owner) && "2dcdfb486aab310a6b3827cad6b2f737fe8af484026478d03188ba07a9232578".equals(hex.toString()))
 +            return wrapClassicVolume(downstream);
++        // Classic #73: JAM renamed the Nokia canvas callbacks and retargeted repaint.
++        if ("b".equals(owner) && "9a09e7ef874e7d202d13a1a8dcc6d1dba2789c2e6276e37ea33e48a180a6121a".equals(hex.toString()))
++            return wrapClassic73(downstream);
 +        // #70: the LG U8360 build runs too fast at its original 50 ms interval.
 +        if ("e".equals(owner) && "1b22302bdf47f36a5812ababb6101d2bf9626816b58f875d38101b46aa6ea2bb".equals(hex.toString()))
 +            return wrapClassic70(downstream);
@@ -2144,6 +2147,37 @@ index 0000000000000000000000000000000000000000..3998bfad46cd69cf23771058cafbfb60
 +                if (edits != 1) throw new IllegalStateException("Unexpected Classic Samsung volume call");
 +                super.visitEnd();
 +                System.out.println("[POP-COMPAT] Applied Classic issue #71 Samsung volume fix");
++            }
++        };
++    }
++
++    /** Restore the three verified differences from the unadapted Nokia canvas. */
++    private static ClassVisitor wrapClassic73(ClassVisitor downstream) {
++        return new ClassAdapter(downstream) {
++            private int presses, releases, repaints;
++            public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] ex) {
++                if ("(I)V".equals(desc)) {
++                    if ("KEYPRESSED".equals(name)) { name = "keyPressed"; presses++; }
++                    else if ("KEYRELEASED".equals(name)) { name = "keyReleased"; releases++; }
++                    else if ("keyPressed".equals(name) || "keyReleased".equals(name))
++                        throw new IllegalStateException("Unexpected duplicate Classic key callback");
++                }
++                return new MethodAdapter(super.visitMethod(access, name, desc, sig, ex)) {
++                    public void visitMethodInsn(int op, String cls, String method, String desc) {
++                        if (op == INVOKEVIRTUAL && "com/hellomoto/fullscreen/FullCn".equals(cls)
++                                && "repaint".equals(method) && "()V".equals(desc)) {
++                            cls = "javax/microedition/lcdui/Canvas";
++                            repaints++;
++                        }
++                        super.visitMethodInsn(op, cls, method, desc);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (presses != 1 || releases != 1 || repaints != 1)
++                    throw new IllegalStateException("Unexpected Classic JAM canvas layout");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied Classic issue #73 JAM canvas fix");
 +            }
 +        };
 +    }

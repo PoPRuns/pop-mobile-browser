@@ -36,6 +36,7 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#70](https://github.com/PoPRuns/pop-mobile-browser/issues/70) | Classic (LG U8360) | Change the two 50 ms clock divisors in verified `e.run()` to 76 ms (CRC32 `3F3FA186`), matching the LG U880 reference in emulator tests. CRC32 `08598551` instead uses the workbook `Queue repaint calls` setting. |
 | [#64](https://github.com/PoPRuns/pop-mobile-browser/issues/64) | Classic | Replace the verified audio polling yield in shared `d.run()` with an interruption-safe 1 ms sleep (CRC32 `80B1E13B`, `D13D0727`, `CF079A77`, `BC17162F`). |
 | [#71](https://github.com/PoPRuns/pop-mobile-browser/issues/71) | Classic | For `893EE597`, replace the third audio yield in `c.run()` and the frame yield in `g.run()` with 1 ms sleeps; for `8AAF87CB`, normalize the verified Samsung AudioClip volume call from 100 to 5. The shared Samsung format lookup now uses `type - 1`. |
+| [#73](https://github.com/PoPRuns/pop-mobile-browser/issues/73) | Classic | Restore the standard key callbacks and repaint owner in the verified JAM-adapted `b.class` of CRC32 `01A83997`. |
 
 Game-specific fixes are applied at class load time using exact SHA-256 class fingerprints. The Samsung AudioClip format correction applies emulator-wide. Original game JARs and MIDI/media binaries remain unchanged; #70 intentionally adjusts a frame interval target. Precise timing equivalence has not been established.
 
@@ -71,6 +72,8 @@ The issue #70 binary update replaces only `T2TSchedulingCompat` and its nested c
 
 The #64/#71 update replaces only `T2TSchedulingCompat` and its nested classes (compiled with `javac --release 8`) and `com.samsung.util.AudioClip` (the tested ASM index correction). The corresponding source patch includes both changes. The pre-existing #67 source gap remains. Audio distortion was observed in experimental gameplay tests and is not claimed fixed.
 
+The #73 update replaces only `T2TSchedulingCompat` and its nested classes (`javac --release 8`). It restores the three verified bytecode differences in the affected canvas rather than distributing any game class. The pre-existing #67 source gap remains.
+
 A local build may have a different archive hash, for example due to compiler or ZIP metadata. The published-binary fingerprint checks below still refer to the distributed JAR; replacing it for a new release requires the usual binary validation and release metadata updates. Rebuilding the Java component does not rebuild the media or MIDI WebAssembly modules.
 
 The v0.1.0 corresponding-source archive, cumulative patch and current site adapter sources document the runtime changes, except for the pre-existing #67 source gap noted above.
@@ -79,7 +82,7 @@ The v0.1.0 corresponding-source archive, cumulative patch and current site adapt
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `eb10f5e2590ca4166e913ca15d85575b181399d53d9664f96b210e3f4eb93240` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `409a10c9dece7bcdd08ecd9f59137e739c60901195b467f1ad3c5b3134d827f5` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
