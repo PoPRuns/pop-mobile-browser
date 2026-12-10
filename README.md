@@ -29,6 +29,8 @@ python3 server.py --jar-dir '/PATH/TO/YOUR/JAR collection'
 
 JARs with the known `Content-Type: application/x-zip-compressed` MIME prefix (issue #65) are accepted without removing the prefix. The original size and SHA-256 must still match the catalogue.
 
+For the two malformed Classic archives in issue #61, the launcher verifies the original size and SHA-256, then verifies and uses the intact embedded JAR prefix in memory. The original archived files, catalogue identities, and browser cache entries are unchanged. Other JARs are not truncated.
+
 ## Repository layout
 
 - `index.html`, `assets/home.*`: game selection gallery

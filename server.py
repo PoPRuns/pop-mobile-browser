@@ -75,29 +75,63 @@ function hasGameJarSignature(bytes) {
     Array.from(prefix).every((c, i) => bytes[i] === c.charCodeAt(0)));
 }
 
+// #61: the full original hashes identify two archives with appended duplicate
+// central directories. Only the exact, independently verified prefixes are used.
+// Keep original bytes in the catalogue, browser cache and HTTP responses.
+const popJarRecoveries = new Map([
+    ['9a260f90eaed88a3e498c89b087c62ced64958144259152d3b02c650722861b2', {
+        size: 692777, prefixSize: 667106,
+        prefixSha: 'b6597eca7735f76353f84d0695e20253dc17bc4c07ef82899a162d3836bd54a9'
+    }], // 880E4C45 -> 757474BC
+    ['a34cd4a319f2cd0f3c93d131001fcff2bbb26957d20bc5864a85c8332b2fa151', {
+        size: 678198, prefixSize: 648132,
+        prefixSha: 'e9ae197431870faa6dd7635b2f355a6555d9896a85be78beae01bfe03dac455b'
+    }] // EC642B51 -> 1A0471D3
+]);
+
+async function popJarDigest(bytes) {
+    return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
+        .map(n => n.toString(16).padStart(2, '0')).join('');
+}
+
 async function popGameJarPath(params, webRoot) {
     const filename = params.get('jar') || 'game.jar';
-    // Local preview and upstream standalone launcher retain the HTTP route.
-    if (params.get('jarSource') !== 'cache') return webRoot + '/jar/' + filename;
     const sha = /^([a-f0-9]{64})\.jar$/.exec(filename)?.[1];
+    const recovery = popJarRecoveries.get(sha);
+    const cached = params.get('jarSource') === 'cache';
+    // Ordinary local and standalone launches keep the existing HTTP path.
+    if (!cached && !recovery) return webRoot + '/jar/' + filename;
     const size = Number(params.get('jarSize'));
-    if (!sha || !Number.isSafeInteger(size) || size < 4 || size > 8 * 1024 * 1024) {
-        throw new Error('Invalid cached JAR identity');
+    if (!sha || !Number.isSafeInteger(size) || size < 4 || size > 8 * 1024 * 1024 ||
+        (recovery && size !== recovery.size)) {
+        throw new Error('Invalid verified JAR identity');
     }
-    const cache = await caches.open('pop-mobile-verified-jars-v1');
     const request = new Request(new URL('jar/' + filename, location.href).href);
-    const response = await cache.match(request);
-    if (!response?.ok || response.headers.get('X-PoP-Verified-SHA256') !== sha ||
-        Number(response.headers.get('X-PoP-JAR-Size')) !== size) {
-        throw new Error('Verified JAR is missing from browser storage');
+    let response;
+    if (cached) {
+        const cache = await caches.open('pop-mobile-verified-jars-v1');
+        response = await cache.match(request);
+        if (!response?.ok || response.headers.get('X-PoP-Verified-SHA256') !== sha ||
+            Number(response.headers.get('X-PoP-JAR-Size')) !== size) {
+            throw new Error('Verified JAR is missing from browser storage');
+        }
+    } else {
+        response = await fetch(request, {cache: 'no-store'});
+        if (!response.ok) throw new Error('Verified local JAR is unavailable');
     }
-    const bytes = new Uint8Array(await response.arrayBuffer());
+    let bytes = new Uint8Array(await response.arrayBuffer());
     if (bytes.length !== size || !hasGameJarSignature(bytes)) {
-        throw new Error('Cached JAR size or ZIP signature is invalid');
+        throw new Error('Verified JAR size or ZIP signature is invalid');
     }
-    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
-        .map(n => n.toString(16).padStart(2, '0')).join('');
-    if (digest !== sha) throw new Error('Cached JAR SHA-256 mismatch');
+    if (await popJarDigest(bytes) !== sha) throw new Error('Verified JAR SHA-256 mismatch');
+    if (recovery) {
+        bytes = bytes.slice(0, recovery.prefixSize);
+        if (bytes.length !== recovery.prefixSize || !hasGameJarSignature(bytes) ||
+            await popJarDigest(bytes) !== recovery.prefixSha) {
+            throw new Error('Recovered JAR SHA-256 mismatch');
+        }
+        console.info(`PoP Mobile: recovered intact JAR prefix for ${sha} (#61)`);
+    }
     const path = '/str/' + filename;
     // CheerpJ 3 supports binary Uint8Array in /str/ after cheerpjInit resolves.
     cheerpOSAddStringFile(path, bytes);
