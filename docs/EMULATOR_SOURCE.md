@@ -34,8 +34,10 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#50](https://github.com/PoPRuns/pop-mobile-browser/issues/50) | The Two Thrones | Add an interruption-safe 1 ms sleep at the verified `e.run()` audio polling loop header (CRC32 `337769D5`), leaving frame timing unchanged. |
 | [#68](https://github.com/PoPRuns/pop-mobile-browser/issues/68) / [#69](https://github.com/PoPRuns/pop-mobile-browser/issues/69) | Harem Adventures – Alternate Edition (Siemens C55/M50) | Initialize the pending menu-transition sentinel to -1 before first paint and add an interruption-safe 1 ms sleep inside the frame-deadline polling loop for six JARs (CRC32 `A791260A`, `6A1A60CE`, `94AD1927`, `B654CC46`, `9586EB5D`, `11103A1F`). Original 100 ms frame deadline retained. |
 | [#70](https://github.com/PoPRuns/pop-mobile-browser/issues/70) | Classic (LG U8360) | Change the two 50 ms clock divisors in verified `e.run()` to 76 ms (CRC32 `3F3FA186`), matching the LG U880 reference in emulator tests. CRC32 `08598551` instead uses the workbook `Queue repaint calls` setting. |
+| [#64](https://github.com/PoPRuns/pop-mobile-browser/issues/64) | Classic | Replace the verified audio polling yield in shared `d.run()` with an interruption-safe 1 ms sleep (CRC32 `80B1E13B`, `D13D0727`, `CF079A77`, `BC17162F`). |
+| [#71](https://github.com/PoPRuns/pop-mobile-browser/issues/71) | Classic | For `893EE597`, replace the third audio yield in `c.run()` and the frame yield in `g.run()` with 1 ms sleeps; for `8AAF87CB`, normalize the verified Samsung AudioClip volume call from 100 to 5. The shared Samsung format lookup now uses `type - 1`. |
 
-All fixes are applied at class load time using exact SHA-256 class fingerprints. Original game JARs and MIDI/media binaries remain unchanged; #70 intentionally adjusts a frame interval target. Precise timing equivalence has not been established.
+Game-specific fixes are applied at class load time using exact SHA-256 class fingerprints. The Samsung AudioClip format correction applies emulator-wide. Original game JARs and MIDI/media binaries remain unchanged; #70 intentionally adjusts a frame interval target. Precise timing equivalence has not been established.
 
 ## Rebuild the Java emulator
 
@@ -67,6 +69,8 @@ The issue #68/#69 binary update was built incrementally from the distributed iss
 
 The issue #70 binary update replaces only `T2TSchedulingCompat` and its nested classes in the supplied runtime (`e0ef3f43eaaa24289fd8d1b32b7e7c085a66c3158f623e34c5cfd04c8b48de81`), compiled with `javac --release 8`. That runtime also contains `GB67RenderCompat` and `GB67Flush` not represented in the cumulative source patch. The #70 update preserves these classes and their hooks unchanged; the corresponding #67 source must be restored before claiming a complete source rebuild of the distributed binary.
 
+The #64/#71 update replaces only `T2TSchedulingCompat` and its nested classes (compiled with `javac --release 8`) and `com.samsung.util.AudioClip` (the tested ASM index correction). The corresponding source patch includes both changes. The pre-existing #67 source gap remains. Audio distortion was observed in experimental gameplay tests and is not claimed fixed.
+
 A local build may have a different archive hash, for example due to compiler or ZIP metadata. The published-binary fingerprint checks below still refer to the distributed JAR; replacing it for a new release requires the usual binary validation and release metadata updates. Rebuilding the Java component does not rebuild the media or MIDI WebAssembly modules.
 
 The v0.1.0 corresponding-source archive, cumulative patch and current site adapter sources document the runtime changes, except for the pre-existing #67 source gap noted above.
@@ -75,7 +79,7 @@ The v0.1.0 corresponding-source archive, cumulative patch and current site adapt
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `806fcc94b778f8928dba15659a3657527890b56affde720d4fa7a7df1783fed0` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `eb10f5e2590ca4166e913ca15d85575b181399d53d9664f96b210e3f4eb93240` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

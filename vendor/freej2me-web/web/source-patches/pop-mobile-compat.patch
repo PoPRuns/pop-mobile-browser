@@ -1818,10 +1818,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..b6eef6f3fa4e88545448216e17c22e4078cfc775
+index 0000000000000000000000000000000000000000..3998bfad46cd69cf23771058cafbfb60545b834b
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,243 @@
+@@ -0,0 +1,326 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1833,7 +1833,7 @@ index 0000000000000000000000000000000000000000..b6eef6f3fa4e88545448216e17c22e40
 +import org.objectweb.asm.Label;
 +import org.objectweb.asm.Opcodes;
 +
-+/** Verified T2T scheduling changes and Classic issue #70 timing adjustment. */
++/** Verified T2T and Classic scheduling and audio compatibility changes. */
 +final class T2TSchedulingCompat implements Opcodes {
 +    private static final String SLEEP = "pop42$sleep";
 +
@@ -1870,6 +1870,15 @@ index 0000000000000000000000000000000000000000..b6eef6f3fa4e88545448216e17c22e40
 +            if (n < 16) hex.append('0');
 +            hex.append(Integer.toHexString(n));
 +        }
++        // Classic #64/#71: exact class fingerprints from successful gameplay tests.
++        if ("d".equals(owner) && "12c261f0f5f671cdefd8056582d24864bffecc7e9857914055e81a0d24fec32d".equals(hex.toString()))
++            return wrapClassicPolling(downstream, owner, 1, 1, "#64 audio");
++        if ("c".equals(owner) && "2df7227fcc8e9e3cf5dc8e4ade37a5e668789f3aef9c8c11ad460729615dc7bf".equals(hex.toString()))
++            return wrapClassicPolling(downstream, owner, 3, 3, "#71 audio");
++        if ("g".equals(owner) && "9883636bd4167261f9eba2c74b2a017a456d5c4294ca33c81c6042094ab948d2".equals(hex.toString()))
++            return wrapClassicPolling(downstream, owner, 1, 1, "#71 frame");
++        if ("f".equals(owner) && "2dcdfb486aab310a6b3827cad6b2f737fe8af484026478d03188ba07a9232578".equals(hex.toString()))
++            return wrapClassicVolume(downstream);
 +        // #70: the LG U8360 build runs too fast at its original 50 ms interval.
 +        if ("e".equals(owner) && "1b22302bdf47f36a5812ababb6101d2bf9626816b58f875d38101b46aa6ea2bb".equals(hex.toString()))
 +            return wrapClassic70(downstream);
@@ -2064,6 +2073,80 @@ index 0000000000000000000000000000000000000000..b6eef6f3fa4e88545448216e17c22e40
 +        };
 +    }
 +
++
++    /** Replace only the verified yield call; preserve the game's timing constants. */
++    private static ClassVisitor wrapClassicPolling(ClassVisitor downstream, final String owner,
++            final int expected, final int selected, final String description) {
++        final String pause = "pop$pollPause";
++        return new ClassAdapter(downstream) {
++            private int runs, hits, edits;
++            public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] ex) {
++                MethodVisitor target = super.visitMethod(access, name, desc, sig, ex);
++                if (pause.equals(name)) throw new IllegalStateException("Unexpected existing polling helper");
++                if (!"run".equals(name) || !"()V".equals(desc)) return target;
++                runs++;
++                return new MethodAdapter(target) {
++                    public void visitMethodInsn(int op, String cls, String name, String desc) {
++                        if (op == INVOKESTATIC && "java/lang/Thread".equals(cls) && "yield".equals(name)
++                                && "()V".equals(desc) && ++hits == selected) {
++                            super.visitMethodInsn(INVOKESTATIC, owner, pause, "()V");
++                            edits++;
++                            return;
++                        }
++                        super.visitMethodInsn(op, cls, name, desc);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (runs != 1 || hits != expected || edits != 1)
++                    throw new IllegalStateException("Unexpected Classic polling layout");
++                MethodVisitor m = super.visitMethod(ACC_PRIVATE | ACC_STATIC, pause, "()V", null, null);
++                Label start = new Label(), end = new Label(), handler = new Label(), done = new Label();
++                m.visitCode();
++                m.visitTryCatchBlock(start, end, handler, "java/lang/InterruptedException");
++                m.visitLabel(start);
++                m.visitInsn(LCONST_1);
++                m.visitMethodInsn(INVOKESTATIC, "java/lang/Thread", "sleep", "(J)V");
++                m.visitLabel(end);
++                m.visitJumpInsn(GOTO, done);
++                m.visitLabel(handler);
++                m.visitInsn(POP);
++                m.visitLabel(done);
++                m.visitInsn(RETURN);
++                m.visitMaxs(2, 0);
++                m.visitEnd();
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied Classic issue " + description + " polling fix");
++            }
++        };
++    }
++
++    /** #71: this game passes 100 to the Samsung API, whose maximum volume is 5. */
++    private static ClassVisitor wrapClassicVolume(ClassVisitor downstream) {
++        return new ClassAdapter(downstream) {
++            private int edits;
++            public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] ex) {
++                MethodVisitor target = super.visitMethod(access, name, desc, sig, ex);
++                if (!"F".equals(name) || !"(I)V".equals(desc)) return target;
++                return new MethodAdapter(target) {
++                    public void visitMethodInsn(int op, String cls, String name, String desc) {
++                        if (op == INVOKEVIRTUAL && "com/samsung/util/AudioClip".equals(cls)
++                                && "play".equals(name) && "(II)V".equals(desc)) {
++                            super.visitInsn(POP);
++                            super.visitInsn(ICONST_5);
++                            edits++;
++                        }
++                        super.visitMethodInsn(op, cls, name, desc);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (edits != 1) throw new IllegalStateException("Unexpected Classic Samsung volume call");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied Classic issue #71 Samsung volume fix");
++            }
++        };
++    }
 +}
 diff --git a/src/org/recompile/mobile/T2TSoftkeyCompat.java b/src/org/recompile/mobile/T2TSoftkeyCompat.java
 new file mode 100644
@@ -2282,3 +2365,15 @@ index 0000000000000000000000000000000000000000..9ec8fba1e61caa01e41fd7fc768424e1
 +  }catch(Exception e){throw new IllegalStateException("PoP Siemens HA patch failed for "+name,e);}
 + }
 +}
+
+diff --git a/src/com/samsung/util/AudioClip.java b/src/com/samsung/util/AudioClip.java
+--- a/src/com/samsung/util/AudioClip.java
++++ b/src/com/samsung/util/AudioClip.java
+@@ -72,6 +72,6 @@
+ 	private final String getContentType(int type) {
+ 		if (type < 1 || type > 3) {
+ 			return "audio/midi";
+ 		}
+-		return FORMATS[type];
++		return FORMATS[type - 1];
+ 	}
