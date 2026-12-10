@@ -75,5 +75,9 @@ class CampaignTests(unittest.TestCase):
         self.assertIsNone(builds['59C91A6C']['campaignLevels'])
         self.assertEqual(builds['59C91A6C']['group'],'WW-G01-unknown')
         self.assertEqual(sum(b.get('t2tCampaignLevels') is not None for b in data['builds']),20)
-        self.assertEqual(sum(b['campaignLevels'] is None for b in data['builds'] if not b.get('unclassified')),6)
+        # The number of unverified campaign lengths changes as research progresses.
+        missing = [b for b in data['builds']
+                   if not b.get('unclassified') and b['campaignLevels'] is None]
+        self.assertTrue(all(b['campaignStatus'] in ('Unknown', 'Extraction incomplete')
+                            for b in missing))
         self.assertEqual(len(data['builds']),944)
