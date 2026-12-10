@@ -1,6 +1,6 @@
 {
  "schemaVersion": 3,
- "source": "PoP Java Games (2026 database)(1).xlsm",
+ "source": "PoP Java Games (2026 database).xlsm",
  "notice": "Research classifications and provisional campaign counts are imported from the supplied workbook. No JAR files are bundled.",
  "games": [
   {
@@ -58,7 +58,7 @@
    "year": "2007",
    "description": "Classic reimagined for Java ME devices.",
    "count": 186,
-   "groups": 11,
+   "groups": 10,
    "resolutions": 30,
    "languages": 6,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 221,
+  "groups": 220,
   "games": 9,
   "resolutions": 57,
   "languages": 11,
@@ -1430,9 +1430,10 @@
     "ec1c27f26f363873577dbade40ef08014079bcba8d17518c2d06eeedd72770a3",
     "d7fa852c4c306c47bac737b712c093bb9d4661ec3efa31677b199042ce056349",
     "d37c1a438356ea82c0b0abaa29507a5f1112dda9c7dbbb5584a316aa1ba37ec8",
-    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e"
+    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e",
+    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
    ],
-   "count": 48,
+   "count": 49,
    "resolutions": [
     "176x220",
     "208x208",
@@ -1441,7 +1442,8 @@
     "220x176",
     "240x320",
     "176x205",
-    "176x204"
+    "176x204",
+    "240x300"
    ],
    "languages": [
     "Russian",
@@ -1467,7 +1469,8 @@
     "Samsung SGH-D900, D600",
     "Sony Ericsson W910i",
     "Nokia 5000d",
-    "Nokia E50"
+    "Nokia E50",
+    "Motorola E1000, RAZR V3xx"
    ],
    "vendors": [
     "Gameloft SA",
@@ -1516,11 +1519,14 @@
    "unclassified": false,
    "buildIds": [
     "16c64d05a9edc181743f638026b5f0d4cd5f9ff7a1b79fdbf7e9b1c256604768",
-    "2e288e6b7cd9fe074f922e0fbbd4d51404e0a1d1e308e00da6fe441197d08e9f"
+    "2e288e6b7cd9fe074f922e0fbbd4d51404e0a1d1e308e00da6fe441197d08e9f",
+    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
    ],
-   "count": 2,
+   "count": 4,
    "resolutions": [
-    "176x220"
+    "176x220",
+    "128x160"
    ],
    "languages": [
     "English",
@@ -1539,23 +1545,18 @@
    "title": "Prince of Persia: Classic",
    "unclassified": false,
    "buildIds": [
-    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334",
-    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334"
    ],
-   "count": 2,
+   "count": 1,
    "resolutions": [
-    "208x208",
-    "240x300"
+    "208x208"
    ],
    "languages": [
     "English"
    ],
-   "devices": [
-    "Motorola E1000, RAZR V3xx"
-   ],
+   "devices": [],
    "vendors": [
-    "Gameloft SA/Dedomil",
-    "Gameloft SA"
+    "Gameloft SA/Dedomil"
    ],
    "notes": []
   },
@@ -1708,29 +1709,6 @@
     "Nokia 6101",
     "Samsung SGH-E350, J700, E370"
    ],
-   "vendors": [
-    "Gameloft SA"
-   ],
-   "notes": []
-  },
-  {
-   "id": "Classic-G03-6",
-   "game": "classic",
-   "collection": "Classic",
-   "title": "Prince of Persia: Classic",
-   "unclassified": false,
-   "buildIds": [
-    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
-    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
-   ],
-   "count": 2,
-   "resolutions": [
-    "128x160"
-   ],
-   "languages": [
-    "Russian"
-   ],
-   "devices": [],
    "vendors": [
     "Gameloft SA"
    ],
@@ -7175,9 +7153,11 @@
     "16c64d05a9edc181743f638026b5f0d4cd5f9ff7a1b79fdbf7e9b1c256604768",
     "2e288e6b7cd9fe074f922e0fbbd4d51404e0a1d1e308e00da6fe441197d08e9f",
     "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334",
-    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db",
+    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
    ],
-   "count": 133
+   "count": 135
   },
   {
    "id": "Classic-G02",
@@ -7228,11 +7208,9 @@
     "cd7240aeba5b036f8d867bbc55e775928bc703dd2f96aeb8bc50525f01ec3c81",
     "f5a7474538a702ce54e56f1d9bd899c4b49a532ae22234482c5a4c423fdecb42",
     "97510a48a52a662a2a54100270ab7c30b8b1e9bcee0f9796df39f7dd999b0310",
-    "dc72164d5d6257808fbefb6e7938a2a6277a15cb577128f570bca470ae934a54",
-    "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
-    "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc"
+    "dc72164d5d6257808fbefb6e7938a2a6277a15cb577128f570bca470ae934a54"
    ],
-   "count": 16
+   "count": 14
   },
   {
    "id": "Classic-G04",
@@ -33871,7 +33849,7 @@
    "campaignClassification": "Classic-G01-unknown"
   },
   {
-   "group": "Classic-G01-unknown",
+   "group": "Classic-G01-8",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -33903,13 +33881,13 @@
    "size": 350662,
    "sheetRow": 134,
    "legacyGroup": "Classic-G51",
-   "campaignLevels": null,
-   "campaignVariant": "",
-   "campaignStatus": "Extraction incomplete",
-   "campaignVerification": "Unverified",
-   "campaignEvidence": "Not decoded or not fully readable in phase 4; Original scan missing or unreadable",
-   "campaignContentBasis": "unresolved",
-   "campaignRuntimeResult": "",
+   "campaignLevels": 8,
+   "campaignVariant": "CL-04",
+   "campaignStatus": "No known issue",
+   "campaignVerification": "Static progression boundary",
+   "campaignEvidence": "Eight campaign maps, collision grids, object data and scripts match B186265A. Progression limit confirmed in bytecode. Internal resource 5 has a CRC32 mismatch but decompresses successfully.",
+   "campaignContentBasis": "collision",
+   "campaignRuntimeResult": "Playable in browser",
    "t2tCampaignLevels": null,
    "t2tCampaignVariant": "",
    "campaignStoredMaps": null,
@@ -33918,9 +33896,113 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "unknown",
+   "variant": "8",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-unknown"
+   "campaignClassification": "Classic-G01-8"
+  },
+  {
+   "group": "Classic-G01-6",
+   "name": "Prince Of Persia Classic",
+   "displayTitle": "Prince of Persia: Classic",
+   "version": "1.1.2",
+   "vendor": "Gameloft SA",
+   "cldc": "1.0",
+   "midp": "2.0",
+   "resolution": "128x160",
+   "language": "Russian",
+   "aboutName": "NA",
+   "aboutVersion": "v1.1.2",
+   "aboutAuthor": "2007 Gameloft",
+   "sourceFilenames": "Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E39E5DA8).jar",
+   "oldFilename": "",
+   "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E39E5DA8).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02).jar",
+   "device": "",
+   "notesGeneral": "Unplayable (demo)",
+   "notesGameplay": "",
+   "notesGameplay2": "",
+   "crc32": "E39E5DA8",
+   "sha1": "c868f6e6963588c1a88f7039b08622f03ca839e4",
+   "sha256": "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+   "id": "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
+   "game": "classic",
+   "collection": "Classic",
+   "urls": [
+    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28E39E5DA8%29.jar",
+    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2844ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02%29.jar"
+   ],
+   "size": 120251,
+   "sheetRow": 135,
+   "legacyGroup": "Classic-G104",
+   "campaignLevels": 6,
+   "campaignVariant": "CL-11",
+   "campaignStatus": "No known issue",
+   "campaignVerification": "Stored maps only",
+   "campaignEvidence": "Stored map records only; nominal candidate; config count and map indices; mapdata header count; ending threshold checked in BC17162F",
+   "campaignContentBasis": "raw maps",
+   "campaignRuntimeResult": "",
+   "t2tCampaignLevels": null,
+   "t2tCampaignVariant": "",
+   "campaignStoredMaps": 6,
+   "campaignLoaderEntries": 6,
+   "phoneType": null,
+   "unplayable": true,
+   "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "6",
+   "mainGameplayGroup": "Classic-G01",
+   "campaignClassification": "Classic-G01-6"
+  },
+  {
+   "group": "Classic-G01-6",
+   "name": "Prince Of Persia Classic",
+   "displayTitle": "Prince of Persia: Classic",
+   "version": "1.1.2",
+   "vendor": "Gameloft SA",
+   "cldc": "1.0",
+   "midp": "2.0",
+   "resolution": "128x160",
+   "language": "Russian",
+   "aboutName": "NA",
+   "aboutVersion": "v1.1.2",
+   "aboutAuthor": "2007 Gameloft",
+   "sourceFilenames": "Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E7853287).jar",
+   "oldFilename": "",
+   "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E7853287).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc).jar",
+   "device": "",
+   "notesGeneral": "Unplayable (demo)",
+   "notesGameplay": "",
+   "notesGameplay2": "",
+   "crc32": "E7853287",
+   "sha1": "f6b39bf2196a03e431985df51e612b992435ae6c",
+   "sha256": "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
+   "id": "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
+   "game": "classic",
+   "collection": "Classic",
+   "urls": [
+    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28E7853287%29.jar",
+    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc%29.jar"
+   ],
+   "size": 120251,
+   "sheetRow": 136,
+   "legacyGroup": "Classic-G104",
+   "campaignLevels": 6,
+   "campaignVariant": "CL-11",
+   "campaignStatus": "No known issue",
+   "campaignVerification": "Stored maps only",
+   "campaignEvidence": "Stored map records only; nominal candidate; config count and map indices; mapdata header count; ending threshold checked in BC17162F",
+   "campaignContentBasis": "raw maps",
+   "campaignRuntimeResult": "",
+   "t2tCampaignLevels": null,
+   "t2tCampaignVariant": "",
+   "campaignStoredMaps": 6,
+   "campaignLoaderEntries": 6,
+   "phoneType": null,
+   "unplayable": true,
+   "fpsLimit": null,
+   "family": "Classic-G01",
+   "variant": "6",
+   "mainGameplayGroup": "Classic-G01",
+   "campaignClassification": "Classic-G01-6"
   },
   {
    "group": "Classic-G02-8",
@@ -33953,7 +34035,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28b8523434f9ecfd8a9e021b0c97346261e395022d3cd5203905304de4e82e16c9%29.jar"
    ],
    "size": 298271,
-   "sheetRow": 135,
+   "sheetRow": 137,
    "legacyGroup": "Classic-G17",
    "campaignLevels": 8,
    "campaignVariant": "CL-02",
@@ -34005,7 +34087,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2871eeb055ce083e67e5462c666743f102b481ed7e2d0b468438b9934495743a5b%29.jar"
    ],
    "size": 297445,
-   "sheetRow": 136,
+   "sheetRow": 138,
    "legacyGroup": "Classic-G17",
    "campaignLevels": 8,
    "campaignVariant": "CL-02",
@@ -34057,7 +34139,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28be48117d15f738c13071993f9346eb00212df56e079b236813527f9145e124c1%29.jar"
    ],
    "size": 314964,
-   "sheetRow": 137,
+   "sheetRow": 139,
    "legacyGroup": "Classic-G17",
    "campaignLevels": 8,
    "campaignVariant": "CL-02",
@@ -34109,7 +34191,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%29%20%281.0.2%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%283a6f6cc4716b75e7234f96910f13270d241ddca8a76603933ed87b40f01bfc8d%29.jar"
    ],
    "size": 324191,
-   "sheetRow": 138,
+   "sheetRow": 140,
    "legacyGroup": "Classic-G49",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34162,7 +34244,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%20%20supplied%20by%20DrugsFan%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28cd32a2d57121e9c3892fb58990adb3d8b96ca5a55ffe8f3f6ccc26628dd0258d%29.jar"
    ],
    "size": 324625,
-   "sheetRow": 139,
+   "sheetRow": 141,
    "legacyGroup": "Classic-G82",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34214,7 +34296,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28f701967d6a1ad30e02c99ced3c2705e7520742128bf6d77eb6fdd9c2fb25d515%29.jar"
    ],
    "size": 310584,
-   "sheetRow": 140,
+   "sheetRow": 142,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34266,7 +34348,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SASupplied%20By%20Movilmaniacz.foros.ws%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2811db1acd3f461a9bbacd53c52ab580a139f971789e12df73b582e97ca0cd98b8%29.jar"
    ],
    "size": 310774,
-   "sheetRow": 141,
+   "sheetRow": 143,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34317,7 +34399,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28535c29278c261d9b1e3103661a55cf8b581383a8e77ec68e9d6ab2983bbff417%29.jar"
    ],
    "size": 310915,
-   "sheetRow": 142,
+   "sheetRow": 144,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34368,7 +34450,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%285b1bd2a8050a255f4ca8a46d5f7207617ddf393a93622d96fcd8edafc66b15be%29.jar"
    ],
    "size": 310747,
-   "sheetRow": 143,
+   "sheetRow": 145,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34420,7 +34502,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28280aee907acbb01bc03da71003221fa16d86bbb57aa8694f7d2d31710692b6ab%29.jar"
    ],
    "size": 310568,
-   "sheetRow": 144,
+   "sheetRow": 146,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34472,7 +34554,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28a043f6cd80bda0482c62a573bd26aee563cb78f638ab222456a729f47b954abb%29.jar"
    ],
    "size": 309725,
-   "sheetRow": 145,
+   "sheetRow": 147,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34523,7 +34605,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28e71a9a4065f271411289a6d8a3841ef1356c2c2c720ce5886d8ef6b8c0277111%29.jar"
    ],
    "size": 309726,
-   "sheetRow": 146,
+   "sheetRow": 148,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34575,7 +34657,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%283d7332b0e7affd45bdd0cb763d9f73907451c75a2be13772439d9ce9b8a56850%29.jar"
    ],
    "size": 309728,
-   "sheetRow": 147,
+   "sheetRow": 149,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34626,7 +34708,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28c68ffe30f9885e482dfdd7e13cef57e11a02bedbf643d102fffd1d39d1f2564c%29.jar"
    ],
    "size": 331486,
-   "sheetRow": 148,
+   "sheetRow": 150,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34677,7 +34759,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28d17f709e500397737ba03ecfe7e59681d20bf69541df3c8b531cdb9c3fe15342%29.jar"
    ],
    "size": 331786,
-   "sheetRow": 149,
+   "sheetRow": 151,
    "legacyGroup": "Classic-G13",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34729,7 +34811,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SADedomil%29%20%281.0.1%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2865518c000eea7bb210972d3c9c3dc96a98863ec8c0afebcf1dc85904e286433a%29.jar"
    ],
    "size": 306584,
-   "sheetRow": 150,
+   "sheetRow": 152,
    "legacyGroup": "Classic-G33",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34781,7 +34863,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.1%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28ddda8affaf52b0bc244e64c16766d71177d043a1338add9d870f384480371240%29.jar"
    ],
    "size": 306578,
-   "sheetRow": 151,
+   "sheetRow": 153,
    "legacyGroup": "Classic-G33",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34833,7 +34915,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.1%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28c2aa6f4dcfa574c41d6d4afcfab5398eb0af705e04d19a479ebe605bfaa307a4%29.jar"
    ],
    "size": 306581,
-   "sheetRow": 152,
+   "sheetRow": 154,
    "legacyGroup": "Classic-G33",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34885,7 +34967,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28199a44c3aa3d1e748db6dbd542fac6682c317ef9f5b7c98dc99230477509ea25%29.jar"
    ],
    "size": 306333,
-   "sheetRow": 153,
+   "sheetRow": 155,
    "legacyGroup": "Classic-G70",
    "campaignLevels": 10,
    "campaignVariant": "CL-03",
@@ -34936,7 +35018,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%281be63935d5144a4318b6c339d3d43bad3d14d330d9b8ce07d19c3a01bb15b03b%29.jar"
    ],
    "size": 303660,
-   "sheetRow": 154,
+   "sheetRow": 156,
    "legacyGroup": "Classic-G71",
    "campaignLevels": 9,
    "campaignVariant": "CL-06",
@@ -34988,7 +35070,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2828ee09659402c08dda8797ec9ee80ebd00f4b9ecc002753f443f205900366e88%29.jar"
    ],
    "size": 288323,
-   "sheetRow": 155,
+   "sheetRow": 157,
    "legacyGroup": "Classic-G71",
    "campaignLevels": 9,
    "campaignVariant": "CL-06",
@@ -35040,7 +35122,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.6%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2874dae2b7ea2dfa3dbe4397a8fb7985fe9ee60c17ab37f7b9b7375ecea128afb4%29.jar"
    ],
    "size": 282857,
-   "sheetRow": 156,
+   "sheetRow": 158,
    "legacyGroup": "Classic-G98",
    "campaignLevels": 9,
    "campaignVariant": "CL-06",
@@ -35091,7 +35173,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.6%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2880dd79cd2b8158748126d83c6457dd3a03c6627f3f5b755bcfee5258cbb444b3%29.jar"
    ],
    "size": 297368,
-   "sheetRow": 157,
+   "sheetRow": 159,
    "legacyGroup": "Classic-G98",
    "campaignLevels": 9,
    "campaignVariant": "CL-06",
@@ -35143,7 +35225,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28957e5070d88a421debf3c729604816eec96ecf585bba3c27664587075e020f23%29.jar"
    ],
    "size": 137650,
-   "sheetRow": 158,
+   "sheetRow": 160,
    "legacyGroup": "Classic-G12",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35195,7 +35277,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28c495735199a43746fceaf07bb6144429e092cf71c8edebec92a5ae54edb99598%29.jar"
    ],
    "size": 137047,
-   "sheetRow": 159,
+   "sheetRow": 161,
    "legacyGroup": "Classic-G12",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35247,7 +35329,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28861a82eb0a12d190e5a412552de6fc610c59f50aa630da0d46aebb407eb50016%29.jar"
    ],
    "size": 137049,
-   "sheetRow": 160,
+   "sheetRow": 162,
    "legacyGroup": "Classic-G12",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35299,7 +35381,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28d2f3236648d64035771529ba0f8e91aa00609dad8aeb0dd420a689cda0927aa6%29.jar"
    ],
    "size": 137759,
-   "sheetRow": 161,
+   "sheetRow": 163,
    "legacyGroup": "Classic-G12",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35351,7 +35433,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%281db878fe78360fe27887f52712d20a6bb103979f7e1e77373dd5c8b9c043da15%29.jar"
    ],
    "size": 103237,
-   "sheetRow": 162,
+   "sheetRow": 164,
    "legacyGroup": "Classic-G47",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35402,7 +35484,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28e93233c66de48763f591ce3d87d2378e38272262b67ec2e3d71c3775a7c209b0%29.jar"
    ],
    "size": 102826,
-   "sheetRow": 163,
+   "sheetRow": 165,
    "legacyGroup": "Classic-G47",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35454,7 +35536,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-1.0%29%20%28GloftPOPC%29%20%28833515c06f3ee6668c2fd739a8bf7838a88981f0ef17a150be1f8b1d9c3f7d86%29.jar"
    ],
    "size": 101579,
-   "sheetRow": 164,
+   "sheetRow": 166,
    "legacyGroup": "Classic-G53",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35506,7 +35588,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28845be527d7038e949548c4e8243a0f7869c739d92af4ff84043875cdc038b44c%29.jar"
    ],
    "size": 136778,
-   "sheetRow": 165,
+   "sheetRow": 167,
    "legacyGroup": "Classic-G54",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35558,7 +35640,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%285bd767ab3427555ba69c03769ac7451af2c9c6bcb30e1efede97c208cdfc0b27%29.jar"
    ],
    "size": 136068,
-   "sheetRow": 166,
+   "sheetRow": 168,
    "legacyGroup": "Classic-G54",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35610,7 +35692,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2857ff0874dd337e51066201c5fa70892f4aeb58d2a0df7741ccd6091a85a837e2%29.jar"
    ],
    "size": 136952,
-   "sheetRow": 167,
+   "sheetRow": 169,
    "legacyGroup": "Classic-G54",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35662,7 +35744,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-1.0%29%20%28GloftPOPC%29%20%28cd7240aeba5b036f8d867bbc55e775928bc703dd2f96aeb8bc50525f01ec3c81%29.jar"
    ],
    "size": 101148,
-   "sheetRow": 168,
+   "sheetRow": 170,
    "legacyGroup": "Classic-G58",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35714,7 +35796,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28IMIDlet%29%20%28f5a7474538a702ce54e56f1d9bd899c4b49a532ae22234482c5a4c423fdecb42%29.jar"
    ],
    "size": 154623,
-   "sheetRow": 169,
+   "sheetRow": 171,
    "legacyGroup": "Classic-G59",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35766,7 +35848,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2897510a48a52a662a2a54100270ab7c30b8b1e9bcee0f9796df39f7dd999b0310%29.jar"
    ],
    "size": 135862,
-   "sheetRow": 170,
+   "sheetRow": 172,
    "legacyGroup": "Classic-G78",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35817,7 +35899,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28dc72164d5d6257808fbefb6e7938a2a6277a15cb577128f570bca470ae934a54%29.jar"
    ],
    "size": 136234,
-   "sheetRow": 171,
+   "sheetRow": 173,
    "legacyGroup": "Classic-G85",
    "campaignLevels": 7,
    "campaignVariant": "CL-09",
@@ -35837,110 +35919,6 @@
    "variant": "7",
    "mainGameplayGroup": "Classic-G03",
    "campaignClassification": "Classic-G03-7"
-  },
-  {
-   "group": "Classic-G03-6",
-   "name": "Prince Of Persia Classic",
-   "displayTitle": "Prince of Persia: Classic",
-   "version": "1.1.2",
-   "vendor": "Gameloft SA",
-   "cldc": "1.0",
-   "midp": "2.0",
-   "resolution": "128x160",
-   "language": "Russian",
-   "aboutName": "NA",
-   "aboutVersion": "v1.1.2",
-   "aboutAuthor": "2007 Gameloft",
-   "sourceFilenames": "Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E39E5DA8).jar",
-   "oldFilename": "",
-   "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E39E5DA8).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02).jar",
-   "device": "",
-   "notesGeneral": "Unplayable (demo)",
-   "notesGameplay": "",
-   "notesGameplay2": "",
-   "crc32": "E39E5DA8",
-   "sha1": "c868f6e6963588c1a88f7039b08622f03ca839e4",
-   "sha256": "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
-   "id": "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
-   "game": "classic",
-   "collection": "Classic",
-   "urls": [
-    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28E39E5DA8%29.jar",
-    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%2844ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02%29.jar"
-   ],
-   "size": 120251,
-   "sheetRow": 172,
-   "legacyGroup": "Classic-G104",
-   "campaignLevels": 6,
-   "campaignVariant": "CL-11",
-   "campaignStatus": "No known issue",
-   "campaignVerification": "Stored maps only",
-   "campaignEvidence": "Stored map records only; nominal candidate; config count and map indices; mapdata header count; ending threshold checked in BC17162F",
-   "campaignContentBasis": "raw maps",
-   "campaignRuntimeResult": "",
-   "t2tCampaignLevels": null,
-   "t2tCampaignVariant": "",
-   "campaignStoredMaps": 6,
-   "campaignLoaderEntries": 6,
-   "phoneType": null,
-   "unplayable": true,
-   "fpsLimit": null,
-   "family": "Classic-G03",
-   "variant": "6",
-   "mainGameplayGroup": "Classic-G03",
-   "campaignClassification": "Classic-G03-6"
-  },
-  {
-   "group": "Classic-G03-6",
-   "name": "Prince Of Persia Classic",
-   "displayTitle": "Prince of Persia: Classic",
-   "version": "1.1.2",
-   "vendor": "Gameloft SA",
-   "cldc": "1.0",
-   "midp": "2.0",
-   "resolution": "128x160",
-   "language": "Russian",
-   "aboutName": "NA",
-   "aboutVersion": "v1.1.2",
-   "aboutAuthor": "2007 Gameloft",
-   "sourceFilenames": "Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E7853287).jar",
-   "oldFilename": "",
-   "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E7853287).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc).jar",
-   "device": "",
-   "notesGeneral": "Unplayable (demo)",
-   "notesGameplay": "",
-   "notesGameplay2": "",
-   "crc32": "E7853287",
-   "sha1": "f6b39bf2196a03e431985df51e612b992435ae6c",
-   "sha256": "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
-   "id": "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
-   "game": "classic",
-   "collection": "Classic",
-   "urls": [
-    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28E7853287%29.jar",
-    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Classic%2FPrince%20Of%20Persia%20Classic%20%28Gameloft%20SA%29%20%281.1.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%28d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc%29.jar"
-   ],
-   "size": 120251,
-   "sheetRow": 173,
-   "legacyGroup": "Classic-G104",
-   "campaignLevels": 6,
-   "campaignVariant": "CL-11",
-   "campaignStatus": "No known issue",
-   "campaignVerification": "Stored maps only",
-   "campaignEvidence": "Stored map records only; nominal candidate; config count and map indices; mapdata header count; ending threshold checked in BC17162F",
-   "campaignContentBasis": "raw maps",
-   "campaignRuntimeResult": "",
-   "t2tCampaignLevels": null,
-   "t2tCampaignVariant": "",
-   "campaignStoredMaps": 6,
-   "campaignLoaderEntries": 6,
-   "phoneType": null,
-   "unplayable": true,
-   "fpsLimit": null,
-   "family": "Classic-G03",
-   "variant": "6",
-   "mainGameplayGroup": "Classic-G03",
-   "campaignClassification": "Classic-G03-6"
   },
   {
    "group": "Classic-G04-6",
