@@ -1807,7 +1807,7 @@
     "2f4f0a52646260f3ff1c5ff515ea6c25904cd4c2d477c93ba2975b1dc84986c2",
     "43ff0e45a1b87cce9d37c577be585d2d4c2b60f0d0ec4bc1e4dd95d00d7ff7e5",
     "37488ea24d765f9e801984b192a4a4b7cb54e075ea47658b3a4fc10507b879a5",
-    "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc"
+    "9510ed9d76d04459181e5d01c7d582d73bf2fd934f9ad8a241835eea6fa011d1"
    ],
    "count": 18,
    "resolutions": [
@@ -1819,11 +1819,11 @@
     "240x304",
     "176x205",
     "352x416",
-    "240x297",
-    "128x160"
+    "240x297"
    ],
    "languages": [
-    "English"
+    "English",
+    "Spanish"
    ],
    "devices": [
     "Nokia s60v2, N70",
@@ -1842,8 +1842,7 @@
     "Nokia N95",
     "SonyEricsson K800i",
     "Nokia N80",
-    "Samsung SGH-F400, Z540v",
-    "SonyEricsson K500i, W200i"
+    "Samsung SGH-F400, Z540v"
    ],
    "vendors": [
     "Gameloft SA"
@@ -1860,19 +1859,18 @@
    "title": "Prince of Persia: Classic + The Two Thrones",
    "unclassified": false,
    "buildIds": [
-    "9510ed9d76d04459181e5d01c7d582d73bf2fd934f9ad8a241835eea6fa011d1",
+    "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc",
     "f697fe5c751fbd11d45073b86eb17ea0ca0e7c0198a0f86aa82f6626aafec744"
    ],
    "count": 2,
    "resolutions": [
-    "240x320",
     "128x160"
    ],
    "languages": [
-    "Spanish",
     "English"
    ],
    "devices": [
+    "SonyEricsson K500i, W200i",
     "Nokia s40v2a, N5200"
    ],
    "vendors": [
@@ -6991,7 +6989,7 @@
     "2f4f0a52646260f3ff1c5ff515ea6c25904cd4c2d477c93ba2975b1dc84986c2",
     "43ff0e45a1b87cce9d37c577be585d2d4c2b60f0d0ec4bc1e4dd95d00d7ff7e5",
     "37488ea24d765f9e801984b192a4a4b7cb54e075ea47658b3a4fc10507b879a5",
-    "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc"
+    "9510ed9d76d04459181e5d01c7d582d73bf2fd934f9ad8a241835eea6fa011d1"
    ],
    "count": 18
   },
@@ -7000,7 +6998,7 @@
    "game": "classic-two-thrones",
    "image": "assets/previews/t2t-classic-g02.png",
    "buildIds": [
-    "9510ed9d76d04459181e5d01c7d582d73bf2fd934f9ad8a241835eea6fa011d1",
+    "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc",
     "f697fe5c751fbd11d45073b86eb17ea0ca0e7c0198a0f86aa82f6626aafec744"
    ],
    "count": 2
@@ -37302,58 +37300,6 @@
   },
   {
    "group": "C+T2T-G01",
-   "name": "Prince of Persia 2 in 1 Pack",
-   "displayTitle": "Prince of Persia: Classic / Prince of Persia: The Two Thrones",
-   "version": "1.0.3",
-   "vendor": "Gameloft SA",
-   "cldc": "1.1",
-   "midp": "2.0",
-   "resolution": "128x160",
-   "language": "English",
-   "aboutName": "NA / Prince of Persia 3",
-   "aboutVersion": "v1.0.3 / v1.0.3",
-   "aboutAuthor": "2007 Gameloft / 2005 Gameloft",
-   "sourceFilenames": "Prince of Persia 2 in 1 Pack (Gameloft SA) (1.0.3) (CLDC-1.1, MIDP-2.0) (CDF87030).jar",
-   "oldFilename": "128x160 (K500i, W200i).jar",
-   "archivePaths": "Prince of Persia 2 in 1 Pack/Prince of Persia 2 in 1 Pack (Gameloft SA) (1.0.3) (CLDC-1.1, MIDP-2.0) (CDF87030).jar Prince of Persia 2 in 1 Pack/Prince of Persia 2 in 1 Pack (Gameloft SA) (1.0.3) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc).jar",
-   "device": "SonyEricsson K500i, W200i",
-   "notesGeneral": "",
-   "notesGameplay": "",
-   "notesGameplay2": "T2T: G01, Classic: G01",
-   "crc32": "CDF87030",
-   "sha1": "6ed1639f38bd2e6ba4c747113c3906fad0ec7ff2",
-   "sha256": "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc",
-   "id": "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc",
-   "game": "classic-two-thrones",
-   "collection": "Classic + T2T",
-   "urls": [
-    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%202%20in%201%20Pack%2FPrince%20of%20Persia%202%20in%201%20Pack%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28CDF87030%29.jar",
-    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%202%20in%201%20Pack%2FPrince%20of%20Persia%202%20in%201%20Pack%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%288d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc%29.jar"
-   ],
-   "size": 607909,
-   "sheetRow": 19,
-   "legacyGroup": "C+T2T-G07",
-   "campaignLevels": 10,
-   "campaignVariant": "CL-03",
-   "campaignStatus": "No known issue",
-   "campaignVerification": "Static progression",
-   "campaignEvidence": "Static progression boundary; T2T c config count and map indices; final entry treated specially in E8776786 representative; Classic component not counted",
-   "campaignContentBasis": "collision",
-   "campaignRuntimeResult": "",
-   "t2tCampaignLevels": 9,
-   "t2tCampaignVariant": "T2T-GRID-05",
-   "campaignStoredMaps": 9,
-   "campaignLoaderEntries": 10,
-   "phoneType": "SonyEricsson",
-   "unplayable": false,
-   "fpsLimit": null,
-   "family": "C+T2T-G01",
-   "variant": "",
-   "mainGameplayGroup": "C+T2T-G01",
-   "campaignClassification": "C+T2T-G01-10+9"
-  },
-  {
-   "group": "C+T2T-G02",
    "name": "Prince of Persia 2 en 1 Pack",
    "displayTitle": "Prince of Persia: Classic / Prince of Persia: The Two Thrones",
    "version": "1.0.3",
@@ -37371,7 +37317,7 @@
    "device": "",
    "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "T2T: G02, Classic: G02",
+   "notesGameplay2": "T2T: G01, Classic: G01",
    "crc32": "2997E24D",
    "sha1": "653221fc59616da647cc149d04d5e0261671764b",
    "sha256": "9510ed9d76d04459181e5d01c7d582d73bf2fd934f9ad8a241835eea6fa011d1",
@@ -37382,7 +37328,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%202%20en%201%20Pack%2FPrince%20of%20Persia%202%20en%201%20Pack%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%289510ed9d76d04459181e5d01c7d582d73bf2fd934f9ad8a241835eea6fa011d1%29.jar"
    ],
    "size": 1025563,
-   "sheetRow": 20,
+   "sheetRow": 19,
    "legacyGroup": "C+T2T-G06",
    "campaignLevels": 14,
    "campaignVariant": "CL-01",
@@ -37398,10 +37344,62 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "family": "C+T2T-G01",
+   "variant": "",
+   "mainGameplayGroup": "C+T2T-G01",
+   "campaignClassification": "C+T2T-G01-14+7"
+  },
+  {
+   "group": "C+T2T-G02",
+   "name": "Prince of Persia 2 in 1 Pack",
+   "displayTitle": "Prince of Persia: Classic / Prince of Persia: The Two Thrones",
+   "version": "1.0.3",
+   "vendor": "Gameloft SA",
+   "cldc": "1.1",
+   "midp": "2.0",
+   "resolution": "128x160",
+   "language": "English",
+   "aboutName": "NA / Prince of Persia 3",
+   "aboutVersion": "v1.0.3 / v1.0.3",
+   "aboutAuthor": "2007 Gameloft / 2005 Gameloft",
+   "sourceFilenames": "Prince of Persia 2 in 1 Pack (Gameloft SA) (1.0.3) (CLDC-1.1, MIDP-2.0) (CDF87030).jar",
+   "oldFilename": "128x160 (K500i, W200i).jar",
+   "archivePaths": "Prince of Persia 2 in 1 Pack/Prince of Persia 2 in 1 Pack (Gameloft SA) (1.0.3) (CLDC-1.1, MIDP-2.0) (CDF87030).jar Prince of Persia 2 in 1 Pack/Prince of Persia 2 in 1 Pack (Gameloft SA) (1.0.3) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc).jar",
+   "device": "SonyEricsson K500i, W200i",
+   "notesGeneral": "",
+   "notesGameplay": "",
+   "notesGameplay2": "T2T: G02, Classic: G02",
+   "crc32": "CDF87030",
+   "sha1": "6ed1639f38bd2e6ba4c747113c3906fad0ec7ff2",
+   "sha256": "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc",
+   "id": "8d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc",
+   "game": "classic-two-thrones",
+   "collection": "Classic + T2T",
+   "urls": [
+    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%202%20in%201%20Pack%2FPrince%20of%20Persia%202%20in%201%20Pack%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28CDF87030%29.jar",
+    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%202%20in%201%20Pack%2FPrince%20of%20Persia%202%20in%201%20Pack%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.1%2C%20MIDP-2.0%29%20%28GloftPOPC%29%20%288d3b7a70ac1840fcd470749684ef9d4256d836296bf9ee20b1cf8dadd1a2d9bc%29.jar"
+   ],
+   "size": 607909,
+   "sheetRow": 20,
+   "legacyGroup": "C+T2T-G07",
+   "campaignLevels": 10,
+   "campaignVariant": "CL-03",
+   "campaignStatus": "No known issue",
+   "campaignVerification": "Static progression",
+   "campaignEvidence": "Static progression boundary; T2T c config count and map indices; final entry treated specially in E8776786 representative; Classic component not counted",
+   "campaignContentBasis": "collision",
+   "campaignRuntimeResult": "",
+   "t2tCampaignLevels": 9,
+   "t2tCampaignVariant": "T2T-GRID-05",
+   "campaignStoredMaps": 9,
+   "campaignLoaderEntries": 10,
+   "phoneType": "SonyEricsson",
+   "unplayable": false,
+   "fpsLimit": null,
    "family": "C+T2T-G02",
    "variant": "",
    "mainGameplayGroup": "C+T2T-G02",
-   "campaignClassification": "C+T2T-G02-14+7"
+   "campaignClassification": "C+T2T-G02-10+9"
   },
   {
    "group": "C+T2T-G02",
