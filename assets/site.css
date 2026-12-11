@@ -89,10 +89,12 @@
 .related-files-section{padding-top:0;padding-bottom:38px}
 .related-files-section>details{border:1px solid #40504c;padding:17px;background:#182422}
 .related-files-section summary{cursor:pointer;font-size:14px;color:#edd3a6}
-.related-file-entry{padding:12px 0;border-top:1px solid #384946;font-size:12px;overflow-wrap:anywhere}
-.related-file-entry:first-child{margin-top:15px}
-.related-file-entry strong{display:block;font-weight:500;color:#e5e6df}
-.related-file-entry p{color:#97a7a6;margin:5px 0}
+.related-group h4{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:20px 0 6px;padding-bottom:6px;border-bottom:1px solid #384946;font:600 16px/1.4 var(--sans);color:#edd3a6}
+.related-group h4 a{color:#edd3a6;font-weight:500;font-size:14px}
+.related-group ul{list-style:none;margin:0;padding:0}
+.related-group li{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:5px 0;font-size:14px}
+.related-file-name{color:#e5e6df;overflow-wrap:anywhere}
+.related-file-platform{color:#97a7a6;white-space:nowrap}
 @media(max-width:680px){.game-masthead{padding-top:28px}.game-switcher{gap:6px}.game-switcher a{font-size:9px;padding:6px 8px}}
 .jar-file-name{font:10px/1.6 var(--mono);color:#bdc7b7;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(65vw,680px)}
 .jar-file-name span{color:#d9b579;margin-right:4px}
@@ -181,7 +183,7 @@ body{font-size:18px}
 .btn,.toast{font-size:16px}
 .toast{max-width:calc(100% - 40px);overflow-wrap:anywhere}
 .related-files-section summary{font-size:18px}
-.related-file-entry{font-size:16px}
+.related-group li{font-size:16px}
 .modal-header>div{min-width:0}
 .modal-header h2{font:600 32px/1.25 var(--sans);overflow-wrap:anywhere}
 .icon-button{flex-shrink:0;width:40px;height:40px;font-size:18px}

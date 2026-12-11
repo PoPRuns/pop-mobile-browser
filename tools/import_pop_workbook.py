@@ -217,7 +217,9 @@ def convert(input_path, output):
           'archivePaths':'Archive paths','urls':'Internet Archive URLs','device':'Device(s)',
           'notesGeneral':'Notes (general)','notesGameplay':'Notes (gameplay)',
           'notesGameplay2':'Notes #2 (gameplay)','size':'Size (Bytes)',
-          'crc32':'CRC32','sha1':'SHA-1','sha256':'SHA-256', **CAMPAIGN_FIELDS}
+          'crc32':'CRC32','sha1':'SHA-1','sha256':'SHA-256',
+          # Only filled on non-JAR rows (native and Android versions).
+          'platform':'Platform','actualGame':'Actual Game', **CAMPAIGN_FIELDS}
         migrated = 'campaign levels' in headers
         def cell(row,field):
             idx=headers.get(col[field].lower())
@@ -230,8 +232,12 @@ def convert(input_path, output):
             if not sha:
                 filename=cell(row,'oldFilename') or cell(row,'sourceFilenames')
                 if filename:
+                    # 'group' is the closest JAR gameplay group, or a non-JAR
+                    # group (e.g. 2008-NJ01) when no JAR shares its content.
                     related_files.append({'game':slug,'collection':sheet_name,
                         'filename':filename,'notes':cell(row,'notesGeneral'),
+                        'group':cell(row,'group'),'platform':cell(row,'platform'),
+                        'actualGame':cell(row,'actualGame'),
                         'sheetRow':sheet_row,'type':'related non-JAR file'})
                 continue
             if not HEX64.fullmatch(sha):

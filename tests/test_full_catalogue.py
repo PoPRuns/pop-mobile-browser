@@ -10,7 +10,38 @@ class FullCatalogueTests(unittest.TestCase):
   self.assertEqual(len({b['sha256'] for b in DATA['builds']}),944)
   self.assertEqual(sum(g['groups'] for g in DATA['games']), DATA['stats']['groups'])
   self.assertEqual(sum(g['count'] for g in DATA['games']),944)
-  self.assertEqual(len(DATA['relatedFiles']),19)
+  self.assertEqual(len(DATA['relatedFiles']),18)
+ def test_related_files_are_filed_under_their_real_game(self):
+  related={f['filename']:f for f in DATA['relatedFiles']}
+  # The S60 theme is not a game build; the GloftPOPZ APKs are the 2008 game.
+  self.assertNotIn('Princeofpersia2.sis',related)
+  self.assertFalse([f for f in DATA['relatedFiles'] if f['game']=='classic'])
+  for name in ('2K8_320x480 (SonyEricsson Xperia X8).apk','2K8_480x800 (Nexus One).apk'):
+   self.assertEqual((related[name]['game'],related[name]['group']),('prince-2008','2008-G099'))
+  games={g['sheet']:g['id'] for g in DATA['games']}
+  groups={g['id']:g['game'] for g in DATA['groups']}
+  for f in DATA['relatedFiles']:
+   self.assertEqual(games[f['collection']],f['game'])
+   self.assertTrue(f['platform'] and f['actualGame'],f['filename'])
+   # Either the closest JAR group of the same game, or a non-JAR-only group.
+   if '-NJ' in f['group']:
+    self.assertNotIn(f['group'],groups)
+   else:
+    self.assertEqual(groups[f['group']],f['game'],f['filename'])
+  self.assertEqual({f['group'] for f in DATA['relatedFiles'] if f['actualGame']=='Prince of Persia HD (2009)'},{'2008-NJ01'})
+ def test_related_files_show_platform_and_link_their_group(self):
+  app=(ROOT/'assets/app.js').read_text(encoding='utf8')
+  self.assertIn("$('related-files-list').innerHTML = renderRelatedFiles(data.relatedFiles)",app)
+  self.assertLess(app.index('state.groupMap = new Map'),app.index('renderRelatedFiles(data.relatedFiles)'))
+  renderer=app.split('  function renderRelatedFiles(files) {',1)[1].split('\n  }\n',1)[0]
+  for text in ('Related JAR builds: ','related-file-platform','f.actualGame'):
+   self.assertIn(text,renderer)
+  # Research notes and internal group IDs stay in the workbook, not on the page.
+  self.assertNotIn('f.notes',renderer)
+  self.assertNotIn('Non-JAR group',renderer)
+  self.assertIn('Versions for other platforms',(ROOT/'catalogue.html').read_text(encoding='utf8'))
+  importer=(ROOT/'tools/import_pop_workbook.py').read_text(encoding='utf8')
+  self.assertIn("'platform':'Platform','actualGame':'Actual Game'",importer)
  def test_integrity_metadata_and_game_references(self):
   ids={g['id'] for g in DATA['games']}
   groups={g['id']:g for g in DATA['groups']}

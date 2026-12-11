@@ -78,14 +78,13 @@
     document.title = `PoP Mobile · ${currentGameTitle}`;
     $('game-title').textContent = currentGameTitle;
     $('result-dataset').textContent = ({'sands-of-time': 'SANDS OF TIME', 'warrior-within': 'WARRIOR WITHIN', 'two-thrones': 'THE TWO THRONES'})[data.game.id] || data.game.sheet.toUpperCase();
+    state.buildMap = new Map(data.builds.map(b => [b.id, b]));
+    state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     if (data.relatedFiles.length) {
       $('related-files-container').hidden = false;
       $('related-files-count').textContent = `(${data.relatedFiles.length})`;
-      $('related-files-list').innerHTML = data.relatedFiles.map(f =>
-        `<div class="related-file-entry"><strong>${escape(f.filename)}</strong>${f.notes?`<p>${escape(f.notes)}</p>`:''}</div>`).join('');
+      $('related-files-list').innerHTML = renderRelatedFiles(data.relatedFiles);
     }
-    state.buildMap = new Map(data.builds.map(b => [b.id, b]));
-    state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     state.activeFamily = null;
     $('filter-unplayable').checked = false;
     $('filter-unplayable').addEventListener('change', render);
@@ -163,6 +162,28 @@
     });
     window.addEventListener('hashchange', followDeepLink);
     render(); followDeepLink();
+  }
+  // Non-JAR files (Android and native versions), one heading per gameplay
+  // group. Research notes stay in the workbook; visitors see the game, the
+  // platform and, where one exists, a link to the related JAR group.
+  function renderRelatedFiles(files) {
+    const byGroup = new Map();
+    for (const f of files) {
+      const key = f.group || f.actualGame || '';
+      if (!byGroup.has(key)) byGroup.set(key, []);
+      byGroup.get(key).push(f);
+    }
+    return [...byGroup].map(([group, members]) => {
+      // Name the game only when it differs from this page's game.
+      const game = members[0].actualGame;
+      const title = game && game !== state.data.game.title ? `<span>${escape(game)}</span>` : '';
+      const link = state.groupMap.has(group)
+        ? `<a href="#group/${escape(group)}">Related JAR builds: ${escape(group)} →</a>`
+        : title ? '' : '<span>No related JAR build</span>';
+      const rows = members.map(f => `<li><span class="related-file-name">${escape(f.filename)}</span>`
+        + `<span class="related-file-platform">${escape(f.platform || '')}</span></li>`).join('');
+      return `<section class="related-group"><h4>${title}${link}</h4><ul>${rows}</ul></section>`;
+    }).join('');
   }
   function resetFilters() {
     $('filter-search').value = '';
