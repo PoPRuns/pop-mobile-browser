@@ -1,6 +1,6 @@
 {
  "schemaVersion": 3,
- "source": "PoP Java Games (2026 database).xlsm",
+ "source": "PoP Java Games (2026 database)(2).xlsm",
  "notice": "Research classifications and provisional campaign counts are imported from the supplied workbook. No JAR files are bundled.",
  "games": [
   {
@@ -58,7 +58,7 @@
    "year": "2007",
    "description": "Classic reimagined for Java ME devices.",
    "count": 186,
-   "groups": 10,
+   "groups": 11,
    "resolutions": 30,
    "languages": 6,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 220,
+  "groups": 221,
   "games": 9,
   "resolutions": 57,
   "languages": 11,
@@ -1377,7 +1377,7 @@
    "notes": []
   },
   {
-   "id": "Classic-G01-8",
+   "id": "Classic-G01-8-a",
    "game": "classic",
    "collection": "Classic",
    "title": "Prince of Persia: Classic",
@@ -1416,24 +1416,9 @@
     "deab37f4ed3ee68bc1f3b0678ad469fb3ae502da4f356cb2d4d978da8f7b19d5",
     "055d7cf2f60ce4bf8e2323e11542fcf9a9d644e8786798350adbef34e02f0e29",
     "5d2b8b5d4f3a32bea1c350d02d8a65f5fc990f787e0508700f1783e01159f32a",
-    "a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786",
-    "489454dd957a14ef797860b6c173fe1c9964920b58cf1a2ab1540cb0e478d89a",
-    "e141ae3a32720416529cb4fc58c0c98a09613527150194d4372c1641490e4a95",
-    "dc4c1b8b2440aa4e08f6978d7f0fd8eb04fce65bea8778b7ba261129620468bc",
-    "f9a322a084604e5bf8f433d0e7b5f86f36b206824c6f05ec1c3c2c3713cf4a75",
-    "4ef09c787d86c356112fc9485a3dbe4698a4453490ea62244f16c547f077d06b",
-    "359860813fc36f369289ea738322605f17e87a45a7834816367a9c5a7eaccc73",
-    "d5305faacba616f1b7a2a2f327272cb961f750edab8cdc2981487641adfe21bb",
-    "3c4e0bb4b4e0cca8a5f142333f4cb0bf6345efa8e18ade1dc4ef6cc6c13bf282",
-    "5eaa4fa3f62c04863d2614c2d5bb3326472d7fb5d5e50240ecc4db82b581a8ce",
-    "b297c64960bfa3dd7e382579a9e206e9776064b6614354c84a368db3008032cb",
-    "ec1c27f26f363873577dbade40ef08014079bcba8d17518c2d06eeedd72770a3",
-    "d7fa852c4c306c47bac737b712c093bb9d4661ec3efa31677b199042ce056349",
-    "d37c1a438356ea82c0b0abaa29507a5f1112dda9c7dbbb5584a316aa1ba37ec8",
-    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e",
-    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+    "a36b216261350b726c9cd08907e3566278fbfbb1cf8b139a2fb51b1ab1b8a786"
    ],
-   "count": 49,
+   "count": 34,
    "resolutions": [
     "176x220",
     "208x208",
@@ -1442,8 +1427,7 @@
     "220x176",
     "240x320",
     "176x205",
-    "176x204",
-    "240x300"
+    "176x204"
    ],
    "languages": [
     "Russian",
@@ -1462,6 +1446,51 @@
     "Nokia 6600",
     "Motorola KRZR K1",
     "Motorola RAZR V3",
+    "Motorola"
+   ],
+   "vendors": [
+    "Gameloft SA",
+    "Gameloft SA/Dedomil",
+    "Gameloft SA/BiNPDA"
+   ],
+   "notes": [
+    "Limit FPS to 15"
+   ]
+  },
+  {
+   "id": "Classic-G01-8-b",
+   "game": "classic",
+   "collection": "Classic",
+   "title": "Prince of Persia: Classic",
+   "unclassified": false,
+   "buildIds": [
+    "489454dd957a14ef797860b6c173fe1c9964920b58cf1a2ab1540cb0e478d89a",
+    "e141ae3a32720416529cb4fc58c0c98a09613527150194d4372c1641490e4a95",
+    "dc4c1b8b2440aa4e08f6978d7f0fd8eb04fce65bea8778b7ba261129620468bc",
+    "f9a322a084604e5bf8f433d0e7b5f86f36b206824c6f05ec1c3c2c3713cf4a75",
+    "4ef09c787d86c356112fc9485a3dbe4698a4453490ea62244f16c547f077d06b",
+    "359860813fc36f369289ea738322605f17e87a45a7834816367a9c5a7eaccc73",
+    "d5305faacba616f1b7a2a2f327272cb961f750edab8cdc2981487641adfe21bb",
+    "3c4e0bb4b4e0cca8a5f142333f4cb0bf6345efa8e18ade1dc4ef6cc6c13bf282",
+    "5eaa4fa3f62c04863d2614c2d5bb3326472d7fb5d5e50240ecc4db82b581a8ce",
+    "b297c64960bfa3dd7e382579a9e206e9776064b6614354c84a368db3008032cb",
+    "ec1c27f26f363873577dbade40ef08014079bcba8d17518c2d06eeedd72770a3",
+    "d7fa852c4c306c47bac737b712c093bb9d4661ec3efa31677b199042ce056349",
+    "d37c1a438356ea82c0b0abaa29507a5f1112dda9c7dbbb5584a316aa1ba37ec8",
+    "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e",
+    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+   ],
+   "count": 15,
+   "resolutions": [
+    "240x320",
+    "240x300"
+   ],
+   "languages": [
+    "English",
+    "Czech",
+    "Russian"
+   ],
+   "devices": [
     "Motorola",
     "Motorola RAZR V8",
     "Nokia 6500 Slide",
@@ -1473,9 +1502,7 @@
     "Motorola E1000, RAZR V3xx"
    ],
    "vendors": [
-    "Gameloft SA",
-    "Gameloft SA/Dedomil",
-    "Gameloft SA/BiNPDA"
+    "Gameloft SA"
    ],
    "notes": [
     "Limit FPS to 15",
@@ -30643,7 +30670,7 @@
    "campaignClassification": "Classic-G01-14"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -30690,12 +30717,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -30742,12 +30769,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30794,12 +30821,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30845,12 +30872,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30897,12 +30924,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -30949,12 +30976,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -31001,12 +31028,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31053,12 +31080,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31105,12 +31132,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31157,12 +31184,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31209,12 +31236,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -31261,12 +31288,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -31313,12 +31340,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -31365,12 +31392,12 @@
    "unplayable": false,
    "fpsLimit": 15,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -31417,12 +31444,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -31468,12 +31495,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -31520,12 +31547,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31571,12 +31598,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31623,12 +31650,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31674,12 +31701,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31726,12 +31753,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic [Mabila.US]",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31777,12 +31804,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic [SP-C.ru]",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31828,12 +31855,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31880,12 +31907,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31932,12 +31959,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31983,12 +32010,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic [SP-C.ru]",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -32034,12 +32061,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -32085,12 +32112,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32137,12 +32164,12 @@
    "unplayable": false,
    "fpsLimit": 15,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32189,12 +32216,12 @@
    "unplayable": false,
    "fpsLimit": 15,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32241,12 +32268,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32293,12 +32320,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32345,12 +32372,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-a",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -32396,12 +32423,12 @@
    "unplayable": false,
    "fpsLimit": 15,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-a",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-a"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -32447,12 +32474,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -32499,12 +32526,12 @@
    "unplayable": false,
    "fpsLimit": 15,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32550,12 +32577,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32602,12 +32629,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.0",
@@ -32654,12 +32681,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32705,12 +32732,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32757,12 +32784,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32809,12 +32836,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32861,12 +32888,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.1",
@@ -32913,12 +32940,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -32966,12 +32993,12 @@
    "fpsLimit": null,
    "queuedPaint": true,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -33018,12 +33045,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince Of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33070,12 +33097,12 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -33122,9 +33149,9 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
    "group": "Classic-G01-14",
@@ -33849,7 +33876,7 @@
    "campaignClassification": "Classic-G01-unknown"
   },
   {
-   "group": "Classic-G01-8",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.2",
@@ -33896,9 +33923,9 @@
    "unplayable": false,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "8",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-8"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
    "group": "Classic-G01-6",

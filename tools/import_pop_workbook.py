@@ -173,6 +173,14 @@ def campaign_number(text):
     return int(text.split('.')[0])
 
 
+def gameplay_subgroup_suffix(sheet_name, family, campaign_levels, campaign_variant):
+    """Distinguish CL-02/CL-04 only within Classic Standard Edition."""
+    suffix = str(campaign_levels or 'unknown')
+    if sheet_name == 'Classic' and family == 'Classic-G01' and campaign_levels == 8:
+        suffix += {'CL-02': '-a', 'CL-04': '-b'}.get(campaign_variant.upper(), '')
+    return suffix
+
+
 def convert(input_path, output):
     w=load_workbook(input_path, read_only=True, data_only=True)
     games=[]; builds=[]; groups=[]; families=[]; related_files=[]; hashes=set(); errors=[]
@@ -279,12 +287,14 @@ def convert(input_path, output):
                 if migrated:
                     # Column A remains the stable main group; old subdivisions are archival.
                     values['legacyGroup'] = values['legacyGroup'] or values['group']
-                    values['variant'] = str(values['campaignLevels'] or 'unknown')
+                    values['variant'] = gameplay_subgroup_suffix(
+                        sheet_name, values['family'], values['campaignLevels'], values['campaignVariant'])
                     values['group'] = f"{values['family']}-{values['variant']}"
             if migrated and not values.get('unclassified'):
                 main = values.get('family', values['group'])
                 values['mainGameplayGroup'] = main
-                suffix = str(values['campaignLevels'] or 'unknown')
+                suffix = gameplay_subgroup_suffix(
+                    sheet_name, main, values['campaignLevels'], values['campaignVariant'])
                 if sheet_name == 'Classic + T2T':
                     suffix += '+' + str(values['t2tCampaignLevels'] or 'unknown')
                 values['campaignClassification'] = f'{main}-{suffix}'

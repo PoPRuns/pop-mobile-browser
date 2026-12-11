@@ -90,6 +90,44 @@ class ClassicFamiliesTests(unittest.TestCase):
         self.assertEqual([b['legacyGroup'] for b in builds],
                          [f'Classic-G0{i}-original' for i in range(1, 5)])
 
+    def test_classic_eight_level_content_variants_get_letter_suffixes(self):
+        wb = self.workbook([
+            ('Classic-G01', ''), ('Classic-G01', ''),
+            ('Classic-G02', ''), ('Classic-G02', ''),
+            ('Classic-G01', ''), ('Classic-G04', ''),
+        ], migrated=True)
+        sheet = wb['Classic']
+        headers = [cell.value for cell in sheet[1]]
+        level_col = headers.index('Campaign Levels') + 1
+        variant_col = headers.index('Campaign Variant') + 1
+        cases = [(8, 'CL-02'), (8, 'CL-04'), (8, 'CL-02'),
+                 (8, 'CL-04'), (14, 'CL-01'), (6, 'CL-12')]
+        for row_number, (levels, variant) in enumerate(cases, 2):
+            sheet.cell(row_number, level_col, levels)
+            sheet.cell(row_number, variant_col, variant)
+
+        data = self.convert(wb)
+        builds = [b for b in data['builds'] if b['game'] == 'classic']
+        self.assertEqual([b['group'] for b in builds], [
+            'Classic-G01-8-a', 'Classic-G01-8-b',
+            'Classic-G02-8', 'Classic-G02-8', 'Classic-G01-14', 'Classic-G04-6',
+        ])
+        self.assertEqual([b['variant'] for b in builds],
+                         ['8-a', '8-b', '8', '8', '14', '6'])
+        groups = [g for g in data['groups'] if g['game'] == 'classic']
+        self.assertEqual([g['id'] for g in groups], [
+            'Classic-G01-8-a', 'Classic-G01-8-b',
+            'Classic-G02-8', 'Classic-G01-14', 'Classic-G04-6',
+        ])
+        self.assertEqual([g['count'] for g in groups], [1, 1, 2, 1, 1])
+        self.assertEqual([b['campaignClassification'] for b in builds],
+                         [b['group'] for b in builds])
+        self.assertEqual([b['campaignVariant'] for b in builds],
+                         [v for _, v in cases])
+        self.assertEqual([b['family'] for b in builds],
+                         ['Classic-G01', 'Classic-G01', 'Classic-G02',
+                          'Classic-G02', 'Classic-G01', 'Classic-G04'])
+
     def test_rejects_unknown_edition_without_overwriting_catalogue(self):
         wb = self.workbook([('Classic-G05', '')])
         with tempfile.TemporaryDirectory() as temp:
