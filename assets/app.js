@@ -251,6 +251,35 @@
       ? `${b.campaignVariant || 'unknown'} / ${b.t2tCampaignVariant || 'unknown'}`
       : b.campaignVariant || 'unknown';
   }
+  // Leaderboard categories list longer campaigns first. Keep unknown lengths
+  // after numbered lengths, including in two-in-one campaign summaries.
+  function compareCampaignKeys(a, b) {
+    const left = a.split('+'), right = b.split('+');
+    for (let i = 0; i < Math.max(left.length, right.length); i++) {
+      const x = left[i] || 'unknown', y = right[i] || 'unknown';
+      const xNumber = /^\d+$/.test(x) ? Number(x) : null;
+      const yNumber = /^\d+$/.test(y) ? Number(y) : null;
+      if (xNumber !== null && yNumber !== null && xNumber !== yNumber) return yNumber - xNumber;
+      if ((xNumber !== null) !== (yNumber !== null)) return xNumber !== null ? -1 : 1;
+      const difference = x.localeCompare(y, undefined, {numeric:true});
+      if (difference) return difference;
+    }
+    return 0;
+  }
+  // Descend by campaign length within an edition, but keep edition/group
+  // numbers in their existing order. Ties use a, b, ... ascending.
+  // Other IDs (e.g. 2008-G001 or TFS-G001) retain natural ordering.
+  function compareBuildGroups(a, b) {
+    const left = String(a.group || ''), right = String(b.group || '');
+    const numbered = /^(.+-G\d+)-(\d+)(?:-([a-z]+))?$/i;
+    const leftMatch = numbered.exec(left), rightMatch = numbered.exec(right);
+    if (leftMatch && rightMatch && leftMatch[1] === rightMatch[1]) {
+      const difference = Number(rightMatch[2]) - Number(leftMatch[2]);
+      if (difference) return difference;
+      return (leftMatch[3] || '').localeCompare(rightMatch[3] || '', undefined, {numeric:true});
+    }
+    return left.localeCompare(right, undefined, {numeric:true});
+  }
   function campaignCounts(members) {
     const counts = new Map();
     for (const b of members) {
@@ -258,7 +287,7 @@
       const key = campaignKey(b);
       counts.set(key, (counts.get(key) || 0) + 1);
     }
-    return [...counts].sort(([a],[b]) => a.localeCompare(b, undefined, {numeric:true}));
+    return [...counts].sort(([a],[b]) => compareCampaignKeys(a,b));
   }
   function refreshCampaignFilters(members) {
     const counts = campaignCounts(members);
@@ -302,7 +331,7 @@
     if (!hasUnplayable) $('filter-unplayable').checked = false;
     refreshCampaignFilters(members);
     const filteredBuilds = state.data.builds.filter(matchesBuild);
-    filteredBuilds.sort((a,b) => a.group.localeCompare(b.group, undefined, {numeric:true}));
+    filteredBuilds.sort(compareBuildGroups);
     const families = state.data.families || [];
     const hasFamilies = families.length > 0;
     const overviewMode = hasFamilies && !state.activeFamily;
