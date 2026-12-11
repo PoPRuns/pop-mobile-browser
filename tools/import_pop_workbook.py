@@ -187,6 +187,28 @@ def gameplay_subgroup_suffix(sheet_name, family, campaign_levels, campaign_varia
     return suffix
 
 
+def related_file_metadata(sheet_name, title, group, filename, platform, actual_game, device, name):
+    """Support both the dedicated non-JAR columns and the unified workbook."""
+    # Explicit legacy metadata wins when both layouts are present. In the
+    # unified layout these values live in Device(s) and Applet Name.
+    platform = platform or device
+    actual_game = actual_game or name
+    if not platform:
+        extension = Path(filename).suffix.lower()
+        platform = {'.apk': 'Android', '.cab': 'Windows Mobile'}.get(extension, '')
+        # A SIS extension alone cannot identify the Symbian edition. Preserve
+        # the reviewed classification of this specific file from issue #14.
+        if sheet_name == 'SoT' and filename == 'SoT_176x208_for_6600.sis':
+            platform = 'Symbian S60 2nd Edition'
+    # These reviewed groups are versions of their collection's game, not
+    # separate titles (unlike the 2008 HD and Zero ports).
+    same_game_groups = {'SoT': {'SoT-NJ01'},
+                        'TFS': {'TFS-G015', 'TFS-G019', 'TFS-NJ01'}}
+    if not actual_game and group in same_game_groups.get(sheet_name, ()):
+        actual_game = title
+    return platform, actual_game
+
+
 def convert(input_path, output):
     w=load_workbook(input_path, read_only=True, data_only=True)
     games=[]; builds=[]; groups=[]; families=[]; related_files=[]; hashes=set(); errors=[]
@@ -234,10 +256,14 @@ def convert(input_path, output):
                 if filename:
                     # 'group' is the closest JAR gameplay group, or a non-JAR
                     # group (e.g. 2008-NJ01) when no JAR shares its content.
+                    group = cell(row,'group')
+                    platform, actual_game = related_file_metadata(
+                        sheet_name, title, group, filename, cell(row,'platform'),
+                        cell(row,'actualGame'), cell(row,'device'), cell(row,'name'))
                     related_files.append({'game':slug,'collection':sheet_name,
                         'filename':filename,'notes':cell(row,'notesGeneral'),
-                        'group':cell(row,'group'),'platform':cell(row,'platform'),
-                        'actualGame':cell(row,'actualGame'),
+                        'group':group,'platform':platform,
+                        'actualGame':actual_game,
                         'sheetRow':sheet_row,'type':'related non-JAR file'})
                 continue
             if not HEX64.fullmatch(sha):
