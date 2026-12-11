@@ -228,7 +228,9 @@ body{font-size:18px}
 .family-selection strong{font:600 18px var(--sans)}
 .filter-unplayable{margin-top:20px}
 .filter-unplayable .checkline{display:flex;align-items:center;gap:8px;font-size:14px}
-.unplayable-badge{display:inline-block;vertical-align:middle;border:1px solid #996c4d;color:#ffbc84;border-radius:3px;padding:2px 6px;font:600 12px/1.4 var(--sans)}
+.unplayable-badge,.demo-badge{display:inline-block;vertical-align:middle;border:1px solid;border-radius:3px;padding:2px 6px;font:600 12px/1.4 var(--sans)}
+.unplayable-badge{border-color:#996c4d;color:#ffbc84}
+.demo-badge{border-color:#438f8a;color:#83e5dc;background:rgba(35,120,115,.17)}
 @media(max-width:1250px){.family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.family-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.family-card img{height:170px}}
 @media(max-width:650px){.family-grid{grid-template-columns:1fr}.family-card img{height:210px}}
@@ -261,4 +263,3 @@ body.four-family-overview-mode .family-grid{grid-template-columns:repeat(4,minma
 /* Issue #46: campaign lengths are independent of resolution and content clusters. */
 #filter-campaign-wrap[hidden],#filter-content-wrap[hidden]{display:none!important}
 .family-campaign-summary{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.campaign-warning{font-size:13px;color:#dfb06b;margin:4px 0;overflow-wrap:anywhere}

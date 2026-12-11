@@ -41,7 +41,7 @@ def build_site(output: Path):
     if marker in html:
         raise ValueError('Unexpected duplicate static marker')
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + marker, 1)
-    html = html.replace('assets/app.js?v=classic-t2t-editions-1', 'assets/app.js?v=pages-classic-t2t-editions-1')
+    html = html.replace('assets/app.js?v=issue63-66-1', 'assets/app.js?v=pages-issue63-66-1')
     catalogue.write_text(html, encoding='utf-8')
 
     vendor = ROOT / 'vendor/freej2me-web/web'

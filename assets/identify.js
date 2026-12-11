@@ -226,7 +226,6 @@
     const title = data.games.find(g => g.id === b.game)?.title || b.displayTitle || b.name || 'Unknown game';
     panel.append(el('h2', title));
     if (b.unplayable) panel.append(el('p', 'This build is marked unplayable in the archive.', 'identify-warning'));
-    if (b.campaignStatus && !['No known issue','Unknown'].includes(b.campaignStatus)) panel.append(el('p', b.campaignStatus, 'identify-warning'));
     if (result.note) {
       const note = b.catalogueGame && b.packEdition && !result.edition &&
         result.note.startsWith('No confirmed SRC edition')

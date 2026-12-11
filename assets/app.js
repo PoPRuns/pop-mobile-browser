@@ -339,7 +339,12 @@
     const available = isAvailable(b);
     const expanded = state.expandedBuilds.has(b.id);
     const detailsId = `build-details-${b.id}`;
-    return `<article class="jar-row"><div class="jar-summary"><div class="jar-core"><div class="jar-eyebrow">${escape(b.unclassified ? (b.otherType || 'Other') : b.group)} <span aria-hidden="true">/</span> ${escape(b.resolution||'Screen unknown')} <span aria-hidden="true">/</span> ${escape(b.language || 'Unknown language')}</div><h3 class="jar-title">${escape(b.name || 'Untitled MIDlet')}${b.unplayable ? ' <span class="unplayable-badge">Unplayable</span>' : ''}</h3><div class="jar-sub">${escape(b.vendor||'Unknown vendor')} · v${escape(b.version||'?')} · ${fmtBytes(b.size)}</div>${b.campaignStatus && !['No known issue','Unknown'].includes(b.campaignStatus) ? `<div class="campaign-warning">${escape(b.campaignStatus)}</div>` : ''}<div class="jar-sha"><span>SHA-256</span><code tabindex="0" aria-label="SHA-256 checksum: ${escape(b.sha256)}">${escape(b.sha256)}</code></div></div><div class="jar-actions"><button type="button" data-action="details" data-build="${escape(b.id)}" aria-expanded="${expanded}" aria-controls="${escape(detailsId)}">${expanded ? 'Hide details' : 'Details'}</button><button type="button" data-action="play" data-build="${escape(b.id)}" class="jar-go" ${available?'':'disabled title="No matching local JAR"'}>Play</button></div></div><div class="inline-build-details" id="${escape(detailsId)}" ${expanded ? '' : 'hidden'}>${expanded ? renderBuildDetails(b) : ''}</div></article>`;
+    // Workbook columns R, S and T are the only source of the Demo label.
+    // Match the word "demo" in a note (including "Unplayable (demo)"),
+    // never a filename or the game title.
+    const isDemo = [b.notesGeneral, b.notesGameplay, b.notesGameplay2]
+      .some(note => /\bdemo\b/i.test(String(note || '')));
+    return `<article class="jar-row"><div class="jar-summary"><div class="jar-core"><div class="jar-eyebrow">${escape(b.unclassified ? (b.otherType || 'Other') : b.group)} <span aria-hidden="true">/</span> ${escape(b.resolution||'Screen unknown')} <span aria-hidden="true">/</span> ${escape(b.language || 'Unknown language')}</div><h3 class="jar-title">${escape(b.name || 'Untitled MIDlet')}${b.unplayable ? ' <span class="unplayable-badge">Unplayable</span>' : ''}${isDemo ? ' <span class="demo-badge">Demo</span>' : ''}</h3><div class="jar-sub">${escape(b.vendor||'Unknown vendor')} · v${escape(b.version||'?')} · ${fmtBytes(b.size)}</div><div class="jar-sha"><span>SHA-256</span><code tabindex="0" aria-label="SHA-256 checksum: ${escape(b.sha256)}">${escape(b.sha256)}</code></div></div><div class="jar-actions"><button type="button" data-action="details" data-build="${escape(b.id)}" aria-expanded="${expanded}" aria-controls="${escape(detailsId)}">${expanded ? 'Hide details' : 'Details'}</button><button type="button" data-action="play" data-build="${escape(b.id)}" class="jar-go" ${available?'':'disabled title="No matching local JAR"'}>Play</button></div></div><div class="inline-build-details" id="${escape(detailsId)}" ${expanded ? '' : 'hidden'}>${expanded ? renderBuildDetails(b) : ''}</div></article>`;
   }
   function handleResultAction(e) {
     const button = e.target.closest('button[data-action]'); if (!button) return;
@@ -413,12 +418,10 @@
       ['In-game author', b.aboutAuthor], ['File size', fmtBytes(b.size)]
     ];
     if (Object.hasOwn(b, 'campaignLevels')) {
+      // Keep user-facing campaign information; research/verification annotations
+      // remain available in the workbook and are not displayed as site labels.
       fields.push(['Campaign length', campaignDetailsLabel(b)],
-        ['Campaign variant', b.campaignVariant], ['Verification', b.campaignVerification],
-        ['Campaign status', b.campaignStatus], ['Content comparison', b.campaignContentBasis],
-        ['Legacy group', b.legacyGroup], ['Stored maps', b.campaignStoredMaps],
-        ['Loader entries', b.campaignLoaderEntries]);
-      if (b.t2tCampaignVariant) fields.push(['T2T content cluster', b.t2tCampaignVariant]);
+        ['Campaign variant', b.campaignVariant]);
     }
     return `<div class="meta-grid">${fields.map(([k,v]) => `<div class="meta-field"><span>${escape(k.toUpperCase())}</span><strong>${escape(v || 'Not recorded')}</strong></div>`).join('')}</div>
       <div class="hash-fields">${[['CRC32',b.crc32],['SHA-1',b.sha1],['SHA-256',b.sha256]].map(([k,v]) => `<div class="hash-row"><span class="hash-label">${k}</span><code tabindex="0" aria-label="${k} checksum: ${escape(v || 'Not recorded')}">${escape(v || 'Not recorded')}</code>${v ? `<button type="button" data-action="copy" data-copy="${escape(v)}" aria-label="Copy ${k}">Copy</button>` : ''}</div>`).join('')}</div>`;
