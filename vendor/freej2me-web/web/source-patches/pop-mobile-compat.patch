@@ -1818,10 +1818,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..c0b13573be78b7fd775b56eed3d81faea9bca2cc
+index 0000000000000000000000000000000000000000..7c2530c0eff199d3f585f59633b041b0f476438e
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,360 @@
+@@ -0,0 +1,438 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1863,7 +1863,7 @@ index 0000000000000000000000000000000000000000..c0b13573be78b7fd775b56eed3d81fae
 +
 +    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
 +        final String owner = reader.getClassName();
-+        if (!("b".equals(owner) || "f".equals(owner) || "c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "g".equals(owner) || "h".equals(owner))) return downstream;
++        if (!("b".equals(owner) || "f".equals(owner) || "c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "g".equals(owner) || "h".equals(owner) || "p".equals(owner))) return downstream;
 +        StringBuilder hex = new StringBuilder();
 +        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
 +            int n = b & 255;
@@ -1879,6 +1879,9 @@ index 0000000000000000000000000000000000000000..c0b13573be78b7fd775b56eed3d81fae
 +            return wrapClassicPolling(downstream, owner, 1, 1, "#71 frame");
 +        if ("f".equals(owner) && "2dcdfb486aab310a6b3827cad6b2f737fe8af484026478d03188ba07a9232578".equals(hex.toString()))
 +            return wrapClassicVolume(downstream);
++        // 2-in-1 Pack: move idle sleep outside queue monitor.
++        if ("p".equals(owner) && "5a7e9a1e1aa89621f9bc986e317c5783575aca17fd49742d3471fae2ea6c0384".equals(hex.toString()))
++            return wrapPackAudioLock(downstream, owner);
 +        // Classic #73: JAM renamed the Nokia canvas callbacks and retargeted repaint.
 +        if ("b".equals(owner) && "9a09e7ef874e7d202d13a1a8dcc6d1dba2789c2e6276e37ea33e48a180a6121a".equals(hex.toString()))
 +            return wrapClassic73(downstream);
@@ -2178,6 +2181,81 @@ index 0000000000000000000000000000000000000000..c0b13573be78b7fd775b56eed3d81fae
 +                    throw new IllegalStateException("Unexpected Classic JAM canvas layout");
 +                super.visitEnd();
 +                System.out.println("[POP-COMPAT] Applied Classic issue #73 JAM canvas fix");
++            }
++        };
++    }
++
++    /** 7B67FCB6: preserve the 100 ms idle delay, but release the queue first. */
++    private static ClassVisitor wrapPackAudioLock(ClassVisitor downstream, final String owner) {
++        final String pause = "pop$pause";
++        return new ClassAdapter(downstream) {
++            private int runs, sleeps, enters, exits, backEdges;
++            public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] ex) {
++                MethodVisitor target = super.visitMethod(access, name, desc, sig, ex);
++                if (pause.equals(name)) throw new IllegalStateException("Unexpected pack helper");
++                if (!"run".equals(name) || !"()V".equals(desc)) return target;
++                runs++;
++                return new MethodAdapter(target) {
++                    private boolean afterNormalExit;
++                    public void visitMethodInsn(int op, String cls, String method, String desc) {
++                        if (op == INVOKESTATIC && "java/lang/Thread".equals(cls)
++                                && "sleep".equals(method) && "(J)V".equals(desc)) {
++                            sleeps++;
++                            super.visitInsn(POP2);
++                            super.visitInsn(ICONST_1);
++                            super.visitVarInsn(ISTORE, 4);
++                            return;
++                        }
++                        super.visitMethodInsn(op, cls, method, desc);
++                    }
++                    public void visitInsn(int op) {
++                        if (op == MONITORENTER) {
++                            enters++;
++                            super.visitInsn(ICONST_0);
++                            super.visitVarInsn(ISTORE, 4);
++                        }
++                        super.visitInsn(op);
++                        if (op == MONITOREXIT && ++exits == 1) afterNormalExit = true;
++                    }
++                    public void visitJumpInsn(int op, Label target) {
++                        if (afterNormalExit) {
++                            if (op != GOTO) throw new IllegalStateException("Unexpected pack back edge");
++                            afterNormalExit = false;
++                            backEdges++;
++                            Label skip = new Label();
++                            super.visitVarInsn(ILOAD, 4);
++                            super.visitJumpInsn(IFEQ, skip);
++                            super.visitMethodInsn(INVOKESTATIC, owner, pause, "()V");
++                            super.visitLabel(skip);
++                        }
++                        super.visitJumpInsn(op, target);
++                    }
++                    public void visitMaxs(int maxStack, int maxLocals) {
++                        // MIDletLoader may use ClassWriter(0), not COMPUTE_MAXS.
++                        super.visitMaxs(maxStack + 1, Math.max(maxLocals, 5));
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (runs != 1 || sleeps != 1 || enters != 1 || exits != 2 || backEdges != 1)
++                    throw new IllegalStateException("Unexpected pack audio loop layout");
++                MethodVisitor m = super.visitMethod(ACC_PRIVATE | ACC_STATIC, pause, "()V", null, null);
++                Label start = new Label(), end = new Label(), handler = new Label(), done = new Label();
++                m.visitCode();
++                m.visitTryCatchBlock(start, end, handler, "java/lang/InterruptedException");
++                m.visitLabel(start);
++                m.visitLdcInsn(Long.valueOf(100L));
++                m.visitMethodInsn(INVOKESTATIC, "java/lang/Thread", "sleep", "(J)V");
++                m.visitLabel(end);
++                m.visitJumpInsn(GOTO, done);
++                m.visitLabel(handler);
++                m.visitInsn(POP);
++                m.visitLabel(done);
++                m.visitInsn(RETURN);
++                m.visitMaxs(2, 0);
++                m.visitEnd();
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied 2-in-1 Pack 7B67FCB6 audio queue locking fix");
 +            }
 +        };
 +    }
