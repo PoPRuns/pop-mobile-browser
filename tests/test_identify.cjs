@@ -51,7 +51,6 @@ const builds = catalogue.builds;
     'Classic-G01-5': ['Standard (5 levels)', 5],
     'Classic-G02-10': ['Compact (10 levels)', 10],
     'Classic-G02-9': ['Compact (9 levels)', 9],
-    'Classic-G02-8': ['Compact (8 levels)', 8],
     'Classic-G03-7': ['Compact (7 levels)', 7],
     'Classic-G04-6': ['Alternate (6 levels)', 6]
   };
@@ -119,12 +118,9 @@ const builds = catalogue.builds;
 
   const classic8a = builds.find(b => b.group === 'Classic-G01-8-a' && !b.unplayable);
   const classic8b = builds.find(b => b.group === 'Classic-G01-8-b' && !b.unplayable);
-  const classicCompact8 = builds.find(b => b.group === 'Classic-G02-8' && !b.unplayable);
   assert.equal(classic8a.campaignVariant, 'CL-02');
   assert.equal(classic8b.campaignVariant, 'CL-04');
-  assert.equal(classicCompact8.campaignVariant, 'CL-02');
   assert.notEqual(leaderboardUrl(classic8a), leaderboardUrl(classic8b));
-  assert.notEqual(leaderboardUrl(classic8a), leaderboardUrl(classicCompact8));
   assert.equal(leaderboardUrl({...classic8a, group: 'Classic-G01-8'}), null, 'Unversioned Standard 8 must not link');
   assert.equal(leaderboardUrl({...classic8a, group: 'Classic-G01-8-b', campaignLevels: 7}), null, 'Wrong level count must not link');
   assert.equal(leaderboardUrl({...classic8a, mainGameplayGroup: 'Classic-G02'}), null, 'Wrong family must not link');
@@ -169,7 +165,6 @@ const builds = catalogue.builds;
     'Classic-G01-5': ['classic-standard-5-levels','vdoo0mvd-dlo1pk58.192oxxyq'],
     'Classic-G02-10': ['classic-compact-10-levels','vdoo0mvd-dlo1pk58.12vy99dq'],
     'Classic-G02-9': ['classic-compact-9-levels','vdoo0mvd-dlo1pk58.1pymeev1'],
-    'Classic-G02-8': ['classic-compact-8-levels','vdoo0mvd-dlo1pk58.qkeyoodq'],
     'Classic-G03-7': ['classic-compact-7-levels','vdoo0mvd-dlo1pk58.q75m22p1'],
     'Classic-G04-6': ['classic-alternate-6-levels','vdoo0mvd-dlo1pk58.1gnz996l']
   };

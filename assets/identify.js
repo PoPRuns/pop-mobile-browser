@@ -36,7 +36,6 @@
     'Classic-G01-5': '?h=classic-standard-5-levels&x=vdoo0mvd-dlo1pk58.192oxxyq',
     'Classic-G02-10': '?h=classic-compact-10-levels&x=vdoo0mvd-dlo1pk58.12vy99dq',
     'Classic-G02-9': '?h=classic-compact-9-levels&x=vdoo0mvd-dlo1pk58.1pymeev1',
-    'Classic-G02-8': '?h=classic-compact-8-levels&x=vdoo0mvd-dlo1pk58.qkeyoodq',
     'Classic-G03-7': '?h=classic-compact-7-levels&x=vdoo0mvd-dlo1pk58.q75m22p1',
     'Classic-G04-6': '?h=classic-alternate-6-levels&x=vdoo0mvd-dlo1pk58.1gnz996l'
   });
@@ -97,7 +96,6 @@
     'Classic-G01-5': {name: 'Standard (5 levels)', levels: 5},
     'Classic-G02-10': {name: 'Compact (10 levels)', levels: 10},
     'Classic-G02-9': {name: 'Compact (9 levels)', levels: 9},
-    'Classic-G02-8': {name: 'Compact (8 levels)', levels: 8},
     'Classic-G03-7': {name: 'Compact (7 levels)', levels: 7},
     'Classic-G04-6': {name: 'Alternate (6 levels)', levels: 6}
   });
