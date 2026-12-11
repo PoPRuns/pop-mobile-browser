@@ -34,8 +34,46 @@ const builds = catalogue.builds;
     assert.ok(candidates.length, group);
     for (const b of candidates) assert.equal(srcClassification(b).edition, edition, group);
   }
-  for (const b of builds.filter(b => !['harem-adventures','sands-of-time','warrior-within','two-thrones'].includes(b.game))) assert.equal(srcClassification(b).edition, null);
-  for (const b of builds.filter(b => ['classic','prince-2008','forgotten-sands'].includes(b.game) && !b.unplayable && !b.unclassified && b.campaignStatus === 'No known issue')) {
+  const classicEditions = {
+    'Classic-G01-14': ['Standard (14 levels)', 14],
+    'Classic-G01-8-a': ['Standard (8 levels, version 1)', 8],
+    'Classic-G01-8-b': ['Standard (8 levels, version 2)', 8],
+    'Classic-G01-6': ['Standard (6 levels)', 6],
+    'Classic-G01-5': ['Standard (5 levels)', 5],
+    'Classic-G02-10': ['Compact (10 levels)', 10],
+    'Classic-G02-9': ['Compact (9 levels)', 9],
+    'Classic-G02-8': ['Compact (8 levels)', 8],
+    'Classic-G03-7': ['Compact (7 levels)', 7],
+    'Classic-G04-6': ['Alternate (6 levels)', 6]
+  };
+  for (const [group, [edition, levels]] of Object.entries(classicEditions)) {
+    const candidates = builds.filter(b => b.group === group && !b.unplayable && !b.unclassified && b.campaignStatus === 'No known issue');
+    assert.ok(candidates.length, `Missing eligible Classic build in ${group}`);
+    for (const b of candidates) {
+      assert.equal(b.campaignLevels, levels, group);
+      assert.equal(srcClassification(b).category, 'Classic', group);
+      assert.equal(srcClassification(b).edition, edition, group);
+      assert.equal(srcClassification(b).note, '', group);
+      assert.ok(submissionText(b, srcClassification(b)).includes(`Gameplay edition: ${edition}`), group);
+    }
+  }
+  const classic8a = builds.find(b => b.group === 'Classic-G01-8-a' && !b.unplayable);
+  const classic8b = builds.find(b => b.group === 'Classic-G01-8-b' && !b.unplayable);
+  const classicCompact8 = builds.find(b => b.group === 'Classic-G02-8' && !b.unplayable);
+  assert.equal(classic8a.campaignVariant, 'CL-02');
+  assert.equal(classic8b.campaignVariant, 'CL-04');
+  assert.equal(classicCompact8.campaignVariant, 'CL-02');
+  assert.notEqual(leaderboardUrl(classic8a), leaderboardUrl(classic8b));
+  assert.notEqual(leaderboardUrl(classic8a), leaderboardUrl(classicCompact8));
+  assert.equal(leaderboardUrl({...classic8a, group: 'Classic-G01-8'}), null, 'Unversioned Standard 8 must not link');
+  assert.equal(leaderboardUrl({...classic8a, group: 'Classic-G01-8-b', campaignLevels: 7}), null, 'Wrong level count must not link');
+  assert.equal(leaderboardUrl({...classic8a, mainGameplayGroup: 'Classic-G02'}), null, 'Wrong family must not link');
+  assert.equal(leaderboardUrl({...classic8a, unplayable: true}), null);
+  assert.equal(leaderboardUrl({...classic8a, campaignStatus: 'Broken level 1'}), null);
+  assert.equal(leaderboardUrl(classic8a, true), null, 'Ambiguous matches must not link');
+  assert.equal(leaderboardUrl(builds.find(b => b.group === 'Classic-G01-unknown')), null);
+  for (const b of builds.filter(b => !['harem-adventures','sands-of-time','warrior-within','two-thrones','classic'].includes(b.game))) assert.equal(srcClassification(b).edition, null);
+  for (const b of builds.filter(b => ['prince-2008','forgotten-sands'].includes(b.game) && !b.unplayable && !b.unclassified && b.campaignStatus === 'No known issue')) {
     assert.equal(srcClassification(b).note, '', 'No unfinished-SRC hint for known builds');
   }
   assert.equal(srcClassification({...exact, unplayable:true}).edition, null);
@@ -63,7 +101,17 @@ const builds = catalogue.builds;
     'T2T-G02-7': ['the-two-thrones-compact-7-levels','ndxmj7r2-jlz1ogxn.q8kwxekq'],
     'T2T-G03-9': ['the-two-thrones-alternate-9-levels','ndxmj7r2-jlz1ogxn.qyzgvx71'],
     'T2T-G03-7': ['the-two-thrones-alternate-7-levels','ndxmj7r2-jlz1ogxn.ln8j4ydl'],
-    'T2T-G03-6': ['the-two-thrones-alternate-6-levels','ndxmj7r2-jlz1ogxn.14omwpkq']
+    'T2T-G03-6': ['the-two-thrones-alternate-6-levels','ndxmj7r2-jlz1ogxn.14omwpkq'],
+    'Classic-G01-14': ['classic-standard-14-levels','vdoo0mvd-dlo1pk58.q5vj447l'],
+    'Classic-G01-8-a': ['classic-standard-8-levels-version-1','vdoo0mvd-dlo1pk58.lx57gg31'],
+    'Classic-G01-8-b': ['classic-standard-8-levels-version-2','vdoo0mvd-dlo1pk58.192oxrkq'],
+    'Classic-G01-6': ['classic-standard-6-levels','vdoo0mvd-dlo1pk58.14o099eq'],
+    'Classic-G01-5': ['classic-standard-5-levels','vdoo0mvd-dlo1pk58.192oxxyq'],
+    'Classic-G02-10': ['classic-compact-10-levels','vdoo0mvd-dlo1pk58.12vy99dq'],
+    'Classic-G02-9': ['classic-compact-9-levels','vdoo0mvd-dlo1pk58.1pymeev1'],
+    'Classic-G02-8': ['classic-compact-8-levels','vdoo0mvd-dlo1pk58.qkeyoodq'],
+    'Classic-G03-7': ['classic-compact-7-levels','vdoo0mvd-dlo1pk58.q75m22p1'],
+    'Classic-G04-6': ['classic-alternate-6-levels','vdoo0mvd-dlo1pk58.1gnz996l']
   };
   const haAlternateBuilds = {
     4: ['A791260A', '6A1A60CE'],

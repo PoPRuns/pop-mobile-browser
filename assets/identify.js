@@ -5,7 +5,7 @@
   const SRC = 'https://www.speedrun.com/pop_mobile';
   // Direct SRC leaderboard links supplied by the moderators. No generic fallback
   // in result cards: the footer already links to the overall leaderboard.
-  // TODO (#57): add Classic, Classic + T2T, 2008 and TFS links after manual
+  // TODO (#57): add Classic + T2T, 2008 and TFS links after manual
   // gameplay classification and SRC leaderboard setup are complete.
   const leaderboardQueries = Object.freeze({
     'HA-G01': '?h=harem-adventures-standard&x=wk67pnxd-2lgx09en.q5vwr9nl',
@@ -27,7 +27,17 @@
     'T2T-G02-7': '?h=the-two-thrones-compact-7-levels&x=ndxmj7r2-jlz1ogxn.q8kwxekq',
     'T2T-G03-9': '?h=the-two-thrones-alternate-9-levels&x=ndxmj7r2-jlz1ogxn.qyzgvx71',
     'T2T-G03-7': '?h=the-two-thrones-alternate-7-levels&x=ndxmj7r2-jlz1ogxn.ln8j4ydl',
-    'T2T-G03-6': '?h=the-two-thrones-alternate-6-levels&x=ndxmj7r2-jlz1ogxn.14omwpkq'
+    'T2T-G03-6': '?h=the-two-thrones-alternate-6-levels&x=ndxmj7r2-jlz1ogxn.14omwpkq',
+    'Classic-G01-14': '?h=classic-standard-14-levels&x=vdoo0mvd-dlo1pk58.q5vj447l',
+    'Classic-G01-8-a': '?h=classic-standard-8-levels-version-1&x=vdoo0mvd-dlo1pk58.lx57gg31',
+    'Classic-G01-8-b': '?h=classic-standard-8-levels-version-2&x=vdoo0mvd-dlo1pk58.192oxrkq',
+    'Classic-G01-6': '?h=classic-standard-6-levels&x=vdoo0mvd-dlo1pk58.14o099eq',
+    'Classic-G01-5': '?h=classic-standard-5-levels&x=vdoo0mvd-dlo1pk58.192oxxyq',
+    'Classic-G02-10': '?h=classic-compact-10-levels&x=vdoo0mvd-dlo1pk58.12vy99dq',
+    'Classic-G02-9': '?h=classic-compact-9-levels&x=vdoo0mvd-dlo1pk58.1pymeev1',
+    'Classic-G02-8': '?h=classic-compact-8-levels&x=vdoo0mvd-dlo1pk58.qkeyoodq',
+    'Classic-G03-7': '?h=classic-compact-7-levels&x=vdoo0mvd-dlo1pk58.q75m22p1',
+    'Classic-G04-6': '?h=classic-alternate-6-levels&x=vdoo0mvd-dlo1pk58.1gnz996l'
   });
   const crcTable = Uint32Array.from({length: 256}, (_, i) => {
     let c = i;
@@ -76,6 +86,20 @@
     'T2T-G02': {name: 'Compact', levels: [7, 9], suffix: true},
     'T2T-G03': {name: 'Alternate', levels: [6, 7, 9], suffix: true}
   });
+  // Classic SRC categories are keyed by exact database subgroup, not just
+  // campaign length. The two Standard 8-level campaigns must stay separate.
+  const classicSrcEditions = Object.freeze({
+    'Classic-G01-14': {name: 'Standard (14 levels)', levels: 14},
+    'Classic-G01-8-a': {name: 'Standard (8 levels, version 1)', levels: 8},
+    'Classic-G01-8-b': {name: 'Standard (8 levels, version 2)', levels: 8},
+    'Classic-G01-6': {name: 'Standard (6 levels)', levels: 6},
+    'Classic-G01-5': {name: 'Standard (5 levels)', levels: 5},
+    'Classic-G02-10': {name: 'Compact (10 levels)', levels: 10},
+    'Classic-G02-9': {name: 'Compact (9 levels)', levels: 9},
+    'Classic-G02-8': {name: 'Compact (8 levels)', levels: 8},
+    'Classic-G03-7': {name: 'Compact (7 levels)', levels: 7},
+    'Classic-G04-6': {name: 'Alternate (6 levels)', levels: 6}
+  });
   const categories = Object.freeze({
     'harem-adventures': 'Harem Adventures', 'sands-of-time': 'Sands of Time',
     'warrior-within': 'Warrior Within', 'two-thrones': 'The Two Thrones',
@@ -90,6 +114,13 @@
     if (b.unplayable || (b.campaignStatus && !['No known issue', 'Unknown'].includes(b.campaignStatus))) {
       return {category, edition: null, note: 'This build is flagged for review. Ask the moderators before submitting.'};
     }
+    if (b.game === 'classic') {
+      const classic = classicSrcEditions[b.group];
+      if (!classic || classic.levels !== b.campaignLevels || !b.group.startsWith(`${family}-`)) {
+        return {category, edition: null, note: 'No confirmed SRC edition for this Classic build. Ask the moderators.'};
+      }
+      return {category, edition: classic.name, note: ''};
+    }
     if (!edition || familyGames[family.split('-')[0]] !== b.game) return {category, edition: null, note: ''};
     if (!edition.levels.includes(b.campaignLevels)) return {category, edition: null, note: 'No confirmed SRC edition for this campaign length. Ask the moderators.'};
     return {category, edition: edition.name + (edition.suffix ? ` (${b.campaignLevels} levels)` : ''), note: ''};
@@ -97,7 +128,8 @@
   function leaderboardUrl(b, ambiguous = false) {
     if (ambiguous || !srcClassification(b).edition) return null;
     const family = b.mainGameplayGroup || b.family;
-    const key = editions[family].suffix ? `${family}-${b.campaignLevels}` : family;
+    const key = b.game === 'classic' ? b.group
+      : editions[family].suffix ? `${family}-${b.campaignLevels}` : family;
     const query = leaderboardQueries[key];
     return query ? SRC + query : null;
   }
