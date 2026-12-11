@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {createHash, webcrypto} = require('node:crypto');
-const {crc32, fileHashes, parseHash, lookup, srcClassification, leaderboardUrl, submissionText} = require('../assets/identify.js');
+const {crc32, fileHashes, parseHash, lookup, srcClassification, leaderboardUrl, submissionText, componentsForBuild} = require('../assets/identify.js');
 const catalogue = require('../data/catalogue.json');
 const builds = catalogue.builds;
 (async () => {
@@ -66,6 +66,57 @@ const builds = catalogue.builds;
       assert.ok(submissionText(b, srcClassification(b)).includes(`Gameplay edition: ${edition}`), group);
     }
   }
+  // A Classic + T2T JAR is one file but represents two independently
+  // moderated speedrun categories. Each result gets its own title, edition,
+  // submission text and direct leaderboard; both point to the pack record.
+  const comboPacks = builds.filter(b => b.game === 'classic-two-thrones');
+  assert.equal(comboPacks.length, 20);
+  for (const pack of comboPacks) {
+    assert.equal(leaderboardUrl(pack), null, 'No invented combined-pack leaderboard');
+    const [t2t, classic, extra] = componentsForBuild(pack);
+    assert.equal(extra, undefined);
+    assert.equal(t2t.game, 'two-thrones');
+    assert.equal(classic.game, 'classic');
+    assert.equal(t2t.catalogueGame, 'classic-two-thrones');
+    assert.equal(classic.catalogueGame, 'classic-two-thrones');
+    assert.equal(t2t.sha256, pack.sha256);
+    assert.equal(classic.sha256, pack.sha256);
+    assert.equal(t2t.crc32, pack.crc32);
+    assert.equal(classic.crc32, pack.crc32);
+    assert.equal(t2t.campaignLevels, pack.t2tCampaignLevels);
+    assert.equal(classic.campaignLevels, pack.campaignLevels);
+    assert.equal(srcClassification(t2t).category, 'The Two Thrones');
+    assert.equal(srcClassification(classic).category, 'Classic');
+    for (const part of [t2t, classic]) {
+      const classification = srcClassification(part);
+      assert.ok(classification.edition, `${pack.crc32}: ${part.game} has an SRC edition`);
+      const url = leaderboardUrl(part);
+      assert.ok(url?.startsWith('https://www.speedrun.com/pop_mobile?h='),
+        `${pack.crc32}: ${part.game} has a direct SRC leaderboard`);
+      const submission = submissionText(part, classification);
+      assert.ok(submission.includes(`Category: ${classification.category}`));
+      assert.ok(submission.includes(`Gameplay edition: ${classification.edition}`));
+      assert.ok(submission.includes(`CRC32: ${pack.crc32}`));
+      assert.ok(submission.includes(`SHA-256: ${pack.sha256}`));
+      assert.equal(leaderboardUrl(part, true), null, 'Ambiguous hash cannot link');
+      assert.equal(leaderboardUrl({...part, unplayable: true}), null);
+      assert.equal(leaderboardUrl({...part, campaignStatus: 'Broken level 1'}), null);
+    }
+  }
+  const standardPack = componentsForBuild(comboPacks.find(b => b.crc32 === 'DFF327D6'));
+  assert.equal(standardPack[0].group, 'T2T-G01-9');
+  assert.equal(standardPack[1].group, 'Classic-G01-8-a');
+  assert.match(leaderboardUrl(standardPack[1]), /classic-standard-8-levels-version-1/);
+  const compactPack = componentsForBuild(comboPacks.find(b => b.crc32 === 'CDF87030'));
+  assert.equal(compactPack[0].group, 'T2T-G02-9');
+  assert.equal(compactPack[1].group, 'Classic-G02-10');
+  assert.match(leaderboardUrl(compactPack[0]), /the-two-thrones-compact-9-levels/);
+  assert.match(leaderboardUrl(compactPack[1]), /classic-compact-10-levels/);
+  assert.deepEqual(componentsForBuild(exact), [exact], 'Ordinary JARs keep one card');
+  const uncertain = componentsForBuild({...comboPacks[0], notesGameplay2: 'unverified'});
+  assert.equal(leaderboardUrl(uncertain[0]), null);
+  assert.equal(leaderboardUrl(uncertain[1]), null);
+
   const classic8a = builds.find(b => b.group === 'Classic-G01-8-a' && !b.unplayable);
   const classic8b = builds.find(b => b.group === 'Classic-G01-8-b' && !b.unplayable);
   const classicCompact8 = builds.find(b => b.group === 'Classic-G02-8' && !b.unplayable);

@@ -5,8 +5,9 @@
   const SRC = 'https://www.speedrun.com/pop_mobile';
   // Direct SRC leaderboard links supplied by the moderators. No generic fallback
   // in result cards: the footer already links to the overall leaderboard.
-  // TODO (#57): add Classic + T2T, 2008 and TFS links after manual
-  // gameplay classification and SRC leaderboard setup are complete.
+  // TODO (#57): add 2008 and TFS links after manual gameplay classification
+  // and SRC leaderboard setup are complete. Combined Classic + T2T packs
+  // reuse the existing individual-game leaderboard links.
   const leaderboardQueries = Object.freeze({
     'HA-G01': '?h=harem-adventures-standard&x=wk67pnxd-2lgx09en.q5vwr9nl',
     'HA-G02': '?h=harem-adventures-compact&x=wk67pnxd-2lgx09en.lx52nvr1',
@@ -133,6 +134,40 @@
     const query = leaderboardQueries[key];
     return query ? SRC + query : null;
   }
+  // A 2-in-1 JAR has one set of hashes but two distinct run categories.
+  // "Notes #2 (gameplay)" records each component's independently reviewed
+  // family; the Classic and T2T campaign-length columns are also separate.
+  function componentsForBuild(b) {
+    if (b.game !== 'classic-two-thrones') return [b];
+    const note = /^T2T:\s*(G0[1-3]),\s*Classic:\s*(G0[1-4])$/i.exec((b.notesGameplay2 || '').trim());
+    const hasReviewedGroup = /^C\+T2T-G0[12](?:-[a-z])?$/.test(b.group || '');
+    const t2tFamily = note && hasReviewedGroup ? `T2T-${note[1].toUpperCase()}` : null;
+    const classicFamily = note && hasReviewedGroup ? `Classic-${note[2].toUpperCase()}` : null;
+    const t2tLevels = Number.isInteger(b.t2tCampaignLevels) && b.t2tCampaignLevels > 0 ? b.t2tCampaignLevels : null;
+    const classicLevels = Number.isInteger(b.campaignLevels) && b.campaignLevels > 0 ? b.campaignLevels : null;
+    // Standard Classic's two eight-level campaigns have separate SRC boards.
+    // A missing/unrecognized campaign variant deliberately has no board.
+    const classicSuffix = classicFamily === 'Classic-G01' && classicLevels === 8
+      ? ({'CL-02': '-a', 'CL-04': '-b'}[b.campaignVariant] || '') : '';
+    const classicGroup = classicFamily && classicLevels
+      ? `${classicFamily}-${classicLevels}${classicSuffix}` : null;
+    const t2tGroup = t2tFamily && t2tLevels ? `${t2tFamily}-${t2tLevels}` : null;
+    const classicName = {'Classic-G01': 'Standard', 'Classic-G02': 'Compact',
+      'Classic-G03': 'Compact', 'Classic-G04': 'Alternate'}[classicFamily];
+    const t2tName = {'T2T-G01': 'Standard', 'T2T-G02': 'Compact', 'T2T-G03': 'Alternate'}[t2tFamily];
+    const part = (game, family, group, levels, name) => ({
+      ...b, game, catalogueGame: b.game, family, mainGameplayGroup: family,
+      group, campaignLevels: levels,
+      campaignClassification: group ? `${b.group} / ${group}` : b.group,
+      // When no exact SRC category exists, still show the researched version;
+      // leaderboardUrl() checks the stricter SRC classification separately.
+      packEdition: name && levels ? `${name} (${levels} levels)` : null
+    });
+    return [
+      part('two-thrones', t2tFamily, t2tGroup, t2tLevels, t2tName),
+      part('classic', classicFamily, classicGroup, classicLevels, classicName)
+    ];
+  }
   function submissionText(b, result, hashes = b) {
     const lines = [];
     if (result.category) lines.push(`Category: ${result.category}`);
@@ -142,7 +177,7 @@
     return lines.join('\n');
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {crc32, fileHashes, parseHash, lookup, srcClassification, leaderboardUrl, submissionText};
+    module.exports = {crc32, fileHashes, parseHash, lookup, srcClassification, leaderboardUrl, submissionText, componentsForBuild};
   }
   if (typeof document === 'undefined') return;
   const $ = id => document.getElementById(id);
@@ -187,23 +222,30 @@
   function showBuild(b, data, hashes, method, ambiguous) {
     const panel = el('article', null, 'identify-panel');
     const result = srcClassification(b);
+    const displayResult = {...result, edition: result.edition || b.packEdition || null};
     const title = data.games.find(g => g.id === b.game)?.title || b.displayTitle || b.name || 'Unknown game';
     panel.append(el('h2', title));
     if (b.unplayable) panel.append(el('p', 'This build is marked unplayable in the archive.', 'identify-warning'));
     if (b.campaignStatus && !['No known issue','Unknown'].includes(b.campaignStatus)) panel.append(el('p', b.campaignStatus, 'identify-warning'));
-    if (result.note) panel.append(el('p', result.note, 'identify-warning'));
+    if (result.note) {
+      const note = b.catalogueGame && b.packEdition && !result.edition &&
+        result.note.startsWith('No confirmed SRC edition')
+        ? 'This version is identified, but no SRC leaderboard is configured for it. Ask moderators before submitting.'
+        : result.note;
+      panel.append(el('p', note, 'identify-warning'));
+    }
     if (method === 'file' && hashes.crc32 !== b.crc32?.toUpperCase()) panel.append(el('p', 'Catalogue CRC32 differs from the calculated CRC32. Please report this discrepancy.', 'identify-warning'));
     const grid = el('dl', null, 'identify-grid');
     field(grid, 'SRC category', result.category || 'Ask moderators');
-    field(grid, 'Gameplay edition', result.edition || 'Not determined');
+    field(grid, 'Gameplay edition', displayResult.edition || 'Not determined');
     field(grid, 'CRC32', method === 'file' ? hashes.crc32 : b.crc32, false, true);
     field(grid, 'Resolution / language', [b.resolution, b.language].filter(Boolean).join(' / ') || 'Unknown');
     field(grid, 'SHA-256', b.sha256, true, true);
     panel.append(grid);
     const actions = el('div', null, 'identify-actions');
     let area;
-    if (!ambiguous) area = copyAction(actions, submissionText(b, result, method === 'file' ? hashes : b), 'Copy submission information');
-    const record = link('View catalogue record', `catalogue.html?game=${encodeURIComponent(b.game)}&sha256=${encodeURIComponent(b.sha256)}`);
+    if (!ambiguous) area = copyAction(actions, submissionText(b, displayResult, method === 'file' ? hashes : b), 'Copy submission information');
+    const record = link('View catalogue record', `catalogue.html?game=${encodeURIComponent(b.catalogueGame || b.game)}&sha256=${encodeURIComponent(b.sha256)}`);
     record.target = '_blank';
     record.rel = 'noopener noreferrer';
     actions.append(record);
@@ -246,8 +288,13 @@
       if (current !== ticket) return;
       const matches = lookup(data.builds, hashes);
       if (matches.length) {
-        $('identify-status').textContent = matches.length > 1 ? `${matches.length} matches. Select your JAR to resolve the ambiguity.` : `Found in the catalogue of ${data.builds.length} builds.`;
-        results.append(...matches.map(b => showBuild(b, data, hashes, method, matches.length > 1)));
+        $('identify-status').textContent = matches.length > 1
+          ? `${matches.length} matches. Select your JAR to resolve the ambiguity.`
+          : matches[0].game === 'classic-two-thrones'
+            ? `Found in the catalogue of ${data.builds.length} builds. This 2-in-1 JAR has separate leaderboards for The Two Thrones and Classic.`
+            : `Found in the catalogue of ${data.builds.length} builds.`;
+        results.append(...matches.flatMap(b => componentsForBuild(b).map(
+          component => showBuild(component, data, hashes, method, matches.length > 1))));
       } else {
         $('identify-status').textContent = '';
         results.append(showUnknown(hashes, method, data));
