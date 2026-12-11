@@ -18,6 +18,15 @@ const builds = catalogue.builds;
   const exact = lookup(builds, {crc32:'FAFECD5C'})[0];
   assert.equal(srcClassification(exact).edition, 'Standard (7 levels)');
   assert.equal(srcClassification(exact).category, 'The Two Thrones');
+  // Regression: this real Classic CRC32 must offer its exact SRC board.
+  // Previously the browser showed 'Not determined' and omitted the link.
+  const classicExample = lookup(builds, {crc32:'48F6AA01'});
+  assert.equal(classicExample.length, 1);
+  assert.equal(classicExample[0].sha256, '55c3bc8c05c8e6a5874d7e47624677c2f2ce5184fe39f4ad89d225bf45bf58a9');
+  assert.equal(classicExample[0].group, 'Classic-G01-14');
+  assert.equal(srcClassification(classicExample[0]).edition, 'Standard (14 levels)');
+  assert.equal(leaderboardUrl(classicExample[0]),
+    'https://www.speedrun.com/pop_mobile?h=classic-standard-14-levels&x=vdoo0mvd-dlo1pk58.q5vj447l');
   assert.match(submissionText(exact, srcClassification(exact)), /CRC32: FAFECD5C/);
   assert.equal(lookup(builds, {sha256:'0'.repeat(64), crc32:'FAFECD5C'}).length, 0);
   assert.equal(lookup([exact, {...exact, sha256:'1'.repeat(64)}], {crc32:'FAFECD5C'}).length, 2);
