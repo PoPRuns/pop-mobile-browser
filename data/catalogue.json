@@ -690,7 +690,9 @@
     "EricSon",
     "mob.ua"
    ],
-   "notes": []
+   "notes": [
+    "Demo"
+   ]
   },
   {
    "id": "WW-G01-8",
@@ -1374,7 +1376,9 @@
     "mob.ua",
     "Gameloft SA/BiNPDA"
    ],
-   "notes": []
+   "notes": [
+    "Demo"
+   ]
   },
   {
    "id": "Classic-G01-5",
@@ -1430,7 +1434,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Demo"
+   ]
   },
   {
    "id": "Classic-G01-8-a",
@@ -17692,7 +17698,7 @@
    "device": "",
    "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Demo",
    "crc32": "0A8D7A19",
    "sha1": "5f5f40c58aaa5bd92e8365f4a197c2bd76095974",
    "sha256": "3c5982a52b6eef0cf9a8bc601f84195f7fb53563555e67c76dc20d0a84d20c66",
@@ -17744,7 +17750,7 @@
    "device": "",
    "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Demo",
    "crc32": "24799935",
    "sha1": "9fd45d7f203e77b1215ac4a046a42bed3ff1b639",
    "sha256": "ceca14b5bd22b6426d64f72bfa0bacdbe255bf6a80df8b96d9d1c3ca031dd813",
@@ -17796,7 +17802,7 @@
    "device": "",
    "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Demo",
    "crc32": "EA123437",
    "sha1": "72e23c577556cdfea6c6a9042700478af7c83f52",
    "sha256": "6896f307a4964d2904a4da3e875ec2ba4f45f777b81259a513150a89d5de6926",
@@ -27536,9 +27542,9 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.0) (CLDC-1.1, MIDP-2.0) (4A688434).jar Prince of Persia Classic/Prince of Persia Classic (Gameloft SA) (1.0.0) (CLDC-1.1, MIDP-2.0) (GloftPOPC) (de4ca53518a687a339c83a13305c0c7f02bacccf9ab3e1d11a297337d1521597).jar",
    "device": "",
-   "notesGeneral": "Demo",
+   "notesGeneral": "",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Demo",
    "crc32": "4A688434",
    "sha1": "ce7a0abd13275b60d34aa7fa98f48640dbf43b6a",
    "sha256": "de4ca53518a687a339c83a13305c0c7f02bacccf9ab3e1d11a297337d1521597",
@@ -31099,9 +31105,9 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E39E5DA8).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02).jar",
    "device": "",
-   "notesGeneral": "Unplayable (demo)",
+   "notesGeneral": "Unplayable",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Demo",
    "crc32": "E39E5DA8",
    "sha1": "c868f6e6963588c1a88f7039b08622f03ca839e4",
    "sha256": "44ec3fc745e25522c554dc8762b89dd55e0e7cb9f41001a63eb673c560123f02",
@@ -31151,9 +31157,9 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (E7853287).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.1.2) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc).jar",
    "device": "",
-   "notesGeneral": "Unplayable (demo)",
+   "notesGeneral": "Unplayable",
    "notesGameplay": "",
-   "notesGameplay2": "",
+   "notesGameplay2": "Demo",
    "crc32": "E7853287",
    "sha1": "f6b39bf2196a03e431985df51e612b992435ae6c",
    "sha256": "d67356ee84bd7d01423790805c44e41c42ee45652ac72ae3f4fd72a68c0641bc",
@@ -38512,7 +38518,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (403DF53E).jar Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GLDemo.GloftGLMH) (2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e).jar",
    "device": "",
-   "notesGeneral": "2008 Demo",
+   "notesGeneral": "Demo",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "403DF53E",
@@ -40496,7 +40502,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Demo/Prince of Persia Demo (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (B0E8BC90).jar Prince of Persia Demo/Prince of Persia Demo (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (GloftPOPZ) (ca6e5de5b18f328e20fb2017b1790708ee090823a60c4a5d3e05319c77b4d5c8).jar",
    "device": "",
-   "notesGeneral": "",
+   "notesGeneral": "Demo",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "B0E8BC90",
@@ -42092,7 +42098,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Demo/Prince of Persia Demo (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (743820E8).jar Prince of Persia Demo/Prince of Persia Demo (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPOPZ) (9093656531e436ecb4b6b92e4b35e98e241ac01fc2dae914cdbca8fcda09b5da).jar",
    "device": "",
-   "notesGeneral": "",
+   "notesGeneral": "Demo",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "743820E8",
@@ -47308,7 +47314,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Die Vergessene zeit Demo/Prince of Persia Die Vergessene zeit Demo (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPP10) (95255e6c62dfea087f812aaf3c9673b80b22e35a3e16413c67e54b57030a2e4b).jar",
    "device": "",
-   "notesGeneral": "",
+   "notesGeneral": "Demo",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "311F742D",
