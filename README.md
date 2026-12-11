@@ -6,10 +6,10 @@
 
 ## Play a game
 
-1. Open the [website](https://popruns.github.io/pop-mobile-browser/), select a game and a JAR build, and click *Play / Load*. If the build is already stored in your browser cache, it can launch directly.
+1. Open the [website](https://popruns.github.io/pop-mobile-browser/), select a game and a JAR build, and click *Play*. If the build is already stored in your browser cache, it can launch directly.
 2. Otherwise, click *Find JAR on the J2ME index* to look up that build on [the J2ME search index](https://toca-1.github.io/new-j2me-software-archive-search/), then use *Choose JAR file...* to import your downloaded file.
 
-Controls include fullscreen, restart, automatic closest-fit emulated resolution, per-JAR browser-local screen size overrides (choose a size in the emulator settings and select Restart), and a persistent setting for phone-style versus standard numpad layout. The emulator automatically selects a supported phone profile from the catalogue's device information. To override it, open the emulator settings (Esc), change **Phone type**, and restart using the emulator's own prompt. The override is saved per JAR in browser storage.
+Controls include fullscreen, restart, automatic closest-fit emulated resolution, per-JAR browser-local screen size overrides (choose a size in the emulator settings and select Restart), and a persistent setting for phone-style versus standard numpad layout. The emulator automatically selects a supported phone profile from the catalogue's device information. To override it, open the emulator settings (Esc), change *Phone type*, and restart using the emulator's own prompt. The override is saved per JAR in browser storage.
 
 ## Start a local preview
 
@@ -19,17 +19,13 @@ Requirements: Python 3.10+ and a current browser supporting Service Workers, Cac
 python3 server.py
 ```
 
-Open <http://127.0.0.1:8000/>. Do not open `index.html` via `file://`.
+Then open <http://127.0.0.1:8000/>.
 
 To use a local collection of JAR files:
 
 ```sh
-python3 server.py --jar-dir '/PATH/TO/YOUR/JAR collection'
+python3 server.py --jar-dir '/PATH/TO/YOUR/JAR-collection'
 ```
-
-JARs with the known `Content-Type: application/x-zip-compressed` MIME prefix (issue #65) are accepted without removing the prefix. The original size and SHA-256 must still match the catalogue.
-
-For the two malformed Classic archives in issue #61, the launcher verifies the original size and SHA-256, then verifies and uses the intact embedded JAR prefix in memory. The original archived files, catalogue identities, and browser cache entries are unchanged. Other JARs are not truncated.
 
 ## Repository layout
 
@@ -56,7 +52,7 @@ The pages need a network connection even in a local preview for this reason. The
 
 ## Update the site's data
 
-If the [research spreadsheet](https://docs.google.com/spreadsheets/d/1hBohTK19FVDa8wyGCd-a4xfeli0SKkFb) has been updated, the site's underlying data can be updated as follows -- assuming that Openpyxl is installed (`sudo apt install python3-openpyxl`). Assuming the updated spreadsheet sits in Downloads, run the following command in the terminal from the location of your local repository:
+If the [research spreadsheet](https://docs.google.com/spreadsheets/d/1hBohTK19FVDa8wyGCd-a4xfeli0SKkFb) has been updated, the site's underlying data can be updated as follows (for that you need Openpyxl; install via `sudo apt install python3-openpyxl`). Assuming the updated spreadsheet sits in Downloads, run the following command in the terminal from the location of your local repository:
 
 ```sh
 python3 tools/import_pop_workbook.py \
@@ -66,7 +62,7 @@ python3 tools/import_pop_workbook.py \
 
 ## Emulator source and licensing
 
-The site uses FreeJ2ME-Web and [CheerpJ](https://cheerpj.com/). Source code, build instructions, licenses and credits are available here:
+The site uses [FreeJ2ME-Web](https://github.com/zb3/freej2me-web) and [CheerpJ](https://cheerpj.com/). Source code, build instructions, licenses and credits are available here:
 
 - [Emulator source and build documentation](docs/EMULATOR_SOURCE.md)
 - [Third-party notices and credits](THIRD_PARTY_NOTICES.md)
