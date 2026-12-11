@@ -1667,7 +1667,8 @@
     "128x116"
    ],
    "languages": [
-    "English"
+    "English",
+    "Russian"
    ],
    "devices": [
     "Motorola L6",
@@ -34850,7 +34851,7 @@
    "cldc": "1.0",
    "midp": "2.0",
    "resolution": "128x116",
-   "language": "English",
+   "language": "Russian",
    "aboutName": "NA",
    "aboutVersion": "v1.0.6",
    "aboutAuthor": "2007 Gameloft",
