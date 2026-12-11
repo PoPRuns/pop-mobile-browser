@@ -209,7 +209,9 @@
     'Classic-G01': 'Standard Edition',
     'Classic-G02': 'Compact Edition 1',
     'Classic-G03': 'Compact Edition 2',
-    'Classic-G04': 'Alternate Edition'
+    'Classic-G04': 'Alternate Edition',
+    'C+T2T-G01': 'Standard Edition',
+    'C+T2T-G02': 'Compact Edition'
   });
   const FAMILY_IMAGES = Object.freeze({
     'HA-G01': 'assets/previews/harem-g01.png',
@@ -225,7 +227,9 @@
     'Classic-G01': 'assets/previews/classic-g01.png',
     'Classic-G02': 'assets/previews/classic-g02.png',
     'Classic-G03': 'assets/previews/classic-g03.png',
-    'Classic-G04': 'assets/previews/classic-g04.png'
+    'Classic-G04': 'assets/previews/classic-g04.png',
+    'C+T2T-G01': 'assets/previews/t2t-classic-g01.png',
+    'C+T2T-G02': 'assets/previews/t2t-classic-g02.png'
   });
   function campaignKey(b) {
     const primary = b.campaignLevels == null ? 'unknown' : String(b.campaignLevels);

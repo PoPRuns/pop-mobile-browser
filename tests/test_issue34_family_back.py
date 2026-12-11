@@ -58,6 +58,12 @@ async function run(gameId) {
   // Allow the asynchronous catalogue fetch and initialize() to complete.
   await new Promise(resolve => setImmediate(resolve));
   const families = data.families.filter(f => f.game === gameId);
+  const campaignValue = b => gameId === 'classic-two-thrones'
+    ? `${b.campaignLevels ?? 'unknown'}+${b.t2tCampaignLevels ?? 'unknown'}`
+    : String(b.campaignLevels ?? 'unknown');
+  const contentValue = b => gameId === 'classic-two-thrones'
+    ? `${b.campaignVariant || 'unknown'} / ${b.t2tCampaignVariant || 'unknown'}`
+    : b.campaignVariant || 'unknown';
   assert.ok(families.length >= 2, `test requires family cards for ${gameId}`);
   assert.equal(classes.has('family-overview-mode'), true);
   assert.equal(get('family-selection').hidden, true);
@@ -77,7 +83,7 @@ async function run(gameId) {
     get('filter-search').fire('input');
     assert.equal(get('filter-unplayable-wrap').hidden, !hasUnplayable, `${family.id}: search must not change toggle visibility`);
     assert.equal(get('result-count').textContent, 'SHOWING 0 JAR BUILDS');
-    const choices = new Set(members.map(b => b.campaignLevels ?? 'unknown'));
+    const choices = new Set(members.map(campaignValue));
     const hasChoice = choices.size > 1;
     assert.equal(get('filter-campaign-wrap').hidden, !hasChoice, `${family.id}: sidebar visibility`);
     if (!hasChoice) {
@@ -91,7 +97,7 @@ async function run(gameId) {
   }
 
   // Exercise an edition with multiple lengths for the filter/reset checks.
-  const first = families.find(f => new Set(data.builds.filter(b => b.family === f.id).map(b => b.campaignLevels ?? 'unknown')).size > 1);
+  const first = families.find(f => new Set(data.builds.filter(b => b.family === f.id).map(campaignValue)).size > 1);
   assert.ok(first);
   get('families').fire('click', {target: {closest() {return {dataset: {family: first.id}};}}});
   assert.equal(classes.has('family-overview-mode'), false);
@@ -99,15 +105,15 @@ async function run(gameId) {
 
   // Issue #46: the sidebar campaign dropdown constrains the selected family's build list.
   const representative = data.builds.find(b => b.family === first.id && !b.unplayable && b.campaignLevels != null);
-  const level = String(representative.campaignLevels);
+  const level = campaignValue(representative);
   assert.ok(get('filter-campaign').options.some(o => o.value === level));
   get('filter-campaign').value = level;
   get('filter-campaign').fire('change');
-  const matching = data.builds.filter(b => b.family === first.id && !b.unplayable && String(b.campaignLevels) === level);
+  const matching = data.builds.filter(b => b.family === first.id && !b.unplayable && campaignValue(b) === level);
   assert.equal(get('result-count').textContent, `SHOWING ${matching.length} JAR BUILDS`);
-  get('filter-content').value = representative.campaignVariant;
+  get('filter-content').value = contentValue(representative);
   get('filter-content').fire('change');
-  assert.equal(get('result-count').textContent, `SHOWING ${matching.filter(b => b.campaignVariant === representative.campaignVariant).length} JAR BUILDS`);
+  assert.equal(get('result-count').textContent, `SHOWING ${matching.filter(b => contentValue(b) === contentValue(representative)).length} JAR BUILDS`);
 
   // Reproduce #34: a search inside the selected edition yields no builds.
   get('filter-search').value = 'unmatchable-issue34-string';
@@ -149,7 +155,7 @@ async function run(gameId) {
   assert.equal(get('empty-state').hidden, playable.length !== 0);
 }
 (async () => {
-  for (const id of ['harem-adventures', 'sands-of-time', 'warrior-within', 'two-thrones', 'classic']) {
+  for (const id of ['harem-adventures', 'sands-of-time', 'warrior-within', 'two-thrones', 'classic', 'classic-two-thrones']) {
     await run(id);
   }
 })().catch(err => {console.error(err); process.exitCode = 1;});

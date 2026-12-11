@@ -32,6 +32,7 @@ SOT_FAMILY = re.compile(r'^(SoT-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 WW_FAMILY = re.compile(r'^(WW-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 T2T_FAMILY = re.compile(r'^(T2T-G0[123])(?:-([a-z]+))?$', re.IGNORECASE)
 CLASSIC_FAMILY = re.compile(r'^(Classic-G0[1-4])(?:-([a-z]+))?$', re.IGNORECASE)
+CLASSIC_T2T_FAMILY = re.compile(r'^(C\+T2T-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 HAREM_PREVIEWS = {
     'HA-G01': 'assets/previews/harem-g01.png',
     'HA-G02': 'assets/previews/harem-g02.png',
@@ -56,6 +57,10 @@ CLASSIC_PREVIEWS = {
     'Classic-G03': 'assets/previews/classic-g03.png',
     'Classic-G04': 'assets/previews/classic-g04.png',
 }
+CLASSIC_T2T_PREVIEWS = {
+    'C+T2T-G01': 'assets/previews/t2t-classic-g01.png',
+    'C+T2T-G02': 'assets/previews/t2t-classic-g02.png',
+}
 # Only these collections have reviewed gameplay families and preview images.
 # Legacy workbooks keep letter suffixes; migrated workbooks derive level-count subdivisions.
 FAMILY_CONFIG = {
@@ -64,6 +69,7 @@ FAMILY_CONFIG = {
     'WW': (WW_FAMILY, 'WW-G', WW_PREVIEWS),
     'T2T': (T2T_FAMILY, 'T2T-G', T2T_PREVIEWS),
     'Classic': (CLASSIC_FAMILY, 'Classic-G', CLASSIC_PREVIEWS),
+    'Classic + T2T': (CLASSIC_T2T_FAMILY, 'C+T2T-G', CLASSIC_T2T_PREVIEWS),
 }
 
 # Manufacturer names explicitly supported by the bundled FreeJ2ME phone menu.
@@ -285,11 +291,15 @@ def convert(input_path, output):
                 values['family'] = prefix + match.group(1)[-2:]
                 values['variant'] = (match.group(2) or '').lower()
                 if migrated:
-                    # Column A remains the stable main group; old subdivisions are archival.
+                    # The two-in-one pack's reviewed G01/G02 classifications are
+                    # already its complete gameplay groups. Keep them intact;
+                    # the two campaign lengths remain independently filterable.
                     values['legacyGroup'] = values['legacyGroup'] or values['group']
-                    values['variant'] = gameplay_subgroup_suffix(
-                        sheet_name, values['family'], values['campaignLevels'], values['campaignVariant'])
-                    values['group'] = f"{values['family']}-{values['variant']}"
+                    if sheet_name != 'Classic + T2T':
+                        # Other migrated editions use level-count subgroups.
+                        values['variant'] = gameplay_subgroup_suffix(
+                            sheet_name, values['family'], values['campaignLevels'], values['campaignVariant'])
+                        values['group'] = f"{values['family']}-{values['variant']}"
             if migrated and not values.get('unclassified'):
                 main = values.get('family', values['group'])
                 values['mainGameplayGroup'] = main
