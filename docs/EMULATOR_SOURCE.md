@@ -32,6 +32,7 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#42](https://github.com/PoPRuns/pop-mobile-browser/issues/42) | The Two Thrones | Fingerprint-specific audio queue lock, frame polling and serial callback scheduling fixes for 24 builds; Nokia softkey aliases for two mixed-mapping builds. A separate SHA-specific Motorola phone profile corrects one additional build. |
 | [#44](https://github.com/PoPRuns/pop-mobile-browser/issues/44) / [#48](https://github.com/PoPRuns/pop-mobile-browser/issues/48) | The Two Thrones | Fingerprint-specific bitmap font vertical alignment correction for eight builds; frame and audio polling fixes for three builds. |
 | [#50](https://github.com/PoPRuns/pop-mobile-browser/issues/50) | The Two Thrones | Add an interruption-safe 1 ms sleep at the verified `e.run()` audio polling loop header (CRC32 `337769D5`), leaving frame timing unchanged. |
+| [#67](https://github.com/PoPRuns/pop-mobile-browser/issues/67) | Classic (GB4ME) | Redirect the two verified `GBEmulator.refreshCanvas(int)` partial-flush calls to a direct, clipped buffer transfer; preserve the existing diagnostic readbacks. |
 | [#68](https://github.com/PoPRuns/pop-mobile-browser/issues/68) / [#69](https://github.com/PoPRuns/pop-mobile-browser/issues/69) | Harem Adventures – Alternate Edition (Siemens C55/M50) | Initialize the pending menu-transition sentinel to -1 before first paint and add an interruption-safe 1 ms sleep inside the frame-deadline polling loop for six JARs (CRC32 `A791260A`, `6A1A60CE`, `94AD1927`, `B654CC46`, `9586EB5D`, `11103A1F`). Original 100 ms frame deadline retained. |
 | [#70](https://github.com/PoPRuns/pop-mobile-browser/issues/70) | Classic (LG U8360) | Change the two 50 ms clock divisors in verified `e.run()` to 76 ms (CRC32 `3F3FA186`), matching the LG U880 reference in emulator tests. CRC32 `08598551` instead uses the workbook `Queue repaint calls` setting. |
 | [#64](https://github.com/PoPRuns/pop-mobile-browser/issues/64) | Classic | Replace the verified audio polling yield in shared `d.run()` with an interruption-safe 1 ms sleep (CRC32 `80B1E13B`, `D13D0727`, `CF079A77`, `BC17162F`). |
@@ -39,7 +40,7 @@ The bundled Java emulator includes the following compatibility fixes to address 
 | [#73](https://github.com/PoPRuns/pop-mobile-browser/issues/73) | Classic | Restore the standard key callbacks and repaint owner in the verified JAM-adapted `b.class` of CRC32 `01A83997`. |
 | 2-in-1 Pack `7B67FCB6` | Classic + T2T | Move the idle 100 ms sleep outside the verified `p.run()` audio queue monitor. |
 
-Game-specific fixes are applied at class load time using exact SHA-256 class fingerprints. The Samsung AudioClip format correction applies emulator-wide. Original game JARs and MIDI/media binaries remain unchanged; #70 intentionally adjusts a frame interval target. Precise timing equivalence has not been established.
+Game-specific fixes are applied at class load time using exact SHA-256 class fingerprints. The Samsung AudioClip format correction and GameCanvas partial-flush height correction apply emulator-wide. Original game JARs and MIDI/media binaries remain unchanged; #70 intentionally adjusts a frame interval target. Precise timing equivalence has not been established.
 
 ## Rebuild the Java emulator
 
@@ -59,6 +60,8 @@ git apply "$PATCH"
 ant -Dant.build.javac.source=1.8
 ```
 
+If the source patch check fails solely because of upstream CRLF/LF differences, use `git apply --check --ignore-space-change "$PATCH"` followed by `git apply --ignore-space-change "$PATCH"`. Do not bypass other patch failures.
+
 To use the rebuilt Java emulator in a local site checkout, copy the resulting JAR (this replaces the vendored Java binary):
 
 ```sh
@@ -69,21 +72,25 @@ The issue #50 binary update was built incrementally from the distributed JAR usi
 
 The issue #68/#69 binary update was built incrementally from the distributed issue #50 JAR with the new `SiemensHACompat.java` helper and the matching `MIDletLoader` instrumentation hook. The full pinned-source Ant build remains the documented reproduction method. No experimental GB4ME changes are included.
 
-The issue #70 binary update replaces only `T2TSchedulingCompat` and its nested classes in the supplied runtime (`e0ef3f43eaaa24289fd8d1b32b7e7c085a66c3158f623e34c5cfd04c8b48de81`), compiled with `javac --release 8`. That runtime also contains `GB67RenderCompat` and `GB67Flush` not represented in the cumulative source patch. The #70 update preserves these classes and their hooks unchanged; the corresponding #67 source must be restored before claiming a complete source rebuild of the distributed binary.
+The issue #70 binary update replaces only `T2TSchedulingCompat` and its nested classes in the supplied runtime (`e0ef3f43eaaa24289fd8d1b32b7e7c085a66c3158f623e34c5cfd04c8b48de81`), compiled with `javac --release 8`. That runtime also contains `GB67RenderCompat` and `GB67Flush` not represented in the cumulative source patch. The #70 update preserved these classes and their hooks unchanged; their missing source has since been restored as described below.
 
-The #64/#71 update replaces only `T2TSchedulingCompat` and its nested classes (compiled with `javac --release 8`) and `com.samsung.util.AudioClip` (the tested ASM index correction). The corresponding source patch includes both changes. The pre-existing #67 source gap remains. Audio distortion was observed in experimental gameplay tests and is not claimed fixed.
+The #64/#71 update replaces only `T2TSchedulingCompat` and its nested classes (compiled with `javac --release 8`) and `com.samsung.util.AudioClip` (the tested ASM index correction). The corresponding source patch includes both changes. At the time of this update the #67 source gap remained. Audio distortion was observed in experimental gameplay tests and is not claimed fixed.
 
-The #73 update replaces only `T2TSchedulingCompat` and its nested classes (`javac --release 8`). It restores the three verified bytecode differences in the affected canvas rather than distributing any game class. The pre-existing #67 source gap remains.
+The #73 update replaces only `T2TSchedulingCompat` and its nested classes (`javac --release 8`). It restores the three verified bytecode differences in the affected canvas rather than distributing any game class. At the time of this update the #67 source gap remained.
+
+The [upstream PR #25](https://github.com/zb3/freej2me-web/pull/25) backport changes only two instruction bytes in `GameCanvas.class` (replacing the extra `iload_2; isub` with two `nop` instructions to preserve code offsets). The source patch implements the equivalent one-line correction: `height = Math.min(getHeight()-y, height);`. All other JAR entries are unchanged. The input JAR SHA-256 was `5e5e7bc07b995ac6caebed260792891c612a5c3c20cc5562b467cb89c0cac5eb`.
+
+The missing #67 source was reconstructed from the shipped `GB67Flush` and `GB67RenderCompat` bytecode and the `MIDletLoader` hook. The two helpers and the loader (including its nested classes) compile against the shipped emulator with `javac --release 8`; the helpers and nested loader classes match normalized `javap -c -p` output exactly, and the loader itself differs only in the constant-pool load width (`ldc` vs `ldc_w`) in `setAppId`. This restores the known missing source without altering those shipped classes. A complete pinned-source Ant rebuild and browser gameplay verification have not yet been performed.
 
 A local build may have a different archive hash, for example due to compiler or ZIP metadata. The published-binary fingerprint checks below still refer to the distributed JAR; replacing it for a new release requires the usual binary validation and release metadata updates. Rebuilding the Java component does not rebuild the media or MIDI WebAssembly modules.
 
-The v0.1.0 corresponding-source archive, cumulative patch and current site adapter sources document the runtime changes, except for the pre-existing #67 source gap noted above.
+The v0.1.0 corresponding-source archive, cumulative patch and current site adapter sources document the runtime changes, including the reconstructed #67 source noted above. Complete rebuild equivalence remains to be verified.
 
 ## Published binary fingerprints
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `5e5e7bc07b995ac6caebed260792891c612a5c3c20cc5562b467cb89c0cac5eb` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `6e41225c38306134c45ebbae9f6ebb73caf146a1f27e59e1b9eed352d196ee5d` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
