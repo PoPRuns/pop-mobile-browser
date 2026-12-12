@@ -632,7 +632,7 @@ index 0000000000000000000000000000000000000000..c7d29d6eb01ed53caad803a55fa37212
 +    }
 +}
 diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
-index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..20594cc61278b42193b4b741e319b4cd1fd15449 100644
+index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..8a31f3697852c1439e2ab65ce13268e43fdda1de 100644
 --- a/src/org/recompile/mobile/MIDletLoader.java
 +++ b/src/org/recompile/mobile/MIDletLoader.java
 @@ -1,545 +1,545 @@
@@ -1689,7 +1689,7 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..20594cc61278b42193b4b741e319b4cd
 +		ClassWriter writer = new ClassWriter(0);
 +		ClassVisitor visitor = new ASMVisitor(writer);
 +		reader.accept(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), reader), ClassReader.SKIP_DEBUG);
-+		return GB67RenderCompat.apply(SiemensHACompat.apply(writer.toByteArray(), reader), reader);
++		return SiemensHACompat.apply(writer.toByteArray(), reader);
 +	}
 +
 +	private class ASMVisitor extends ClassAdapter {
@@ -2489,132 +2489,6 @@ diff --git a/src/com/samsung/util/AudioClip.java b/src/com/samsung/util/AudioCli
 -		return FORMATS[type];
 +		return FORMATS[type - 1];
  	}
-
-diff --git a/src/javax/microedition/lcdui/GB67Flush.java b/src/javax/microedition/lcdui/GB67Flush.java
-new file mode 100644
---- /dev/null
-+++ b/src/javax/microedition/lcdui/GB67Flush.java
-@@ -0,0 +1,53 @@
-+// SPDX-License-Identifier: GPL-3.0-or-later
-+package javax.microedition.lcdui;
-+
-+import javax.microedition.lcdui.game.GameCanvas;
-+import org.recompile.mobile.Mobile;
-+import pl.zb3.freej2me.bridge.graphics.CanvasImage;
-+
-+/** Issue #67: direct flush for the verified GB4ME build. */
-+public final class GB67Flush {
-+    private static int frames;
-+
-+    public static void flush(GameCanvas canvas, int x, int y, int width, int height,
-+                             CanvasImage image) {
-+        Display.LCDUILock.lock();
-+        try {
-+            if (Mobile.getDisplay().getCurrent() != canvas || canvas.listCommands) {
-+                return;
-+            }
-+            int left = Math.max(0, x);
-+            int top = Math.max(0, y);
-+            int right = (int) Math.min(Math.min(canvas.getWidth(), image.getWidth()), (long) x + width);
-+            int bottom = (int) Math.min(Math.min(canvas.getHeight(), image.getHeight()), (long) y + height);
-+            if (right <= left || bottom <= top) {
-+                return;
-+            }
-+            int w = right - left;
-+            int h = bottom - top;
-+            canvas.gc.resetWithClip(0, 0, canvas.getWidth(), canvas.getHeight());
-+            canvas.gc.drawImagePart(image, left, top, w, h);
-+            Mobile.getPlatform().repaint(canvas.platformImage, left, top, w, h);
-+            if (++frames == 1 || frames == 3 || frames == 180 || frames == 300) {
-+                try {
-+                    int[] source = new int[w * h];
-+                    int[] target = new int[w * h];
-+                    image.getGraphics().getRGB(source, 0, w, left, top, w, h);
-+                    canvas.gc.getRGB(target, 0, w, left, top, w, h);
-+                    int differing = 0;
-+                    for (int i = 0; i < source.length; i++) {
-+                        if ((source[i] & 0xffffff) != (target[i] & 0xffffff)) {
-+                            differing++;
-+                        }
-+                    }
-+                    System.out.println("[POP67-FIX] frame=" + frames + " rect=" + left + "," + top
-+                            + "," + w + "," + h + " differingPixels=" + differing);
-+                } catch (Exception e) {
-+                    System.out.println("[POP67-FIX] readback failed:" + e);
-+                }
-+            }
-+        } finally {
-+            Display.LCDUILock.unlock();
-+        }
-+    }
-+}
-
-diff --git a/src/org/recompile/mobile/GB67RenderCompat.java b/src/org/recompile/mobile/GB67RenderCompat.java
-new file mode 100644
---- /dev/null
-+++ b/src/org/recompile/mobile/GB67RenderCompat.java
-@@ -0,0 +1,61 @@
-+// SPDX-License-Identifier: GPL-3.0-or-later
-+package org.recompile.mobile;
-+
-+import java.security.MessageDigest;
-+import org.objectweb.asm.ClassReader;
-+import org.objectweb.asm.ClassWriter;
-+import org.objectweb.asm.Opcodes;
-+import org.objectweb.asm.tree.*;
-+
-+/** Issue #67: redirect the two flush sites of the verified GB4ME class. */
-+public final class GB67RenderCompat implements Opcodes {
-+    private static final String HASH = "4480d8aa493ccc3155527f6f11e199c7757c33b691049dfeacb66e848e080c8a";
-+
-+    private static String hash(byte[] bytes) throws Exception {
-+        StringBuilder out = new StringBuilder();
-+        for (byte b : MessageDigest.getInstance("SHA-256").digest(bytes)) {
-+            int value = b & 255;
-+            if (value < 16) out.append('0');
-+            out.append(Integer.toHexString(value));
-+        }
-+        return out.toString();
-+    }
-+
-+    public static byte[] apply(byte[] bytes, ClassReader original) {
-+        if (!original.getClassName().equals("GBEmulator")) return bytes;
-+        try {
-+            if (!hash(original.b).equals(HASH)) return bytes;
-+            ClassNode node = new ClassNode();
-+            new ClassReader(bytes).accept(node, 0);
-+            int count = 0;
-+            for (Object entry : node.methods) {
-+                MethodNode method = (MethodNode) entry;
-+                if (!method.name.equals("refreshCanvas") || !method.desc.equals("(I)V")) continue;
-+                for (AbstractInsnNode insn : method.instructions.toArray()) {
-+                    if (insn instanceof MethodInsnNode) {
-+                        MethodInsnNode call = (MethodInsnNode) insn;
-+                        if (call.owner.equals("javax/microedition/lcdui/game/GameCanvas")
-+                                && call.name.equals("flushGraphics") && call.desc.equals("(IIII)V")) {
-+                            InsnList extra = new InsnList();
-+                            extra.add(new VarInsnNode(ALOAD, 0));
-+                            extra.add(new FieldInsnNode(GETFIELD, "GBEmulator", "canvasImage",
-+                                    "Lpl/zb3/freej2me/bridge/graphics/CanvasImage;"));
-+                            method.instructions.insertBefore(call, extra);
-+                            method.instructions.set(call, new MethodInsnNode(INVOKESTATIC,
-+                                    "javax/microedition/lcdui/GB67Flush", "flush",
-+                                    "(Ljavax/microedition/lcdui/game/GameCanvas;IIIILpl/zb3/freej2me/bridge/graphics/CanvasImage;)V"));
-+                            count++;
-+                        }
-+                    }
-+                }
-+            }
-+            if (count != 2) throw new IllegalStateException("unexpected GB4ME flush sites:" + count);
-+            ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
-+            node.accept(writer);
-+            System.out.println("[POP67-FIX] installed direct GameCanvas flush");
-+            return writer.toByteArray();
-+        } catch (Exception e) {
-+            throw new IllegalStateException("GB67 render compatibility failed", e);
-+        }
-+    }
-+}
 
 diff --git a/src/javax/microedition/lcdui/game/GameCanvas.java b/src/javax/microedition/lcdui/game/GameCanvas.java
 --- a/src/javax/microedition/lcdui/game/GameCanvas.java

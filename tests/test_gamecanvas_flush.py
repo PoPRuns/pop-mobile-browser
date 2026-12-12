@@ -1,4 +1,4 @@
-"""Regression guard for the partial-flush backport and #67 source."""
+"""Regression guard for the partial-flush backport and removal of the #67 workaround."""
 from pathlib import Path
 import unittest
 import zipfile
@@ -18,14 +18,19 @@ class GameCanvasFlushTests(unittest.TestCase):
         source = (WEB / "source-patches/pop-mobile-compat.patch").read_text()
         self.assertIn("+\t\theight = Math.min(getHeight()-y, height);", source)
 
-    def test_gb4me_workaround_remains_rebuildable_from_patch(self):
+    def test_obsolete_gb4me_workaround_removed(self):
         source = (WEB / "source-patches/pop-mobile-compat.patch").read_text()
         with zipfile.ZipFile(WEB / "freej2me-web.jar") as jar:
-            for path in ("javax/microedition/lcdui/GB67Flush",
-                         "org/recompile/mobile/GB67RenderCompat"):
-                self.assertIn(path + ".class", jar.namelist())
-                self.assertIn("+++ b/src/" + path + ".java", source)
-        self.assertIn("GB67RenderCompat.apply(SiemensHACompat.apply(writer.toByteArray(), reader), reader)", source)
+            self.assertFalse(any("GB67" in name for name in jar.namelist()))
+            loader = jar.read("org/recompile/mobile/MIDletLoader.class")
+        self.assertNotIn(b"GB67", loader)
+        self.assertNotIn("GB67", source)
+        self.assertIn("return SiemensHACompat.apply(writer.toByteArray(), reader);", source)
+        for helper in ("SiemensHACompat", "BusyWaitCompat", "T2TSchedulingCompat",
+                       "T2TSoftkeyCompat", "T2TFontCompat", "LevelLoadingCompat",
+                       "TextEncodingCompat", "JarUrlCompat", "CanvasInputCompat",
+                       "CjspSoundCompat"):
+            self.assertIn(helper.encode(), loader)
 
 
 if __name__ == "__main__":

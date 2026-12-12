@@ -6118,7 +6118,8 @@
     "Made in China"
    ],
    "notes": [
-    "Limit FPS to 60"
+    "Limit FPS to 60",
+    "Queue repaint calls"
    ]
   },
   {
@@ -54652,7 +54653,7 @@
    "device": "",
    "notesGeneral": "GB / GBC Version (Emuator, GB)",
    "notesGameplay": "Limit FPS to 60",
-   "notesGameplay2": "",
+   "notesGameplay2": "Queue repaint calls",
    "crc32": "3F298FFB",
    "sha1": "887f4b10545279608e793bccbf18d3562928df38",
    "sha256": "afc32e38be7b08df8d7e21a854d33866f72c682431db128e00c7535632c9e897",
@@ -54680,7 +54681,8 @@
    "campaignLoaderEntries": null,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": 60
+   "fpsLimit": 60,
+   "queuedPaint": true
   },
   {
    "group": "NR-ROW003",
