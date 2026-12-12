@@ -2,6 +2,7 @@ name: Report a broken game
 description: Report a problem playing a specific Prince of Persia Java ME build
 title: '[Playback] '
 labels: ['broken-game']
+type: ['bug']
 body:
   - type: markdown
     attributes:
