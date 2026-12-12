@@ -66,7 +66,28 @@ public class YieldAsSleepTest implements Opcodes {
         return result;
     }
 
+    private static void testSchedulingFallback() throws Exception {
+        Class<?> compat = Class.forName("org.recompile.mobile.T2TSchedulingCompat");
+        Method mode = compat.getDeclaredMethod("mode", String.class, String.class, boolean.class);
+        mode.setAccessible(true);
+        Object[][] cases = {
+            {"f", "30cb7ca02bd90a397699f3bfea2af24373f3f88b162fee27e8cba48209a14152", 4, 0},
+            {"b", "4cc6e94ebf655aa1c311bc8693540110cc07f68e6d3e81a63f864e39b27605c6", 3, 0},
+            {"d", "9aae63cdfde1eae6535da5d961f4d04190784421ca742b8f93f330f29ae5a626", 3, 0},
+            {"e", "53f10c3ca007cc11dc9d1fd326d32a9f0423f521f245f8b3178a8b3deb9372ac", 1, 1},
+            {"c", "395f3fb58b2580d5697f83d0310473adf3b01d01c675ee21562453598916e7f0", 2, 2},
+            {"h", "05acd2da598413889a93fd8f58eb104b4282f53d73f481a03983d09027dc9d88", 100, 100},
+            {"g", "33e3de401e826d92b8e556faedebc82bea1cdd1978ac46b57cb5e89a3d816b55", 10, 10},
+            {"f", "unmatched", 0, 0}
+        };
+        for (Object[] c : cases) {
+            check(c[2].equals(mode.invoke(null, c[0], c[1], false)), "Unexpected fallback: " + c[1]);
+            check(c[3].equals(mode.invoke(null, c[0], c[1], true)), "Unexpected enabled mode: " + c[1]);
+        }
+    }
+
     public static void main(String[] args) throws Exception {
+        testSchedulingFallback();
         check("off".equals(new Config().appSettings.get("yieldAsSleep")), "Default must be off");
         byte[] code = probeClass();
         File jar = Files.createTempFile("yield-probe", ".jar").toFile();

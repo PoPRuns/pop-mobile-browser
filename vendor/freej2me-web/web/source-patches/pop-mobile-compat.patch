@@ -1,9 +1,9 @@
 diff --git a/src/org/recompile/mobile/BusyWaitCompat.java b/src/org/recompile/mobile/BusyWaitCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..3a59a52141500506b992b3f86b1dbb134ada3875
+index 0000000000000000000000000000000000000000..eb2f166080bba8d51ee2bef7df10d19144e296d5
 --- /dev/null
 +++ b/src/org/recompile/mobile/BusyWaitCompat.java
-@@ -0,0 +1,216 @@
+@@ -0,0 +1,197 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -19,12 +19,6 @@ index 0000000000000000000000000000000000000000..3a59a52141500506b992b3f86b1dbb13
 +final class BusyWaitCompat implements Opcodes {
 +    private static final String CLASS_SHA256 =
 +        "897456016f5b0e5e6b94619f4b9132a9c441fe027f71e558a3df277b83bb5eb3";
-+
-+    private static final String SOT_AUDIO_SHA256 =
-+        "72d1f8021547cb6344f72638ed4189ec53e4d2b2928b34af5a7653169d763fd8";
-+
-+    private static final String SOT_31_AUDIO_SHA256 =
-+        "6a9de27f14f095167c732b929c8787925c14a8af43a8876552ac7cfb6d4a2cd8";
 +
 +    private static final String WW_18_AUDIO_SHA256 =
 +        "33cf81e68ff5e72ec27d7c7e562b18e41195d4a40a32cd18bc3e0b6a8c01daad";
@@ -56,13 +50,11 @@ index 0000000000000000000000000000000000000000..3a59a52141500506b992b3f86b1dbb13
 +
 +    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
 +        final boolean chapter1 = matches(reader, "prince/l", CLASS_SHA256);
-+        final boolean sotAudio = matches(reader, "F", SOT_AUDIO_SHA256);
-+        final boolean sot31Audio = matches(reader, "F", SOT_31_AUDIO_SHA256);
 +        final boolean ww18Audio = matches(reader, "d", WW_18_AUDIO_SHA256);
 +        final boolean ww35Audio = matches(reader, "e", WW_35_AUDIO_SHA256);
 +        final boolean haAudio = matches(reader, "L", HA_AUDIO_SHA256);
 +        final boolean haStartup = matches(reader, "F", HA_STARTUP_SHA256);
-+        if (!chapter1 && !sotAudio && !sot31Audio && !ww18Audio && !ww35Audio && !haAudio && !haStartup) return downstream;
++        if (!chapter1 && !ww18Audio && !ww35Audio && !haAudio && !haStartup) return downstream;
 +        return new ClassAdapter(downstream) {
 +            private boolean ww18AudioPatched;
 +            private boolean ww35AudioPatched;
@@ -191,17 +183,6 @@ index 0000000000000000000000000000000000000000..3a59a52141500506b992b3f86b1dbb13
 +                            super.visitMethodInsn(INVOKESTATIC, "L", HA_AUDIO_PAUSE, "()V");
 +                            haAudioPatched = true;
 +                            System.out.println("[POP-COMPAT] Applied Harem Adventures issue #13 audio busy-wait fix");
-+                            return;
-+                        }
-+                        // Issues #5 and #31: replace the verified idle yield.
-+                        if ((sotAudio || sot31Audio) && opcode == INVOKESTATIC
-+                                && "java/lang/Thread".equals(owner)
-+                                && "yield".equals(name) && "()V".equals(desc)) {
-+                            super.visitInsn(LCONST_1);
-+                            super.visitMethodInsn(INVOKESTATIC, "java/lang/Thread", "sleep", "(J)V");
-+                            System.out.println(sot31Audio
-+                                    ? "[POP-COMPAT] Applied Sands of Time issue #31 audio busy-wait fix"
-+                                    : "[POP-COMPAT] Applied Sands of Time audio busy-wait fix");
 +                            return;
 +                        }
 +                        if (chapter1 && opcode == INVOKESTATIC && "java/lang/System".equals(owner)
@@ -534,7 +515,7 @@ index 0000000000000000000000000000000000000000..c7d29d6eb01ed53caad803a55fa37212
 +    }
 +}
 diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
-index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..5be68622366b52d344e69af4f7354f11aca9cb7d 100644
+index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..e80f036770207cc7cd7cff3edbcf33972b90e6d4 100644
 --- a/src/org/recompile/mobile/MIDletLoader.java
 +++ b/src/org/recompile/mobile/MIDletLoader.java
 @@ -62,6 +62,7 @@ public class MIDletLoader extends URLClassLoader {
@@ -569,7 +550,7 @@ index 8f27ba967d888f088eb69857b6c28c7a76fb60b4..5be68622366b52d344e69af4f7354f11
  		ClassVisitor visitor = new ASMVisitor(writer);
 -		reader.accept(visitor, ClassReader.SKIP_DEBUG);
 -		return writer.toByteArray();
-+		reader.accept(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), reader), ClassReader.SKIP_DEBUG);
++		reader.accept(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader, yieldAsSleep), reader), reader), ClassReader.SKIP_DEBUG);
 +		return SiemensHACompat.apply(writer.toByteArray(), reader);
  	}
  
@@ -676,10 +657,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..be6138f5ce40729aa740b19225e4e248416b6b57
+index 0000000000000000000000000000000000000000..4fc253ba927f38acc86bc2c3ca252bd79a0b0dec
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,384 @@
+@@ -0,0 +1,385 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -697,7 +678,7 @@ index 0000000000000000000000000000000000000000..be6138f5ce40729aa740b19225e4e248
 +
 +    // 0 = unchanged; 1 = #42 frame yield; 2 = serial callback;
 +    // 3 = #44/#48 frame yield; 4 = #44 audio yield; 10/100 = audio idle delay in ms.
-+    private static int mode(String owner, String hash) {
++    private static int mode(String owner, String hash, boolean yieldAsSleep) {
 +        if ("h".equals(owner) && "05acd2da598413889a93fd8f58eb104b4282f53d73f481a03983d09027dc9d88".equals(hash)) return 100;
 +        if ("g".equals(owner) && "33e3de401e826d92b8e556faedebc82bea1cdd1978ac46b57cb5e89a3d816b55".equals(hash)) return 10;
 +        if ("e".equals(owner) && "53f10c3ca007cc11dc9d1fd326d32a9f0423f521f245f8b3178a8b3deb9372ac".equals(hash)) return 1;
@@ -713,13 +694,14 @@ index 0000000000000000000000000000000000000000..be6138f5ce40729aa740b19225e4e248
 +        if ("c".equals(owner) && "e648a9a017d8039e9931c772677d59ce71a6e39c29e7f670ff6d3cf2ffcd4158".equals(hash)) return 1;
 +        if ("d".equals(owner) && "63ce0820097cef9449151e86b6cf866c23c4acdd9112aab7eb515eef80c8a9ad".equals(hash)) return 1;
 +        if ("d".equals(owner) && "79b34fa4eba287d9c79aad197b5e85f1696a4386820f2882e551cfeeab1d1f7b".equals(hash)) return 2;
++        if (yieldAsSleep) return 0;
 +        if ("f".equals(owner) && "30cb7ca02bd90a397699f3bfea2af24373f3f88b162fee27e8cba48209a14152".equals(hash)) return 4;
 +        if ("b".equals(owner) && "4cc6e94ebf655aa1c311bc8693540110cc07f68e6d3e81a63f864e39b27605c6".equals(hash)) return 3;
 +        if ("d".equals(owner) && "9aae63cdfde1eae6535da5d961f4d04190784421ca742b8f93f330f29ae5a626".equals(hash)) return 3;
 +        return 0;
 +    }
 +
-+    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
++    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader, boolean yieldAsSleep) throws Exception {
 +        final String owner = reader.getClassName();
 +        if (!("b".equals(owner) || "f".equals(owner) || "c".equals(owner) || "d".equals(owner) || "e".equals(owner) || "g".equals(owner) || "h".equals(owner) || "p".equals(owner))) return downstream;
 +        StringBuilder hex = new StringBuilder();
@@ -742,7 +724,7 @@ index 0000000000000000000000000000000000000000..be6138f5ce40729aa740b19225e4e248
 +        // #50: all three audio polling back edges target the first instruction.
 +        if ("e".equals(owner) && "d539fed4be999afb27184953c4400f8795e8e16a8790dd26e285827c5ed3646f".equals(hex.toString()))
 +            return wrap50(downstream, owner);
-+        final int mode = mode(owner, hex.toString());
++        final int mode = mode(owner, hex.toString(), yieldAsSleep);
 +        if (mode == 0) return downstream;
 +        final String sleepName = (mode == 3 || mode == 4) ? "pop48$sleep" : SLEEP;
 +        return new ClassAdapter(downstream) {

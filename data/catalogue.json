@@ -457,7 +457,9 @@
     "Gameloft SA + wap.bodr.net",
     "gameloft"
    ],
-   "notes": []
+   "notes": [
+    "Sleep on thread yield"
+   ]
   },
   {
    "id": "SoT-G02-8",
@@ -1071,7 +1073,8 @@
     "Gameloft SA"
    ],
    "notes": [
-    "Non-standard keypad layout; refer to the in-game controls instructions."
+    "Non-standard keypad layout; refer to the in-game controls instructions.",
+    "Sleep on thread yield"
    ]
   },
   {
@@ -10779,7 +10782,7 @@
    "archivePaths": "Prince-SOT/Prince-SOT (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (0EF5CEC7).jar Prince-SOT/Prince-SOT (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (Pop2MIDlet) (bc4b5359f98498b22c9f6376bc4cbde8f85c1c92d8601425b6e881c77abd8246).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "0EF5CEC7",
    "sha1": "8811881328bafcd303ceeafba07b083360c82e76",
@@ -10808,6 +10811,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "SoT-G01",
    "variant": "8",
    "mainGameplayGroup": "SoT-G01",
@@ -10831,7 +10835,7 @@
    "archivePaths": "Prince Of Persia - Sands Of Time/Prince Of Persia - Sands Of Time (Gameloft SA) (1.0.5) (CLDC-1.0, MIDP-2.0) (Pop2MIDlet) (919181cab8d651d98b99c3987aba8377380a5fec8a67c8f1b046a24ecc69b2f3).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "2EEAAC68",
    "sha1": "57fbc617101bb517141228e692db0e4b99b92f4a",
@@ -10859,6 +10863,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "SoT-G01",
    "variant": "8",
    "mainGameplayGroup": "SoT-G01",
@@ -10882,7 +10887,7 @@
    "archivePaths": "Prince-SOT/Prince-SOT (Gameloft SA) (1.0.5) (CLDC-1.0, MIDP-2.0) (6E013D91).jar Prince-SOT/Prince-SOT (Gameloft SA) (1.0.5) (CLDC-1.0, MIDP-2.0) (Pop2MIDlet) (15034bb73ceac6a56d5d83b7d530f53a171468c392c1ebb334bb959e5c5191c7).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "6E013D91",
    "sha1": "ffcc8a88895cca72dfd694155b2b48f3a8870823",
@@ -10911,6 +10916,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "SoT-G01",
    "variant": "8",
    "mainGameplayGroup": "SoT-G01",
@@ -11244,7 +11250,7 @@
    "archivePaths": "PrinceSOT/PrinceSOT (Gameloft SA) (1.0.6) (CLDC-1.0, MIDP-2.0) (Pop2MIDlet) (53b8293fd5791dbd14067719157d14556d7e9952b3b4ae66dffba4ad6f20bf8c).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "79090C1C",
    "sha1": "58240000b96e8deb6777a61c533302df33e855aa",
@@ -11272,6 +11278,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "SoT-G01",
    "variant": "8",
    "mainGameplayGroup": "SoT-G01",
@@ -24445,7 +24452,7 @@
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-1.0) (b) (dbd0ddd81197041d2d64aa71260d1b58bb62d831384483fbdb1396fe46946708).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "0D51BB51",
    "sha1": "efa0bbdd44c5ff805388645966d737aeecd20941",
@@ -24473,6 +24480,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "T2T-G02",
    "variant": "7",
    "mainGameplayGroup": "T2T-G02",
@@ -24496,7 +24504,7 @@
    "archivePaths": "Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-1.0) (0A5883C7).jar Prince Of Persia 3/Prince Of Persia 3 (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-1.0) (b) (483418248b6efa81cd4c7d5db3349b4d97a3140b14d669e35c40ca312a142eb8).jar",
    "device": "Nokia s40v2a, N5200",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "0A5883C7",
    "sha1": "7876893161a3be5347a1aa808e2abf2b81784e1e",
@@ -24525,6 +24533,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "T2T-G02",
    "variant": "7",
    "mainGameplayGroup": "T2T-G02",
