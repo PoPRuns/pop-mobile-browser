@@ -16,8 +16,16 @@ class FullCatalogueTests(unittest.TestCase):
   # The S60 theme is not a game build; the GloftPOPZ APKs are the 2008 game.
   self.assertNotIn('Princeofpersia2.sis',related)
   self.assertFalse([f for f in DATA['relatedFiles'] if f['game']=='classic'])
+  refs={'07BC5C65','72001488'}
+  matches=[b for b in DATA['builds'] if b['game']=='prince-2008' and b['crc32'] in refs]
+  self.assertEqual(len(matches),len(refs))
+  self.assertEqual({b['crc32'] for b in matches},refs)
+  expected_groups={b['group'] for b in matches}
+  self.assertEqual(len(expected_groups),1)
   for name in ('2K8_320x480 (SonyEricsson Xperia X8).apk','2K8_480x800 (Nexus One).apk'):
-   self.assertEqual((related[name]['game'],related[name]['group']),('prince-2008','2008-G099'))
+   self.assertEqual(related[name]['game'],'prince-2008')
+   self.assertEqual(set(related[name]['relatedBuildCrc32s']),refs)
+   self.assertIn(related[name]['group'],expected_groups)
   games={g['sheet']:g['id'] for g in DATA['games']}
   groups={g['id']:g['game'] for g in DATA['groups']}
   for f in DATA['relatedFiles']:

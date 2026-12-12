@@ -52731,11 +52731,15 @@
    "collection": "2008",
    "filename": "2K8_320x480 (SonyEricsson Xperia X8).apk",
    "notes": "Converted from PrinceofPersiaZero_FULL_SonyEricsson_X8 (package GloftPOPZ_ML, v3.0.3). Shares 10 resource files with 2008-G099. Previously filed under Classic as Classic_320x480 (SonyEricsson Xperia X8).apk.",
-   "group": "2008-G099",
+   "group": "2008-G001",
    "platform": "Android",
    "actualGame": "Prince of Persia (2008)",
    "sheetRow": 196,
-   "type": "related non-JAR file"
+   "type": "related non-JAR file",
+   "relatedBuildCrc32s": [
+    "07BC5C65",
+    "72001488"
+   ]
   },
   {
    "game": "prince-2008",
@@ -52775,11 +52779,15 @@
    "collection": "2008",
    "filename": "2K8_480x800 (Nexus One).apk",
    "notes": "Converted from PrinceofPersia_Huawei_U8220 (package GloftPOPZ_ML, v3.1.2). Shares 12 resource files with 2008-G099. Previously filed under Classic as Classic_480x800 (Nexus One).apk.",
-   "group": "2008-G099",
+   "group": "2008-G001",
    "platform": "Android",
    "actualGame": "Prince of Persia (2008)",
    "sheetRow": 200,
-   "type": "related non-JAR file"
+   "type": "related non-JAR file",
+   "relatedBuildCrc32s": [
+    "07BC5C65",
+    "72001488"
+   ]
   },
   {
    "game": "forgotten-sands",

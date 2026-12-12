@@ -67,3 +67,38 @@ class NonJarImportTests(unittest.TestCase):
             self.assertEqual(len(results[1]['builds']), 1)
             self.assertEqual(results[1]['builds'][0]['phoneType'], 'Nokia')
             self.assertEqual(results[1]['builds'][0]['name'], 'JAR name')
+
+    def test_related_crc_references_follow_group_classification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'workbook.xlsx'
+            output = Path(tmp) / 'catalogue.json'
+            wb = Workbook()
+            wb.remove(wb.active)
+            headers = ['Gameplay Group', 'Applet Name', 'Device(s)',
+                       'File name (according to old zip)', 'Size (Bytes)', 'CRC32', 'SHA-256']
+            for sheet, *_ in COLLECTIONS:
+                wb.create_sheet(sheet).append(headers)
+            sheet = wb['2008']
+            # Related row precedes its referenced JARs
+            sheet.append(['07bc5c65; 72001488', 'PoP', 'Android', 'port.apk'])
+            sheet.append(['2008-G001', 'PoP', '', 'a.jar', 100, '07BC5C65', 'a' * 64])
+            sheet.append(['2008-G001', 'PoP', '', 'b.jar', 100, '72001488', 'b' * 64])
+            def run():
+                wb.save(source)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    return convert(source, output)
+            for group in ('2008-G001', '2008-G042'):
+                sheet['A3'] = sheet['A4'] = group
+                related = run()['relatedFiles'][0]
+                self.assertEqual(related['group'], group)
+                self.assertEqual(related['relatedBuildCrc32s'], ['07BC5C65', '72001488'])
+            sheet['A4'] = '2008-G043'
+            with self.assertRaisesRegex(ValueError, 'different groups'):
+                run()
+            sheet['F4'] = 'AAAAAAAA'
+            with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
+                run()
+            sheet['F4'] = '07BC5C65'
+            with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
+                run()
+            wb.close()

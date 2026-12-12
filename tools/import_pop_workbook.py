@@ -214,6 +214,33 @@ def related_file_metadata(sheet_name, title, group, filename, platform, actual_g
     return platform, actual_game
 
 
+def resolve_related_crc_groups(related_files, game_builds, sheet_name, title, errors):
+    by_crc = collections.defaultdict(list)
+    for build in game_builds:
+        by_crc[build['crc32'].upper()].append(build)
+    for related in related_files:
+        if related['collection'] != sheet_name:
+            continue
+        reference = related['group']
+        # Group IDs remain supported; hash references are only for related non-JAR rows
+        if not re.fullmatch(r'[0-9a-fA-F]{8}(?:\s*;\s*[0-9a-fA-F]{8})*', reference):
+            continue
+        crcs = list(dict.fromkeys(part.strip().upper() for part in reference.split(';')))
+        location = f"{sheet_name}!A{related['sheetRow']}"
+        invalid = [crc for crc in crcs if len(by_crc[crc]) != 1]
+        if invalid:
+            errors.append(f"{location}: missing or ambiguous related JAR CRC32: {', '.join(invalid)}")
+            continue
+        matches = [by_crc[crc][0] for crc in crcs]
+        groups = {build['group'] for build in matches}
+        if len(groups) != 1:
+            errors.append(f"{location}: related JAR CRC32s resolve to different groups: {', '.join(sorted(groups))}")
+            continue
+        related['group'] = matches[0]['group']
+        related['relatedBuildCrc32s'] = crcs
+        related['actualGame'] = related['actualGame'] or title
+
+
 def convert(input_path, output):
     w=load_workbook(input_path, read_only=True, data_only=True)
     games=[]; builds=[]; groups=[]; families=[]; related_files=[]; hashes=set(); errors=[]
@@ -259,8 +286,8 @@ def convert(input_path, output):
             if not sha:
                 filename=cell(row,'oldFilename') or cell(row,'sourceFilenames')
                 if filename:
-                    # 'group' is the closest JAR gameplay group, or a non-JAR
-                    # group (e.g. 2008-NJ01) when no JAR shares its content.
+                    # Related JAR CRC32 references resolve after all builds are classified
+                    # Direct group IDs (including non-JAR-only groups) still work
                     group = cell(row,'group')
                     platform, actual_game = related_file_metadata(
                         sheet_name, title, group, filename, cell(row,'platform'),
@@ -349,6 +376,7 @@ def convert(input_path, output):
                 values['campaignClassification'] = f'{main}-{suffix}'
             game_builds.append(values); builds.append(values)
             if values['group']: gbuilds.setdefault(values['group'], []).append(values)
+        resolve_related_crc_groups(related_files, game_builds, sheet_name, title, errors)
         for gid, records in gbuilds.items():
             def distinct(prop): return list(dict.fromkeys(r[prop] for r in records if r[prop]))
             notes=list(dict.fromkeys(n for r in records for n in

@@ -48,6 +48,8 @@ python3 tools/import_pop_workbook.py \
   data/catalogue.json
 ```
 
+For related non-JAR files, the Gameplay Group cell can contain one JAR CRC32 or multiple CRC32s separated by semicolons (e.g. `07BC5C65; 72001488`). Store these references as text. The importer resolves them against the current JAR groups in the same worksheet and rejects missing, ambiguous or conflicting references. Non-JAR-only group IDs such as `2008-NJ01` remain unchanged.
+
 ## Emulator source and licensing
 
 The site uses [FreeJ2ME-Web](https://github.com/zb3/freej2me-web) and [CheerpJ](https://cheerpj.com/). Source code, build instructions, licenses and credits are available here:
