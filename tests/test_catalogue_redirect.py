@@ -51,6 +51,7 @@ async function run(url, response = {ok:true, json:async()=>data}) {
     fetch:async path=>path==='data/catalogue.json'?response:{ok:false}});
   await new Promise(resolve=>setImmediate(resolve));
   return {redirects, count:get('result-count').textContent, workerCalls,
+    relatedHtml:get('related-files-list').innerHTML,
     familyOverview:classes.has('family-overview-mode'),
     unplayableHidden:get('filter-unplayable-wrap').hidden};
 }
@@ -71,6 +72,28 @@ async function run(url, response = {ok:true, json:async()=>data}) {
       assert.equal(result.workerCalls,1);
       assert.equal(result.unplayableHidden, !data.builds.some(b => b.game === game.id && b.unplayable), game.id);
     }
+    const fixture = structuredClone(data);
+    const refs = ['07BC5C65','72001488'];
+    const builds = refs.map(crc => fixture.builds.find(b => b.game === 'prince-2008' && b.crc32 === crc));
+    assert.ok(builds.every(Boolean));
+    fixture.relatedFiles = [
+      {game:'prince-2008',group:builds[0].group,relatedBuildCrc32s:refs,filename:'both.apk',platform:'Android'},
+      {game:'prince-2008',group:builds[0].group,relatedBuildCrc32s:[refs[0]],filename:'single.apk',platform:'Android'},
+      {game:'prince-2008',group:builds[0].group,filename:'group.cab',platform:'Windows Mobile'},
+      {game:'prince-2008',group:'2008-NJ01',actualGame:'Separate game',filename:'native.sis',platform:'Symbian'},
+      {game:'prince-2008',group:refs.join('; '),filename:'legacy.apk',platform:'Android'},
+    ];
+    const links = await run(root+'catalogue.html?game=prince-2008', {ok:true,json:async()=>fixture});
+    const sections = links.relatedHtml.split('<section class="related-group">').slice(1);
+    assert.equal(sections.length,4);
+    for (const b of builds) {
+      assert.ok(sections[0].includes(`href="?game=prince-2008&amp;sha256=${b.sha256}">${b.crc32} →</a>`));
+    }
+    assert.ok(sections[0].includes('both.apk') && sections[0].includes('legacy.apk'));
+    assert.ok(sections[1].includes('single.apk') && sections[1].includes(builds[0].sha256));
+    assert.ok(!sections[1].includes(builds[1].sha256));
+    assert.ok(sections[2].includes(`href="#group/${builds[0].group}"`));
+    assert.ok(!sections[3].includes('<a '));
     const defaultGame = await run(root+'catalogue.html');
     assert.equal(defaultGame.count,expectedCount(data.games.find(g => g.id === 'harem-adventures')));
     assert.equal(defaultGame.familyOverview,

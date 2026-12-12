@@ -162,23 +162,34 @@
     window.addEventListener('hashchange', followDeepLink);
     render(); followDeepLink();
   }
-  // Non-JAR files (Android and native versions), one heading per gameplay
-  // group. Research notes stay in the workbook; visitors see the game, the
-  // platform and, where one exists, a link to the related JAR group.
+  // Non-JAR files share a heading when their related JAR references match
+  function relatedBuildCrc32s(file) {
+    const refs = file.relatedBuildCrc32s || String(file.group || '').split(';');
+    return [...new Set(refs.map(ref => String(ref).trim().toUpperCase())
+      .filter(ref => /^[A-F0-9]{8}$/.test(ref)))];
+  }
   function renderRelatedFiles(files) {
     const byGroup = new Map();
     for (const f of files) {
-      const key = f.group || f.actualGame || '';
+      const refs = relatedBuildCrc32s(f);
+      const key = refs.length ? `crc:${[...refs].sort().join(';')}` : (f.group || f.actualGame || '');
       if (!byGroup.has(key)) byGroup.set(key, []);
       byGroup.get(key).push(f);
     }
-    return [...byGroup].map(([group, members]) => {
-      // Name the game only when it differs from this page's game.
+    return [...byGroup].map(([key, members]) => {
+      const group = members[0].group || key;
+      const refs = relatedBuildCrc32s(members[0]);
+      // Name the game only when it differs from this page's game
       const game = members[0].actualGame;
       const title = game && game !== state.data.game.title ? `<span>${escape(game)}</span>` : '';
-      const link = state.groupMap.has(group)
-        ? `<a href="#group/${escape(group)}">Related JAR builds: ${escape(group)} →</a>`
-        : title ? '' : '<span>No related JAR build</span>';
+      const links = refs.flatMap(crc => state.data.builds
+        .filter(b => String(b.crc32).toUpperCase() === crc)
+        .map(b => `<a href="?game=${escape(encodeURIComponent(b.game))}&amp;sha256=${escape(b.sha256)}">${escape(crc)} →</a>`));
+      const link = refs.length
+        ? (links.length ? `<span>Related JAR builds: ${links.join(', ')}</span>` : '<span>No related JAR build</span>')
+        : state.groupMap.has(group)
+          ? `<a href="#group/${escape(group)}">Related JAR builds: ${escape(group)} →</a>`
+          : title ? '' : '<span>No related JAR build</span>';
       const rows = members.map(f => `<li><span class="related-file-name">${escape(f.filename)}</span>`
         + `<span class="related-file-platform">${escape(f.platform || '')}</span></li>`).join('');
       return `<section class="related-group"><h4>${title}${link}</h4><ul>${rows}</ul></section>`;
