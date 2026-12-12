@@ -13,11 +13,7 @@ Controls include fullscreen, restart, automatic closest-fit emulated resolution,
 
 ## Start a local preview
 
-Requirements: Python 3.10+ and a current browser. Run `python3 server.py` on Linux/macOS, or `py -3 .\server.py` on Windows. Then open <http://127.0.0.1:8000/>. To use a local collection of JAR files:
-
-```sh
-python3 server.py --jar-dir '/PATH/TO/YOUR/JAR-collection'
-```
+Requirements: Python 3.10+ and a current browser. Run `python3 server.py` on Linux/macOS, or `py -3 .\server.py` on Windows. Then open <http://127.0.0.1:8000/>. To use a local collection of JAR files, append `--jar-dir '/PATH/TO/YOUR/JAR-collection'` to the command.
 
 ## Repository layout
 
