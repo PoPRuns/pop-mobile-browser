@@ -16,7 +16,7 @@
   <script defer src="https://popruns.github.io/static/js/navbar.js"></script>
   <script defer src="https://popruns.github.io/static/js/footer.js"></script>
   <script defer src="assets/jar-library.js?v=jar-gate-3"></script>
-  <script defer src="assets/app.js?v=nonjar-2"></script>
+  <script defer src="assets/app.js?v=server-setup-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to catalogue</a>
@@ -102,7 +102,19 @@
   </div>
 
   <div class="modal-backdrop" id="info-modal" hidden>
-    <section class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-heading" tabindex="-1"><div class="modal-header"><div><span class="modal-overline">PLAYBACK / HOW IT WORKS</span><h2 id="info-heading">Browser play, explained.</h2></div><button class="icon-button" id="close-info" type="button" aria-label="Close information">✕</button></div><div class="info-body"><p><strong>The catalogue works immediately.</strong> Browser play is an optional experimental integration, not an embedded copy of KEmulator.</p><ol><li>This repository already includes the browser runtime of <a href="https://github.com/zb3/freej2me-web" target="_blank" rel="noopener noreferrer">freej2me-web</a>. On the public site, import your own SHA-256-matched JAR; for an optional local preview run <code>python3 server.py</code>.</li><li>Choose a SHA-256-identified JAR build and press <em>Play in browser</em>.</li><li><span id="source-instructions">The server matches the selected SHA-256 against the configured JAR source and verifies the bytes before playback.</span></li></ol><p><strong>Limitations:</strong> Java ME compatibility is not guaranteed. The emulator requires online CheerpJ assets. For a build not already saved in the browser or available in your local JAR collection, download it through the J2ME index and import it using Choose JAR file. No direct mirror downloads are initiated by the website.</p><div class="info-status" id="emulator-status">Checking browser emulator…</div><div class="info-actions"><a class="btn btn-outline" href="https://zb3.github.io/freej2me-web/" target="_blank" rel="noopener noreferrer">Try upstream emulator ↗</a><button type="button" id="close-info-secondary" class="btn btn-primary">Back to catalogue</button></div></div></section>
+    <section class="info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-heading" tabindex="-1">
+      <div class="modal-header">
+        <div><span class="modal-overline">BROWSER PLAY</span><h2 id="info-heading">Incorrect server setup</h2></div>
+        <button class="icon-button" id="close-info" type="button" aria-label="Close information">✕</button>
+      </div>
+      <div class="info-body">
+        <div id="server-setup-instructions">
+          <p>The emulator cannot be launched. If you're running PoP Mobile Browser locally, stop your current server and use the project's built-in server instead (and refresh the page afterwards):</p>
+          <div class="info-status">Windows: <code>py -3 server.py</code><br>Linux / macOS: <code>python3 server.py</code></div>
+        </div>
+        <p id="emulator-status" hidden></p>
+      </div>
+    </section>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>

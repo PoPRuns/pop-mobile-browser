@@ -54,11 +54,12 @@ class PhoneTypeTests(unittest.TestCase):
         app = (ROOT / 'assets/app.js').read_text()
         code = re.search(r"    if \(Object.prototype.hasOwnProperty.call\(build, 'phoneType'\)\) \{[\s\S]*?\n    }", app).group(0)
         queued_code = re.search(r"    params.set\('queuedPaint'.*?;", app).group(0)
+        fps_code = re.search(r"    if \(\[15, 30, 60\].*?\n    else params.set\('fpsLimit'.*?;", app).group(0)
         script = r'''
             const assert = require('node:assert/strict');
             function paramsFor(build) {
                 const params = new URLSearchParams();
-        ''' + code + queued_code + r'''
+        ''' + code + queued_code + fps_code + r'''
                 return params;
             }
             assert.equal(paramsFor({phoneType:'Siemens'}).get('phoneType'), 'Siemens');
@@ -70,6 +71,12 @@ class PhoneTypeTests(unittest.TestCase):
             assert.equal(paramsFor({queuedPaint:false}).get('queuedPaint'), 'off');
             assert.equal(paramsFor({}).get('queuedPaint'), 'off');
             assert.equal(paramsFor({queuedPaint:'true'}).get('queuedPaint'), 'off');
+            assert.equal(paramsFor({fpsLimit:60}).get('fpsLimit'), '60');
+            assert.equal(paramsFor({fpsLimit:30}).get('fpsLimit'), '30');
+            assert.equal(paramsFor({fpsLimit:15}).get('fpsLimit'), '15');
+            assert.equal(paramsFor({fpsLimit:null}).get('fpsLimit'), '0');
+            assert.equal(paramsFor({}).get('fpsLimit'), '0');
+            assert.equal(paramsFor({fpsLimit:99}).get('fpsLimit'), '0');
             const A = 'a'.repeat(64), B = 'b'.repeat(64), C = 'c'.repeat(64);
             const phoneKey = sha => 'pop-mobile-phone-v1:' + sha;
             const queuedKey = sha => 'pop-mobile-queued-paint-v1:' + sha;
@@ -84,7 +91,7 @@ class PhoneTypeTests(unittest.TestCase):
             const history = {replaceState(a,b,url){location.href=url;}};
             const window = {parent:{postMessage(){}}};
             // Deliberately use one shared config for all three JARs.
-            let disk = {phone:'Motorola',width:'128',height:'128',sound:'on',queuedPaint:'on'};
+            let disk = {phone:'Motorola',width:'128',height:'128',sound:'on',queuedPaint:'on',fps:'0'};
             let saves = 0;
             class File { constructor(path){this.path=path;} async getName(){return 'game.jar';} }
             class Config {
@@ -99,11 +106,12 @@ class PhoneTypeTests(unittest.TestCase):
             const lib = {java:{io:{File}},org:{recompile:{mobile:{MIDletLoader:{
                 getMIDletLoader:async()=>({getAppId:async()=> 'Prince'})}},freej2me:{Config}}},
                 pl:{zb3:{freej2me:{launcher:{LauncherUtil:{ensureAppId:async()=>{}}}}}}};
-            async function launch(sha, phone, url, width=128, height=128, queued=null) {
+            async function launch(sha, phone, url, width=128, height=128, queued=null, fps=null) {
                 const next=new URL('http://localhost:8000/emulator/run.html');
                 next.searchParams.set('jar',sha+'.jar');
                 if(phone!==null)next.searchParams.set('phoneType',phone);
                 if(queued!==null)next.searchParams.set('queuedPaint',queued);
+                if(fps!==null)next.searchParams.set('fpsLimit',fps);
                 if(width)next.searchParams.set('screenWidth',String(width));
                 if(height)next.searchParams.set('screenHeight',String(height));
                 location.href=url||next.href;
@@ -169,6 +177,18 @@ class PhoneTypeTests(unittest.TestCase):
                 blocked=false;
                 await launch(C,'Nokia',undefined,128,128,'invalid');
                 assert.equal(disk.queuedPaint,'on');
+                await launch(A,'Nokia',undefined,128,128,'on','60');
+                assert.equal(disk.fps,'60');
+                await launch(B,'Nokia',undefined,128,128,'off','15');
+                assert.equal(disk.fps,'15');
+                await launch(C,'Nokia',undefined,128,128,'off','30');
+                assert.equal(disk.fps,'30');
+                await launch(B,'Nokia',undefined,128,128,'off','0');
+                assert.equal(disk.fps,'0');
+                await launch(A,'Nokia',undefined,128,128,'on','60');
+                assert.equal(disk.fps,'60');
+                await launch(C,'Nokia',undefined,128,128,'off','bad');
+                assert.equal(disk.fps,'60');
             }
             run().catch(e=>{console.error(e);process.exitCode=1;});
         '''

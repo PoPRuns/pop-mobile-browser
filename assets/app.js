@@ -109,7 +109,6 @@
     $('empty-clear').addEventListener('click', resetFilters);
     $('results').addEventListener('click', handleResultAction);
     $('close-info').addEventListener('click', () => closeModal('info-modal'));
-    $('close-info-secondary').addEventListener('click', () => closeModal('info-modal'));
     $('close-play').addEventListener('click', () => closeModal('play-modal'));
     $('restart-play').addEventListener('click', restartPlayer);
     $('player-fullscreen').addEventListener('click', togglePlayerFullscreen);
@@ -498,29 +497,32 @@
       }
       state.localHashes.clear();
     } else {
+      state.emulatorReady = false;
+      state.localHashes.clear();
       try {
         const response = await fetch('/api/status', {cache:'no-store'});
         if (response.ok) {
-          status = await response.json();
-          state.emulatorReady = !!status.emulatorReady;
-          state.jarSource = status.jarSource || 'local';
-          state.localHashes = new Set(status.localJarHashes || []);
+          const result = await response.json();
+          if (typeof result?.emulatorReady === 'boolean') {
+            status = result;
+            state.emulatorReady = status.emulatorReady;
+            state.jarSource = status.jarSource || 'local';
+            state.localHashes = new Set(status.localJarHashes || []);
+          }
         }
       } catch { /* A local server is needed for the optional local JAR directory. */ }
     }
-    $('source-instructions').textContent = state.staticSite
-      ? 'Open the J2ME index for the exact SHA-256, download your own JAR, and choose it in the player. The browser verifies and caches the file; no local Python server is required.'
-      : 'If a matching file is in the local JAR folder, the server verifies and serves it. Otherwise, open the J2ME index for the exact SHA-256, download the JAR, and choose it in the player. Your browser verifies and caches it.';
+    const needsServer = !state.staticSite && status === null;
+    $('info-heading').textContent = needsServer ? 'Incorrect server setup' : 'Emulator unavailable';
+    $('server-setup-instructions').hidden = !needsServer;
     const el = $('emulator-status');
-    el.textContent = state.emulatorReady
-      ? '✓ Browser emulator detected. Choose a matching JAR build and press Play.'
-      : state.staticSite
-        ? 'Emulator files not found in the Pages deployment. Check the build/deployment workflow.'
-        : 'Emulator runtime not found. Verify vendor/freej2me-web/web/run.html and freej2me-web.jar, then restart the server.';
+    el.hidden = needsServer || state.emulatorReady;
+    el.textContent = el.hidden ? '' : state.staticSite
+      ? 'The emulator cannot be launched. Emulator files are missing or unavailable in the Pages deployment.'
+      : 'The emulator cannot be launched. Verify vendor/freej2me-web/web/run.html and freej2me-web.jar, then restart the server.';
   }
   function showInfo() {
     if ($('info-modal').hidden) showModal('info-modal');
-    checkEmulator();
   }
   function setJarStatus(message, error = false) {
     clearTimeout(jarStatusTimer); // A later status replaces the previous timer.
@@ -631,9 +633,10 @@
       if (ticket === playTicket) setJarStatus('Could not load “' + file.name + '”: ' + error.message, true);
     }
   }
-  function play(sha) {
+  async function play(sha) {
     if (!state.buildMap.has(sha)) return;
     const build = state.buildMap.get(sha);
+    if (!state.emulatorReady) await checkEmulator();
     if (!state.emulatorReady) { showInfo(); return; }
     state.selectedPlay = sha;
     state.readyPlaySha = null;
@@ -708,7 +711,7 @@
     // No mobile=1: that opt-in makes freej2me-web draw its virtual keypads.
     const build = state.buildMap.get(state.selectedPlay);
     const screen = build && playerResolution(build);
-    const params = new URLSearchParams({jar: state.selectedPlay + '.jar', fractionScale: '1', numpad: numpadMode, v: 'queued-paint-1', jarSource: state.readyPlaySource, jarSize: String(build.size)});
+    const params = new URLSearchParams({jar: state.selectedPlay + '.jar', fractionScale: '1', numpad: numpadMode, v: 'native-fps-1', jarSource: state.readyPlaySource, jarSize: String(build.size)});
     // Older catalogues without the derived field retain the native settings.
     if (Object.prototype.hasOwnProperty.call(build, 'phoneType')) {
       const profile = ['Nokia', 'Siemens', 'Motorola', 'SonyEricsson'].includes(build.phoneType)
@@ -718,6 +721,7 @@
     // Explicit off prevents settings shared by MIDlet app ID from leaking.
     params.set('queuedPaint', build.queuedPaint === true ? 'on' : 'off');
     if ([15, 30, 60].includes(Number(build.fpsLimit))) params.set('fpsLimit', String(build.fpsLimit));
+    else params.set('fpsLimit', '0'); // Prevent shared app-ID settings leaking between builds.
     if (screen) {
       params.set('screenWidth', String(screen.width));
       params.set('screenHeight', String(screen.height));

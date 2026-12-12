@@ -97,14 +97,12 @@ class FamilyTests(unittest.TestCase):
         for img in ('harem-g01.png', 'harem-g02.png', 'harem-g03.png'):
             self.assertGreater((ROOT / 'assets' / 'previews' / img).stat().st_size, 1000)
 
-    def test_injected_display_fps_pacing_without_vendor_modification(self):
+    def test_injected_native_fps_setting_without_vendor_modification(self):
         upstream = (ROOT / 'vendor/freej2me-web/web/src/main.js').read_text()
-        adapted = server.inject_fps_hook(server.inject_numpad_hook(server.inject_resolution_hook(upstream)))
-        self.assertNotIn('popFpsNatives', upstream)
-        self.assertIn('...popFpsNatives', adapted)
-        self.assertIn('ctx === screenCtx', adapted)
-        self.assertIn('[15, 30, 60].includes(', adapted)
-        self.assertIn('await new Promise(resolve => setTimeout', adapted)
+        adapted = server.inject_numpad_hook(server.inject_resolution_hook(upstream))
+        self.assertNotIn('popFps', upstream)
+        self.assertIn("await config.appSettings.put('fps', popFps)", adapted)
+        self.assertNotIn('popFpsNatives', adapted)
 
 
 if __name__ == '__main__':
