@@ -7,7 +7,7 @@ import { initKbdListeners, setKbdHandler, kbdWidth, kbdHeight } from "./screenKb
 // we need to import natives here, don't use System.loadLibrary
 // since CheerpJ fails to load them in firefox and we can't set breakpoints
 import canvasFontNatives from "../libjs/libcanvasfont.js";
-import canvasGraphicsNatives from "../libjs/libcanvasgraphics.js?v=classic-clip-1";
+import canvasGraphicsNatives from "../libjs/libcanvasgraphics.js?v=indexed-png-1";
 import gles2Natives from "../libjs/libgles2.js";
 import jsReferenceNatives from "../libjs/libjsreference.js";
 import mediaBridgeNatives from "../libjs/libmediabridge.js";

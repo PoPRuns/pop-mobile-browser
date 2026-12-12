@@ -142,6 +142,87 @@ function castToInt8(uint8) {
 }
 
 
+// Some legacy games generate indexed PNGs with a full 256-entry palette
+// even at 1, 2 or 4 bits per pixel. Browsers can lose transparency on these
+// malformed images. Remove only entries that the pixel indices cannot reach.
+function pngCRC32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function shortenedPNGChunk(bytes, start, size) {
+  const chunk = new Uint8Array(size + 12);
+  const view = new DataView(chunk.buffer);
+  view.setUint32(0, size);
+  chunk.set(bytes.subarray(start + 4, start + 8 + size), 4);
+  view.setUint32(size + 8, pngCRC32(chunk.subarray(4, size + 8)));
+  return chunk;
+}
+
+function normalizeIndexedPNG(input) {
+  // CheerpJ can supply signed byte arrays and views into a larger buffer.
+  const bytes = new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+  if (bytes.length < 45 || ![137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) return input;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (view.getUint32(8) !== 13 || view.getUint32(12) !== 0x49484452 || bytes[25] !== 3) return input;
+  const depth = bytes[24];
+  if (![1, 2, 4].includes(depth)) return input;
+  const max = 1 << depth;
+  let pos = 8, palette = null, transparency = null, end = false, idat = false;
+  const chunks = [];
+  while (pos + 12 <= bytes.length) {
+    const n = view.getUint32(pos), type = view.getUint32(pos + 4);
+    if (n > bytes.length - pos - 12) return input;
+    if (type === 0x504c5445) { // PLTE
+      if (palette || idat || n === 0 || n % 3 || n > 768) return input;
+      palette = {pos, n};
+    } else if (type === 0x74524e53) { // tRNS
+      if (transparency || !palette || idat || n > palette.n / 3) return input;
+      transparency = {pos, n};
+    } else if (type === 0x49444154) { // IDAT
+      idat = true;
+    } else if (type === 0x49454e44) { // IEND
+      if (n !== 0) return input;
+      end = true;
+    }
+    chunks.push({pos, n, type});
+    pos += n + 12;
+    if (end) break;
+  }
+  if (!end || !idat || !palette || palette.n <= max * 3 || pos !== bytes.length) return input;
+  // Do not repair unrelated CRC errors. Leave ordinary PNGs untouched.
+  for (const c of chunks) {
+    if (view.getUint32(c.pos + 8 + c.n) !== pngCRC32(bytes.subarray(c.pos + 4, c.pos + 8 + c.n))) return input;
+  }
+  const parts = [bytes.subarray(0, 8)];
+  for (const c of chunks) {
+    let n = c.n;
+    if (c.type === 0x504c5445) n = max * 3;
+    if (c.type === 0x74524e53) n = Math.min(n, max);
+    // hIST also contains one value per palette entry, if present.
+    if (c.type === 0x68495354) {
+      if (c.n !== palette.n / 3 * 2) return input;
+      n = max * 2;
+    }
+    // An invalid background palette index is a separate defect.
+    if (c.type === 0x624b4744 && (c.n !== 1 || bytes[c.pos + 8] >= max)) return input;
+    parts.push(n === c.n ? bytes.subarray(c.pos, c.pos + 12 + c.n) : shortenedPNGChunk(bytes, c.pos, n));
+  }
+  const output = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let offset = 0;
+  for (const part of parts) {
+    output.set(part, offset);
+    offset += part.length;
+  }
+  return output;
+}
+
 const CanvasImage = {
   async Java_pl_zb3_freej2me_bridge_graphics_CanvasImage_bitmapFromColor(lib, width, height, r, g, b, a) {
     ctx.canvas.width = width; ctx.canvas.height = height;
@@ -153,7 +234,7 @@ const CanvasImage = {
     return await createImageBitmap(ctx.canvas);
   },
   async Java_pl_zb3_freej2me_bridge_graphics_CanvasImage_bitmapFromBytes(lib, bytes, result) {
-    const blob = new Blob([bytes]);
+    const blob = new Blob([normalizeIndexedPNG(bytes)]);
 
     try {
       const bitmap = await createImageBitmap(blob);

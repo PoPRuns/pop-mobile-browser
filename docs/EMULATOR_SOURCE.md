@@ -105,6 +105,10 @@ sha256sum PoP-Mobile-FM-GM.sf2
 
 The expected output SHA-256 is the `gm.sf2` fingerprint above. The SoundFont is compiled into `libmidi.wasm` using generated `gm.h`; it is not downloaded at runtime. Its Emscripten/FluidSynth build inputs are included in the release source archive. Running the Python generator alone does not rebuild Wasm. The rebuilt MIDI module was tested in Firefox. The earlier Roland-identified MIDI binary and SoundFont must not be published, including through Git history.
 
+## Indexed PNG palette compatibility (#79)
+
+The shared JavaScript image decoder normalizes oversized palettes in indexed PNGs with 1-, 2- or 4-bit pixel indices before calling `createImageBitmap()`. Excess `PLTE` entries and corresponding `tRNS` values (and `hIST` entries, if present) are removed and modified chunk lengths and CRCs are recalculated. The compressed pixel data and addressable palette colors and alpha values remain intact. Ordinary PNGs, non-PNGs and files with unrelated CRC errors are passed through. This fixes the opaque magenta logos observed in Prince of Persia 2008 (`CC50E27D`, `6A4E2F52` verified in Firefox); no game-specific fingerprints, catalogue settings or Java/MIDI binary changes are required.
+
 ## Pages build and validation
 
 `tools/build_pages.py` generates the browser-ready `emulator/src/main.js` from the vendored `web/src/main.js` using resolution, phone profile, FPS and numpad hooks defined in `server.py`. The source-only `docs/` directory is intentionally excluded from the Pages artifact. The released site includes the required license/third-party notices and links to the corresponding-source release above. Test locally with `python3 -m unittest discover -s tests -p 'test_*.py'`, `node tests/test_jar_library.cjs`, `node tests/test_pages_sw.cjs`, and `python3 tools/build_pages.py`.
