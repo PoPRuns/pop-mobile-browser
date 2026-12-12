@@ -170,6 +170,16 @@ EMULATOR_RESOLUTION_HOOK = r"""
             if (['on', 'off'].includes(saved)) popQueuedPaint = saved;
         } catch { /* Browser storage may be disabled. */ }
     }
+    // Sleep on thread yield is a per-build compatibility default, not an app-ID default.
+    let popYieldAsSleep = sp.get('yieldAsSleep');
+    if (!['on', 'off'].includes(popYieldAsSleep)) popYieldAsSleep = null;
+    const popYieldAsSleepKey = popSha && popYieldAsSleep ? 'pop-mobile-yield-as-sleep-v1:' + popSha : null;
+    if (popYieldAsSleepKey) {
+        try {
+            const saved = localStorage.getItem(popYieldAsSleepKey);
+            if (['on', 'off'].includes(saved)) popYieldAsSleep = saved;
+        } catch { /* Browser storage may be disabled. */ }
+    }
     // Use the emulator's own FPS limiter, including explicit unlimited (0).
     const popFps = ['0', '15', '30', '60'].includes(sp.get('fpsLimit'))
         ? sp.get('fpsLimit') : null;
@@ -184,7 +194,7 @@ EMULATOR_RESOLUTION_HOOK = r"""
             }
         } catch { /* Missing, corrupt or disabled browser storage. */ }
     }
-    if (!sp.has('app') && (popKey || popPhone || popQueuedPaint || popFps !== null || popValidSize(popW, popH))) {
+    if (!sp.has('app') && (popKey || popPhone || popQueuedPaint || popYieldAsSleep || popFps !== null || popValidSize(popW, popH))) {
         const report = (ok, error) => {
             if (window.parent !== window) {
                 window.parent.postMessage({type: 'pop-mobile:resolution', ok,
@@ -260,6 +270,23 @@ EMULATOR_RESOLUTION_HOOK = r"""
                         console.warn('PoP Mobile: could not read saved queued repaint:', error);
                     }
                 }
+                if (popYieldAsSleepKey) {
+                    try {
+                        const value = await config.appSettings.get('yieldAsSleep');
+                        const setting = typeof value === 'string' ? value : await value?.toString();
+                        if (['on', 'off'].includes(setting) && setting !== popYieldAsSleep) {
+                            popYieldAsSleep = setting;
+                            try {
+                                localStorage.setItem(popYieldAsSleepKey, setting);
+                            } catch {
+                                next.searchParams.set('yieldAsSleep', setting);
+                            }
+                            console.info(`PoP Mobile: remembered sleep on thread yield ${setting} after native restart`);
+                        }
+                    } catch (error) {
+                        console.warn('PoP Mobile: could not read saved sleep on thread yield:', error);
+                    }
+                }
                 history.replaceState(null, '', next.href);
                 sp.delete('popNativeRestart');
             }
@@ -269,6 +296,9 @@ EMULATOR_RESOLUTION_HOOK = r"""
             }
             if (popQueuedPaint) {
                 await config.appSettings.put('queuedPaint', popQueuedPaint);
+            }
+            if (popYieldAsSleep) {
+                await config.appSettings.put('yieldAsSleep', popYieldAsSleep);
             }
             if (popFps !== null) {
                 await config.appSettings.put('fps', popFps);
@@ -281,11 +311,12 @@ EMULATOR_RESOLUTION_HOOK = r"""
                 popW = await config.getWidth();
                 popH = await config.getHeight();
             }
-            if (popPhone || popQueuedPaint || popFps !== null || popWriteSize) {
+            if (popPhone || popQueuedPaint || popYieldAsSleep || popFps !== null || popWriteSize) {
                 await config.saveConfig();
             }
             if (popFps !== null) console.info(`PoP Mobile: FPS limit ${popFps} for ${appId}`);
             if (popQueuedPaint) console.info(`PoP Mobile: queued repaint ${popQueuedPaint} for ${appId}`);
+            if (popYieldAsSleep) console.info(`PoP Mobile: sleep on thread yield ${popYieldAsSleep} for ${appId}`);
             if (popPhone) console.info(`PoP Mobile: phone type ${popPhone} for ${appId}`);
             console.info(`PoP Mobile: configured ${appId} for ${popW}x${popH}`);
             report(true);

@@ -35,6 +35,16 @@ class FamilyTests(unittest.TestCase):
         for notes in ([''], ['Do not queue repaint calls'], ['Queue repaint calls does not help']):
             self.assertFalse(importer.classify_queued_paint(notes))
 
+    def test_yield_as_sleep_classifier(self):
+        for notes in (['Sleep on thread yield', '', ''],
+                      ['', 'sleep ON THREAD yield', ''],
+                      ['', '', 'Limit FPS to 15; Sleep on thread yield'],
+                      ['Other note\nSleep on thread yield', '', '']):
+            self.assertTrue(importer.classify_yield_as_sleep(notes))
+        for notes in (['', '', ''], ['Do not sleep on thread yield'],
+                      ['Sleep on thread yield does not help']):
+            self.assertFalse(importer.classify_yield_as_sleep(notes))
+
     @unittest.skipIf(Workbook is None, 'openpyxl not installed')
     def test_workbook_to_families_with_individual_flags(self):
         wb = Workbook()
@@ -55,9 +65,9 @@ class FamilyTests(unittest.TestCase):
         ws = wb['Harem Adventures']
         for i, (group, notes) in enumerate([
             ('HA-G01-a', ['', '', '']),
-            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls; Phone type: Siemens']),
-            ('HA-G02', ['', 'Unplayable, text broken', '']),
-            ('HA-G03', ['Limit FPS to 30', '', '']),
+            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls; Phone type: Siemens; Sleep on thread yield']),
+            ('HA-G02', ['', 'Unplayable, text broken; Sleep on thread yield', '']),
+            ('HA-G03', ['Limit FPS to 30; Sleep on thread yield', '', '']),
         ], 1):
             record = [''] * 24
             record[0] = group
@@ -82,6 +92,7 @@ class FamilyTests(unittest.TestCase):
             self.assertEqual(result['builds'][0]['device'], 'Siemens S55')
             self.assertEqual([b['fpsLimit'] for b in result['builds']], [None,15,None,30])
             self.assertEqual([b.get('queuedPaint', False) for b in result['builds']], [False,True,False,False])
+            self.assertEqual([b.get('yieldAsSleep', False) for b in result['builds']], [False,True,True,True])
             self.assertEqual([b['unplayable'] for b in result['builds']], [False,False,True,False])
             self.assertEqual(json.loads(output.read_text())['families'][0]['count'], 2)
 

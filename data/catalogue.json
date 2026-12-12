@@ -524,7 +524,9 @@
     "Gameloft",
     "Mobile Megagames"
    ],
-   "notes": []
+   "notes": [
+    "Sleep on thread yield"
+   ]
   },
   {
    "id": "SoT-G02-6",
@@ -691,6 +693,7 @@
     "mob.ua"
    ],
    "notes": [
+    "Sleep on thread yield",
     "Demo"
    ]
   },
@@ -727,7 +730,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Sleep on thread yield"
+   ]
   },
   {
    "id": "WW-G01-unknown",
@@ -1571,6 +1576,7 @@
    ],
    "notes": [
     "Limit FPS to 15",
+    "Sleep on thread yield",
     "Queue repaint calls"
    ]
   },
@@ -1721,7 +1727,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Sleep on thread yield"
+   ]
   },
   {
    "id": "Classic-G04-6",
@@ -12520,7 +12528,7 @@
    "archivePaths": "PrinceSOT/PrinceSOT (Gameloft SA) (1.1.0) (CLDC-1.0, MIDP-2.0) (CFBBE441).jar PrinceSOT/PrinceSOT (Gameloft SA) (1.1.0) (CLDC-1.0, MIDP-2.0) (Pop2MIDlet) (f483d5cd85af12523073a069b24b0e894525ec6886184e1a9247015cbbc10cea).jar",
    "device": "-",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "CFBBE441",
    "sha1": "069a53238accee5abdcc59a4ae186b086448c967",
@@ -12549,6 +12557,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "SoT-G02",
    "variant": "8",
    "mainGameplayGroup": "SoT-G02",
@@ -14632,7 +14641,7 @@
    "archivePaths": "Prince Of Persia - Warrior Within/Prince Of Persia - Warrior Within (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (cMIDlet) (cb4b753d0da9e27a15cee730119120aa10a677cfde0de43a17183043c7329402).jar",
    "device": "Nokia 6280",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "8445B410",
    "sha1": "416b68d5c2f013c3b79c7015e3b76469c2b7cb20",
@@ -14660,6 +14669,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "WW-G01",
    "variant": "10",
    "mainGameplayGroup": "WW-G01",
@@ -17053,7 +17063,7 @@
    "archivePaths": "Prince-WW/Prince-WW (Gameloft SA) (1.0.4) (CLDC-1.0, MIDP-2.0) (cMIDlet) (e7ccef291225c6faab9e91fe44eaaefd3b3aaf4d9bd7ea463b0338c00910fc1c).jar",
    "device": "Motorola L6",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "F97F4761",
    "sha1": "ef2320b433e36691b52d9706ac08285900f850a3",
@@ -17081,6 +17091,7 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "WW-G01",
    "variant": "8",
    "mainGameplayGroup": "WW-G01",
@@ -17104,7 +17115,7 @@
    "archivePaths": "Prince-WW/Prince-WW (Gameloft SA) (1.0.4) (CLDC-1.0, MIDP-2.0) (7DABC0BA).jar Prince-WW/Prince-WW (Gameloft SA) (1.0.4) (CLDC-1.0, MIDP-2.0) (cMIDlet) (8aa2021d5be2b545a81d94fe41cbc291bdf6f14861fd82b42f91ff111f688596).jar",
    "device": "Motorola L6",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "7DABC0BA",
    "sha1": "a203d6bbad447c17fbc58f91374a420471deee21",
@@ -17133,6 +17144,7 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "WW-G01",
    "variant": "8",
    "mainGameplayGroup": "WW-G01",
@@ -32997,7 +33009,7 @@
    "device": "Motorola RAZR V8",
    "notesGeneral": "",
    "notesGameplay": "Limit FPS to 15",
-   "notesGameplay2": "",
+   "notesGameplay2": "Sleep on thread yield",
    "crc32": "893EE597",
    "sha1": "6ce3504f78ac1fd74397a7af4cdbe4de62d5bc87",
    "sha256": "e141ae3a32720416529cb4fc58c0c98a09613527150194d4372c1641490e4a95",
@@ -33025,6 +33037,7 @@
    "phoneType": "Motorola",
    "unplayable": false,
    "fpsLimit": 15,
+   "yieldAsSleep": true,
    "family": "Classic-G01",
    "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
@@ -34964,7 +34977,7 @@
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (80B1E13B).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (957e5070d88a421debf3c729604816eec96ecf585bba3c27664587075e020f23).jar",
    "device": "Nokia 5200",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "80B1E13B",
    "sha1": "6ba4be08aeace583ac4b6d95f9383c99f2c04c0b",
@@ -34993,6 +35006,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "Classic-G03",
    "variant": "7",
    "mainGameplayGroup": "Classic-G03",
@@ -35016,7 +35030,7 @@
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (D13D0727).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (c495735199a43746fceaf07bb6144429e092cf71c8edebec92a5ae54edb99598).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "D13D0727",
    "sha1": "e25142a1324a23d9d8d3d73ad87034e7d0a933b1",
@@ -35045,6 +35059,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "Classic-G03",
    "variant": "7",
    "mainGameplayGroup": "Classic-G03",
@@ -35068,7 +35083,7 @@
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (CF079A77).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (861a82eb0a12d190e5a412552de6fc610c59f50aa630da0d46aebb407eb50016).jar",
    "device": "Nokia 6101",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "CF079A77",
    "sha1": "4e6a0faf34efcf6d4fa352b4e73b29e2ad645880",
@@ -35097,6 +35112,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "Classic-G03",
    "variant": "7",
    "mainGameplayGroup": "Classic-G03",
@@ -35120,7 +35136,7 @@
    "archivePaths": "Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (BC17162F).jar Prince of Persia Classic/Prince Of Persia Classic (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPOPC) (d2f3236648d64035771529ba0f8e91aa00609dad8aeb0dd420a689cda0927aa6).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Sleep on thread yield",
    "notesGameplay2": "",
    "crc32": "BC17162F",
    "sha1": "1069a20f8e0cd267650a55e59b8e3d5d8cd60a88",
@@ -35149,6 +35165,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "yieldAsSleep": true,
    "family": "Classic-G03",
    "variant": "7",
    "mainGameplayGroup": "Classic-G03",
