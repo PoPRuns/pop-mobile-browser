@@ -41,7 +41,7 @@ def build_site(output: Path):
     if marker in html:
         raise ValueError('Unexpected duplicate static marker')
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + marker, 1)
-    html = html.replace('assets/app.js?v=yield-as-sleep-2', 'assets/app.js?v=pages-yield-as-sleep-2')
+    html = html.replace('assets/app.js?v=yield-as-sleep-3', 'assets/app.js?v=pages-yield-as-sleep-3')
     catalogue.write_text(html, encoding='utf-8')
 
     vendor = ROOT / 'vendor/freej2me-web/web'
@@ -59,7 +59,7 @@ def build_site(output: Path):
     # Bust cached launcher modules when the player adapter changes.
     run_html = emulator / 'run.html'
     run_html.write_text(run_html.read_text(encoding='utf-8').replace(
-        'src="src/main.js"', 'src="src/main.js?v=yield-as-sleep-2"', 1), encoding='utf-8')
+        'src="src/main.js"', 'src="src/main.js?v=yield-as-sleep-3"', 1), encoding='utf-8')
     # Preserve upstream license in the downloadable static distribution.
     shutil.copy2(ROOT / 'vendor/freej2me-web/LICENSE', emulator / 'LICENSE')
     # Avoid Jekyll filtering underscore-named files on a project Pages site.
