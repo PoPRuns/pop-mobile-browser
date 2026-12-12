@@ -29,12 +29,12 @@ The emulator includes ObjectWeb ASM, FluidSynth, FFmpeg and x264. The vendored F
 
 ## CheerpJ
 
+Built with CheerpJ:
+
 - Project: https://cheerpj.com/
 - Licensing: https://cheerpj.com/docs/licensing
 - CheerpJ is proprietary software provided by Leaning Technologies.
 - PoP Mobile is intended to qualify for the free Community License as a non-commercial open-source project, subject to CheerpJ's current eligibility requirements. CheerpJ is loaded from its official CDN.
-
-Built with CheerpJ.
 
 ## Third-party artwork
 
