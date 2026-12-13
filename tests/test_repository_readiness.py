@@ -35,7 +35,9 @@ class RepositoryReadinessTests(unittest.TestCase):
                 except (OSError, ValueError):
                     time.sleep(.1)
             self.assertIsNotNone(status, 'The preview server did not start without a game folder')
-            self.assertEqual(status['cataloguedBuilds'], 944)
+            with (ROOT / 'data/catalogue.json').open(encoding='utf-8') as f:
+                expected_builds = len(json.load(f)['builds'])
+            self.assertEqual(status['cataloguedBuilds'], expected_builds)
             self.assertEqual(status['localJarCount'], 0)
             self.assertFalse(status['jarDirectoryFound'])
             self.assertTrue(status['emulatorReady'])

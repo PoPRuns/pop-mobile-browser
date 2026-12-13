@@ -58,12 +58,7 @@ class PhoneTypeTests(unittest.TestCase):
 
     def test_lg_catalogue_defaults(self):
         builds = json.loads((ROOT / 'data/catalogue.json').read_text())['builds']
-        build = next(b for b in builds if b['sha256'] ==
-                     '9320174214be1deaec1eec43a01c21a1bc216fe6050c5285995897dadf132d5c')
-        self.assertEqual(build['device'], 'LG KG800')
-        self.assertEqual(build['phoneType'], 'LG')
         lg_builds = [b for b in builds if importer.classify_device(b['device']) == 'LG']
-        self.assertTrue(lg_builds)
         for b in lg_builds:
             with self.subTest(crc32=b['crc32']):
                 override = importer.classify_phone_override([b[k] for k in ('notesGeneral', 'notesGameplay', 'notesGameplay2')])

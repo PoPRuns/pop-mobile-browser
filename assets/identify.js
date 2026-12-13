@@ -24,10 +24,11 @@
     'WW-G02-6': '?h=warrior-within-compact-6-levels&x=rklqxvn2-yn2k47gn.lr3oej2l',
     'T2T-G01-9': '?h=the-two-thrones-standard-9-levels&x=ndxmj7r2-jlz1ogxn.1dkxj4jl',
     'T2T-G01-7': '?h=the-two-thrones-standard-7-levels&x=ndxmj7r2-jlz1ogxn.q5vw3pvl',
-    'T2T-G02-9': '?h=the-two-thrones-compact-9-levels&x=ndxmj7r2-jlz1ogxn.lx5269g1',
-    'T2T-G02-7': '?h=the-two-thrones-compact-7-levels&x=ndxmj7r2-jlz1ogxn.q8kwxekq',
-    'T2T-G03-9': '?h=the-two-thrones-alternate-9-levels&x=ndxmj7r2-jlz1ogxn.qyzgvx71',
-    'T2T-G03-7': '?h=the-two-thrones-alternate-7-levels&x=ndxmj7r2-jlz1ogxn.ln8j4ydl',
+    // One Compact SRC category, irrespective of campaign length.
+    'T2T-G02': '?h=the-two-thrones-compact&x=ndxmj7r2-jlz1ogxn.lx5269g1',
+    // Alternate 7 uses the URL supplied by the moderators (currently the
+    // same destination as Compact); confirm it when the SRC link is updated.
+    'T2T-G03-7': '?h=the-two-thrones-compact&x=ndxmj7r2-jlz1ogxn.lx5269g1',
     'T2T-G03-6': '?h=the-two-thrones-alternate-6-levels&x=ndxmj7r2-jlz1ogxn.14omwpkq',
     'Classic-G01-14': '?h=classic-standard-14-levels&x=vdoo0mvd-dlo1pk58.q5vj447l',
     'Classic-G01-8-a': '?h=classic-standard-8-levels-version-1&x=vdoo0mvd-dlo1pk58.lx57gg31',
@@ -90,8 +91,8 @@
     'WW-G01': {name: 'Standard', levels: [8, 10], suffix: true},
     'WW-G02': {name: 'Compact', levels: [6, 7], suffix: true},
     'T2T-G01': {name: 'Standard', levels: [7, 9], suffix: true},
-    'T2T-G02': {name: 'Compact', levels: [7, 9], suffix: true},
-    'T2T-G03': {name: 'Alternate', levels: [6, 7, 9], suffix: true},
+    'T2T-G02': {name: 'Compact'},
+    'T2T-G03': {name: 'Alternate', levels: [6, 7], suffix: true},
     '2008-G001': {name: 'Standard', levels: [4, 7, 9, 11], suffix: true},
     // SRC has one Compact category, independent of campaign length.
     '2008-G002': {name: 'Compact'},
