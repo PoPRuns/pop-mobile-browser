@@ -135,6 +135,47 @@ class ResolutionTests(unittest.TestCase):
         result = subprocess.run(['node', '-e', code + runner, json.dumps(res)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required for launcher mock')
+    def test_rotation_modes_launch_dimensions(self):
+        app = (ROOT / 'assets/app.js').read_text()
+        screen_code = re.search(r'  const SCREEN_PRESETS = Object.freeze\([\s\S]*?(?=  const jarLibrary)', app).group(0)
+        launch_code = re.search(r'  function restartPlayer\(\) \{[\s\S]*?(?=  async function load\()', app).group(0)
+        script = r"""
+            const assert = require('node:assert/strict');
+            const saved = new Map();
+            const localStorage = {getItem: key => saved.get(key) ?? null};
+            const sha = 'a'.repeat(64);
+            let frame;
+            const document = {baseURI: 'https://example.test/', createElement: () => ({setAttribute(){}})};
+            const $ = () => ({replaceChildren: child => {frame = child;}});
+            const numpadMode = 'phone';
+            const state = {selectedPlay: sha, readyPlaySha: sha, readyPlaySource: 'local', buildMap: new Map()};
+        """ + screen_code + launch_code + r"""
+            function launch(resolution, flags, expected) {
+                state.buildMap.set(sha, {sha256:sha, size:123, resolution, ...flags});
+                restartPlayer();
+                const params = new URL(frame.src).searchParams;
+                assert.deepEqual(['rotate', 'screenWidth', 'screenHeight'].map(k => params.get(k)), expected);
+            }
+            launch('240x320', {}, ['off','240','320']);
+            launch('240x320', {rotate:true}, ['on','240','320']);
+            launch('240x320', {rotate:true,swapResolution:true}, ['on','320','240']);
+            launch('400x240', {rotate:true,swapResolution:true}, ['on','240','400']);
+            launch('240x400', {rotate:true}, ['on','240','400']);
+            launch('320x240', {swapResolution:true}, ['off','320','240']);
+            launch('128x128', {rotate:true,swapResolution:true}, ['on','128','128']);
+            launch('140x101', {rotate:true,swapResolution:true}, ['on','128','160']);
+            launch('unknown', {rotate:true,swapResolution:true}, ['on',null,null]);
+            const size = chooseEmulatorResolution('400x240', true);
+            assert.equal(size.original, '400x240');
+            assert.equal(size.exact, true);
+            saved.set('pop-mobile-resolution-v1:' + sha, JSON.stringify({width:176,height:220}));
+            launch('400x240', {rotate:true,swapResolution:true}, ['on','176','220']);
+            launch('400x240', {rotate:true,swapResolution:true}, ['on','176','220']);
+        """
+        result = subprocess.run(['node', '-e', script], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     @unittest.skipUnless(shutil.which('node'), 'Node.js optional: browser logic checked when available')
     def test_hook_runs_with_mocked_cheerpj_java_bridge(self):
         # The hook is executed in Node against a small fake CheerpJ object graph;

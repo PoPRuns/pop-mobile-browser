@@ -13,17 +13,18 @@
     [176,208], [176,220], [208,208], [240,320], [320,240],
     [240,400], [352,416], [360,640], [640,360], [480,800], [800,480]
   ]);
-  function chooseEmulatorResolution(catalogued) {
+  function chooseEmulatorResolution(catalogued, swap = false) {
     const match = /^(\d{1,4})x(\d{1,4})$/i.exec(String(catalogued || '').trim());
     if (!match) return null;
-    const width = Number(match[1]), height = Number(match[2]);
+    const originalWidth = Number(match[1]), originalHeight = Number(match[2]);
+    const [width, height] = swap ? [originalHeight, originalWidth] : [originalWidth, originalHeight];
     if (width < 32 || height < 32 || width > 1024 || height > 1024) return null;
     const fitting = SCREEN_PRESETS.filter(([w,h]) => w >= width && h >= height);
     fitting.sort((a,b) => a[0]*a[1]-b[0]*b[1] ||
       (a[0]-width)+(a[1]-height)-(b[0]-width)-(b[1]-height) || a[0]-b[0]);
     const selected = fitting[0] || [width,height];
     return { width: selected[0], height: selected[1],
-      original: `${width}x${height}`, exact: width === selected[0] && height === selected[1],
+      original: `${originalWidth}x${originalHeight}`, exact: width === selected[0] && height === selected[1],
       custom: !fitting.length };
   }
 
@@ -32,7 +33,8 @@
       const saved = JSON.parse(localStorage.getItem('pop-mobile-resolution-v1:' + build.sha256));
       if ([saved?.width, saved?.height].every(n => Number.isInteger(n) && n >= 32 && n <= 1024)) return saved;
     } catch { /* Missing, corrupt or disabled browser storage. */ }
-    return chooseEmulatorResolution(build.resolution);
+    // Swap the catalogue default, not an already logical manual canvas size.
+    return chooseEmulatorResolution(build.resolution, build.rotate === true && build.swapResolution === true);
   }
 
   const jarLibrary = window.PoPJarLibrary;

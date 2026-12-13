@@ -94,7 +94,7 @@
    "year": "2010",
    "description": "The Forgotten Sands across phones, languages and devices.",
    "count": 160,
-   "groups": 56,
+   "groups": 55,
    "resolutions": 19,
    "languages": 6,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 92,
+  "groups": 91,
   "games": 9,
   "resolutions": 58,
   "languages": 11,
@@ -2305,50 +2305,30 @@
    "buildIds": [
     "b2008910159694fafb649957ae36ed6182c095639ec1b8dcb5418b480161b590",
     "f32d235eb7255630ea1b747dd98a274e8ec71ccc1b1f1e772181751f22578053",
-    "08958b78132199e2a234e5fd395c011f77d55411e40e2ef9c07e8736a7d57fb7"
+    "08958b78132199e2a234e5fd395c011f77d55411e40e2ef9c07e8736a7d57fb7",
+    "259aaa837a2b19cda5bf1b9b0a7ab1c1af2123196bd0d8ddc404255789bb4e32"
    ],
-   "count": 3,
+   "count": 4,
    "resolutions": [
     "208x208",
     "240x304",
-    "240x320"
+    "240x320",
+    "400x240"
    ],
    "languages": [
     "English"
    ],
    "devices": [
     "LG KE970",
-    "Nokia X2-00"
-   ],
-   "vendors": [
-    "Gameloft SA"
-   ],
-   "notes": []
-  },
-  {
-   "id": "TFS-G005",
-   "game": "tfs",
-   "collection": "TFS",
-   "title": "Prince of Persia: The Forgotten Sands",
-   "unclassified": false,
-   "buildIds": [
-    "259aaa837a2b19cda5bf1b9b0a7ab1c1af2123196bd0d8ddc404255789bb4e32"
-   ],
-   "count": 1,
-   "resolutions": [
-    "240x400"
-   ],
-   "languages": [
-    "English"
-   ],
-   "devices": [
+    "Nokia X2-00",
     "Nokia Asha 305, 308, 311"
    ],
    "vendors": [
+    "Gameloft SA",
     "Gameloft SA by dedomil.net"
    ],
    "notes": [
-    "Rotate: on"
+    "Rotate"
    ]
   },
   {
@@ -2373,7 +2353,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G007",
@@ -2397,7 +2379,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G008",
@@ -2493,7 +2477,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G012",
@@ -2515,7 +2501,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G013",
@@ -2539,7 +2527,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G014",
@@ -2625,7 +2615,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G018",
@@ -2678,7 +2670,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G020",
@@ -2761,7 +2755,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G024",
@@ -2785,7 +2781,9 @@
    "vendors": [
     "Gameloft SA"
    ],
-   "notes": []
+   "notes": [
+    "Rotate"
+   ]
   },
   {
    "id": "TFS-G025",
@@ -45151,14 +45149,14 @@
    "campaignClassification": "TFS-G001-7"
   },
   {
-   "group": "TFS-G005",
+   "group": "TFS-G001",
    "name": "Prince of Persia The Forgotten Sands",
    "displayTitle": "Prince of Persia: The Forgotten Sands",
    "version": "1.0.0",
    "vendor": "Gameloft SA by dedomil.net",
    "cldc": "1.0",
    "midp": "2.0",
-   "resolution": "240x400",
+   "resolution": "400x240",
    "language": "English",
    "aboutName": "Prince of Persia The Forgotten Sands",
    "aboutVersion": "v1.0.0",
@@ -45168,7 +45166,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA by dedomil.net) (1.0.0) (CLDC-1.0, MIDP-2.0) (960BFD62).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA by dedomil.net) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPP10) (259aaa837a2b19cda5bf1b9b0a7ab1c1af2123196bd0d8ddc404255789bb4e32).jar",
    "device": "Nokia Asha 305, 308, 311",
    "notesGeneral": "",
-   "notesGameplay": "Rotate: on",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "960BFD62",
    "sha1": "0397ebcab4852223c54e6d6b4941ec00edc0b892",
@@ -45198,8 +45196,8 @@
    "unplayable": false,
    "fpsLimit": null,
    "rotate": true,
-   "mainGameplayGroup": "TFS-G005",
-   "campaignClassification": "TFS-G005-7"
+   "mainGameplayGroup": "TFS-G001",
+   "campaignClassification": "TFS-G001-7"
   },
   {
    "group": "TFS-G006",
@@ -45219,7 +45217,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.1, MIDP-2.0) (A1802EEC).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.1, MIDP-2.0) (GloftPP10) (7a6ee184ee669681fec01aa4ece3b9d92d9e0475994be61ca7c59282ee7b1fb1).jar",
    "device": "SonyEricsson Aino",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "A1802EEC",
    "sha1": "10b3d67a3d32f81f7ebe3040faded4630e3e7c3a",
@@ -45248,6 +45246,7 @@
    "phoneType": "SonyEricsson",
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G006",
    "campaignClassification": "TFS-G006-7"
   },
@@ -45269,7 +45268,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (1FFD6501).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPP10) (c6fb218286484bd58acee5ae22625e05793e1a517770c5d9d0fc845b07b70d78).jar",
    "device": "Samsung GT-S5380K, S5380",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "1FFD6501",
    "sha1": "d85c20738e260105d963d64fcb55649d51bcb6b4",
@@ -45298,6 +45297,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G007",
    "campaignClassification": "TFS-G007-7"
   },
@@ -45469,7 +45469,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (6D2895DC).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (GloftPP10) (8bc595506a2de973e7d637bc3ecbe1e0c5705ba9f879f693e410ebdf2fe448ce).jar",
    "device": "Nokia X3-02",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "6D2895DC",
    "sha1": "b24e9839429556bd53eaeae06c770602bd98645a",
@@ -45498,6 +45498,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G011",
    "campaignClassification": "TFS-G011-7"
   },
@@ -45519,7 +45520,7 @@
    "archivePaths": "Prince of Persia Die Vergessene zeit Demo/Prince of Persia Die Vergessene zeit Demo (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPP10) (95255e6c62dfea087f812aaf3c9673b80b22e35a3e16413c67e54b57030a2e4b).jar",
    "device": "",
    "notesGeneral": "Demo",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "311F742D",
    "sha1": "be460c7bff9fe4eb7f1a04cf0c32948cc3b49f96",
@@ -45547,6 +45548,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G012",
    "campaignClassification": "TFS-G012-7"
   },
@@ -45568,7 +45570,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (780EEE60).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.3) (CLDC-1.0, MIDP-2.0) (GloftPP10) (693acbb3dc9de15bb75c5adc78d284c2d931b8f3e244fbd737633a72069e08e6).jar",
    "device": "Nokia Asha 503, 500DS",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "780EEE60",
    "sha1": "78e107f7e5c50c2eccef3558317f9c5d84095d1a",
@@ -45597,6 +45599,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G013",
    "campaignClassification": "TFS-G013-7"
   },
@@ -46161,7 +46164,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (6f07d34288d3b23821f07c40569a0ef29fefe1142a8cd380391907ade2557b5f).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "68B3BBD2",
    "sha1": "3df3388a1b5f3025cb65b2a29de8d87b9d75f6dc",
@@ -46189,6 +46192,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46210,7 +46214,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (7aca7297592d65b0a2ad5d57fd1b73529c1d88bd1ba304c1549b601941f576c8).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "FCFEDBB5",
    "sha1": "df1ef150c4e992f7561d099d917c9d6db7486e41",
@@ -46238,6 +46242,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46259,7 +46264,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (9130172c89fd151acb03e537892ae320760846ee38f26eefcf21343419abb9df).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "8E6E5335",
    "sha1": "79f900d4d59e1bd0d8d9ad9c90bf154d3b69f3c0",
@@ -46287,6 +46292,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46308,7 +46314,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (a04165fe5b9fe6826fea8689aaaaa2b025ee1d184c6d3d9d8668cd75865aae52).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "00875C11",
    "sha1": "a9ffa1355e43c70d125a2b28b909053d9d34032b",
@@ -46336,6 +46342,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46357,7 +46364,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (d90206785146fb99b65eacef5e83665f439d2c1bc20fadf00b270aaa15c57f26).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "D8BEC8B7",
    "sha1": "fedbe7b5b1ad821965bc4dc718e06d29f8b5dbff",
@@ -46385,6 +46392,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46406,7 +46414,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (0BC47EA3).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (cc0646e4da6ea66e124835688ea5dda202bcef237f48c41241d94a396a9df3ef).jar",
    "device": "Samsung GT-S5230, M8800",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "0BC47EA3",
    "sha1": "140bf719480e7c18a36de6d2c359de439077212c",
@@ -46435,6 +46443,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46446,7 +46455,7 @@
    "vendor": "Gameloft SA",
    "cldc": "1.1",
    "midp": "2.0",
-   "resolution": "",
+   "resolution": "240x400",
    "language": "English",
    "aboutName": "Prince of Persia The Forgotten Sands",
    "aboutVersion": "v1.0.4",
@@ -46456,7 +46465,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.4) (CLDC-1.1, MIDP-2.0) (GloftPP10) (845c6dfe886f708b3f22bc852f965f9f28cc5fdbe8b83de2952c7ffedf942623).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "DFD6207E",
    "sha1": "6fe331213cdaee5c0a906c8405c6373ba916939c",
@@ -46484,6 +46493,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G016",
    "campaignClassification": "TFS-G016-7"
   },
@@ -46605,7 +46615,7 @@
    "archivePaths": "Prince of Persia Le Sabbie Dimenticate/Prince of Persia Le Sabbie Dimenticate (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (GloftPP10) (276222867351a0c003cf0edd4fdf6d7198a90c307d09a8cc03ff0b01a7f5a4f0).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "D5027340",
    "sha1": "ad2a929f617627083185d1d4ccecadad636b06b7",
@@ -46633,6 +46643,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G019",
    "campaignClassification": "TFS-G019-7"
   },
@@ -46654,7 +46665,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (GloftPP10) (a22696237c514f78255db90338bb0b252be71f03e52392c13a3574ceed733cb3).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "BE9DEF49",
    "sha1": "8bd29abe69c124d246e23eef171e457453e6e891",
@@ -46682,6 +46693,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G019",
    "campaignClassification": "TFS-G019-7"
   },
@@ -46703,7 +46715,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (5E34FF91).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (GloftPP10) (ee92e6a1f82bf2af7fb712466f666f6356a06ba53cc46c14c857fcaa07c6ea18).jar",
    "device": "Samsung GT-S8000",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "5E34FF91",
    "sha1": "ade89c205effa3b7c7e5c011dd60868356640359",
@@ -46732,6 +46744,7 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G019",
    "campaignClassification": "TFS-G019-7"
   },
@@ -47345,7 +47358,7 @@
    "archivePaths": "PrinceOfPersiaForgottenSands/PrinceOfPersiaForgottenSands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (CCC42B0C).jar PrinceOfPersiaForgottenSands/PrinceOfPersiaForgottenSands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (GloftPP10) (2e2f56c148c4748f7d9ea394e2b4685f279fb20e48f330ba28136cb3e76b50f1).jar",
    "device": "LG GS290",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "CCC42B0C",
    "sha1": "0d6239b0f244ae5b9a84d799be52bfaefff4b073",
@@ -47374,6 +47387,7 @@
    "phoneType": "LG",
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G023",
    "campaignClassification": "TFS-G023-7"
   },
@@ -47395,7 +47409,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (F8D3D9CF).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.5) (CLDC-1.1, MIDP-2.0) (GloftPP10) (1e3abf822a9cffe66f00b99eccd45feeb0807807ee01def16317b6544abdd696).jar",
    "device": "LG KP500",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate",
    "notesGameplay2": "",
    "crc32": "F8D3D9CF",
    "sha1": "9dc7694efd052d2bc803b2ca4f39af6e7ecc2eff",
@@ -47424,6 +47438,7 @@
    "phoneType": "LG",
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G024",
    "campaignClassification": "TFS-G024-7"
   },

@@ -46,11 +46,19 @@ class FamilyTests(unittest.TestCase):
             self.assertFalse(importer.classify_yield_as_sleep(notes))
 
     def test_rotate_classifier(self):
-        for notes in (['Rotate: on', '', ''], ['', 'rotate : ON', ''],
-                      ['', '', 'Limit FPS to 15; Rotate: on'], ['Other note\nRotate: on']):
+        for notes in (['rotate', '', ''], ['', ' ROTATE ', ''],
+                      ['', '', 'Limit FPS to 15; rotate'], ['Other note\nrotate'],
+                      ['Rotate: on'], ['rotate : ON']):
             self.assertTrue(importer.classify_rotate(notes))
-        for notes in ([''], ['Rotate: off'], ['Try Rotate: on'], ['Rotate: on does not help']):
+            self.assertFalse(importer.classify_swap_resolution(notes))
+        for notes in (['rotate & swap', '', ''], ['', ' ROTATE & SWAP ', ''],
+                      ['', '', 'Limit FPS to 15; rotate & swap'], ['Other note\nrotate & swap']):
+            self.assertTrue(importer.classify_rotate(notes))
+            self.assertTrue(importer.classify_swap_resolution(notes))
+        for notes in ([''], ['Rotate: off'], ['Try rotate'], ['Do not rotate & swap'],
+                      ['Rotate: on does not help'], ['rotate & swap does not help']):
             self.assertFalse(importer.classify_rotate(notes))
+            self.assertFalse(importer.classify_swap_resolution(notes))
 
     @unittest.skipIf(Workbook is None, 'openpyxl not installed')
     def test_workbook_to_families_with_individual_flags(self):
@@ -72,15 +80,15 @@ class FamilyTests(unittest.TestCase):
         ws = wb['Harem Adventures']
         for i, (group, notes) in enumerate([
             ('HA-G01-a', ['', '', '']),
-            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls; Phone type: Siemens; Sleep on thread yield; Rotate: on']),
+            ('HA-G01-b', ['', 'Limit FPS to 15', 'Queue repaint calls; Phone type: Siemens; Sleep on thread yield; rotate']),
             ('HA-G02', ['', 'Unplayable, text broken; Sleep on thread yield', '']),
-            ('HA-G03', ['Limit FPS to 30; Sleep on thread yield', '', '']),
+            ('HA-G03', ['Limit FPS to 30; Sleep on thread yield; rotate & swap', '', '']),
         ], 1):
             record = [''] * 24
             record[0] = group
             record[1] = 'Prince of Persia'
             record[3:5] = ['1.0', 'Gameloft']
-            record[7:9] = ['128x128', 'English']
+            record[7:9] = ['400x240' if i == 4 else '128x128', 'English']
             record[16] = ['Siemens S55', 'Nokia Series 60', 'LG U880', 'Sony Ericsson T610'][i-1]
             record[17:20] = notes
             record[20] = 89208.0
@@ -100,7 +108,9 @@ class FamilyTests(unittest.TestCase):
             self.assertEqual([b['fpsLimit'] for b in result['builds']], [None,15,None,30])
             self.assertEqual([b.get('queuedPaint', False) for b in result['builds']], [False,True,False,False])
             self.assertEqual([b.get('yieldAsSleep', False) for b in result['builds']], [False,True,True,True])
-            self.assertEqual([b.get('rotate', False) for b in result['builds']], [False,True,False,False])
+            self.assertEqual([b.get('rotate', False) for b in result['builds']], [False,True,False,True])
+            self.assertEqual([b.get('swapResolution', False) for b in result['builds']], [False,False,False,True])
+            self.assertEqual(result['builds'][3]['resolution'], '400x240')
             self.assertEqual([b['unplayable'] for b in result['builds']], [False,False,True,False])
             self.assertEqual(json.loads(output.read_text())['families'][0]['count'], 2)
 
