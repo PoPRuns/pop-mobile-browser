@@ -77,7 +77,7 @@
     const currentGameTitle = data.game.ungrouped ? 'Others' : data.game.title;
     document.title = `PoP Mobile · ${currentGameTitle}`;
     $('game-title').textContent = currentGameTitle;
-    $('result-dataset').textContent = ({'sot': 'SANDS OF TIME', 'ww': 'WARRIOR WITHIN', 't2t': 'THE TWO THRONES', '2008': 'PRINCE OF PERSIA (2008)'})[data.game.id] || data.game.sheet.toUpperCase();
+    $('result-dataset').textContent = currentGameTitle;
     state.buildMap = new Map(data.builds.map(b => [b.id, b]));
     state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     if (data.relatedFiles.length) {
@@ -395,7 +395,7 @@
       if (hasFamilies) {
         $('families').hidden = true;
       }
-      $('result-count').textContent = `SHOWING ${shown.length} BUILDS`;
+      $('result-count').textContent = `Showing ${shown.length} builds`;
       $('empty-state').hidden = shown.length !== 0;
     }
   }
@@ -412,7 +412,7 @@
     // never a filename or the game title.
     const isDemo = [b.notesGeneral, b.notesGameplay, b.notesGameplay2]
       .some(note => /\bdemo\b/i.test(String(note || '')));
-    return `<article class="jar-row"><div class="jar-summary"><div class="jar-core"><div class="jar-eyebrow">${escape(b.unclassified ? (b.otherType || 'Other') : b.group)} <span aria-hidden="true">/</span> ${escape(b.resolution||'Screen unknown')} <span aria-hidden="true">/</span> ${escape(b.language || 'Unknown language')}</div><h3 class="jar-title">${escape(b.name || 'Untitled MIDlet')}${b.unplayable ? ' <span class="unplayable-badge">Unplayable</span>' : ''}${isDemo ? ' <span class="demo-badge">Demo</span>' : ''}</h3><div class="jar-sub">${escape(b.vendor||'Unknown vendor')} · v${escape(b.version||'?')} · ${fmtBytes(b.size)}</div><div class="jar-sha"><span>SHA-256</span><code tabindex="0" aria-label="SHA-256 checksum: ${escape(b.sha256)}">${escape(b.sha256)}</code></div></div><div class="jar-actions"><button type="button" data-action="details" data-build="${escape(b.id)}" aria-expanded="${expanded}" aria-controls="${escape(detailsId)}">${expanded ? 'Hide details' : 'Details'}</button><button type="button" data-action="play" data-build="${escape(b.id)}" class="jar-go" ${available?'':'disabled title="No matching local JAR"'}>Play</button></div></div><div class="inline-build-details" id="${escape(detailsId)}" ${expanded ? '' : 'hidden'}>${expanded ? renderBuildDetails(b) : ''}</div></article>`;
+    return `<article class="jar-row"><div class="jar-summary"><div class="jar-core"><div class="jar-eyebrow">${b.unclassified ? escape(b.otherType || 'Other') : `<span class="jar-group-id">${escape(b.group)}</span>`} <span aria-hidden="true">/</span> ${escape(b.resolution||'Screen unknown')} <span aria-hidden="true">/</span> ${escape(b.language || 'Unknown language')}</div><h3 class="jar-title">${escape(b.name || 'Untitled MIDlet')}${b.unplayable ? ' <span class="unplayable-badge">Unplayable</span>' : ''}${isDemo ? ' <span class="demo-badge">Demo</span>' : ''}</h3><div class="jar-sub">${escape(b.vendor||'Unknown vendor')} · v${escape(b.version||'?')} · ${fmtBytes(b.size)}</div><div class="jar-sha"><span>SHA-256</span><code tabindex="0" aria-label="SHA-256 checksum: ${escape(b.sha256)}">${escape(b.sha256)}</code></div></div><div class="jar-actions"><button type="button" data-action="details" data-build="${escape(b.id)}" aria-expanded="${expanded}" aria-controls="${escape(detailsId)}">${expanded ? 'Hide details' : 'Details'}</button><button type="button" data-action="play" data-build="${escape(b.id)}" class="jar-go" ${available?'':'disabled title="No matching local JAR"'}>Play</button></div></div><div class="inline-build-details" id="${escape(detailsId)}" ${expanded ? '' : 'hidden'}>${expanded ? renderBuildDetails(b) : ''}</div></article>`;
   }
   function handleResultAction(e) {
     const button = e.target.closest('button[data-action]'); if (!button) return;
@@ -491,7 +491,7 @@
       fields.push(['Campaign length', campaignDetailsLabel(b)],
         ['Campaign variant', b.campaignVariant]);
     }
-    return `<div class="meta-grid">${fields.map(([k,v]) => `<div class="meta-field"><span>${escape(k.toUpperCase())}</span><strong>${escape(v || 'Not recorded')}</strong></div>`).join('')}</div>
+    return `<div class="meta-grid">${fields.map(([k,v]) => `<div class="meta-field"><span>${escape(k)}</span><strong>${escape(v || 'Not recorded')}</strong></div>`).join('')}</div>
       <div class="hash-fields">${[['CRC32',b.crc32],['SHA-1',b.sha1],['SHA-256',b.sha256]].map(([k,v]) => `<div class="hash-row"><span class="hash-label">${k}</span><code tabindex="0" aria-label="${k} checksum: ${escape(v || 'Not recorded')}">${escape(v || 'Not recorded')}</code>${v ? `<button type="button" data-action="copy" data-copy="${escape(v)}" aria-label="Copy ${k}">Copy</button>` : ''}</div>`).join('')}</div>`;
   }
   async function copyText(text) {
@@ -782,7 +782,7 @@
       jarLibrary.ensureWorker().catch(error => console.warn('Browser JAR cache not ready:', error));
       checkEmulator();
     } catch (error) {
-      $('result-count').textContent='COULD NOT LOAD CATALOGUE';
+      $('result-count').textContent='Could not load catalogue';
       $('results').innerHTML=`<p style="color:#dfb587">${escape(error.message)}. Start the local server with <code>python3 server.py</code> rather than opening index.html directly.</p>`;
     }
   }

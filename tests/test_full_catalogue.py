@@ -66,7 +66,7 @@ class FullCatalogueTests(unittest.TestCase):
   home=(ROOT/'index.html').read_text()
   catalogue=(ROOT/'catalogue.html').read_text()
   app=(ROOT/'assets/app.js').read_text()
-  for text in ('<popruns-navbar tagline="Java Mobile Archive">', 'Source code', 'NOT AFFILIATED WITH UBISOFT OR GAMELOFT'):
+  for text in ('<popruns-navbar tagline="Java Mobile Archive">', 'Source code', 'Not affiliated with Ubisoft or Gameloft'):
    self.assertIn(text,home)
    self.assertIn(text,catalogue)
   self.assertIn('id="game-title"',catalogue)

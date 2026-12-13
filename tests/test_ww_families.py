@@ -83,7 +83,6 @@ class WarriorWithinFamilyTests(unittest.TestCase):
             self.assertGreater((ROOT / 'assets/previews' / f'{fid.lower()}.png').stat().st_size, 1000)
         self.assertIn('families.length === 2', js)
         self.assertIn('body.two-family-overview-mode .family-grid', css)
-        self.assertIn("'ww': 'WARRIOR WITHIN'", js)
         self.assertIn("'HA-G03': 'Alternate Edition'", js)
         self.assertIn("'SoT-G01': 'Standard Edition'", js)
 

@@ -41,10 +41,10 @@ const renderBuildDetails = vm.runInNewContext(source.slice(detailsStart, details
   escape:v=>String(v ?? ''), fmtBytes:n=>n+' B', campaignDetailsLabel:()=> '14 levels'
 });
 const details = renderBuildDetails({...base,campaignLevels:14,campaignVariant:'CL-01'});
-assert.match(details,/CAMPAIGN LENGTH/);
-assert.match(details,/CAMPAIGN VARIANT/);
+assert.match(details,/Campaign length/);
+assert.match(details,/Campaign variant/);
 for (const text of ['Extraction incomplete', 'CAMPAIGN STATUS', 'VERIFICATION', 'CONTENT COMPARISON', 'STORED MAPS', 'LOADER ENTRIES'])
-  assert.ok(!details.includes(text), text);
+  assert.ok(!details.toLowerCase().includes(text.toLowerCase()), text);
 const identify = fs.readFileSync('assets/identify.js', 'utf8');
 assert.ok(!identify.includes("panel.append(el('p', b.campaignStatus"), 'Identifier should hide raw status warnings');
 assert.ok(identify.includes("b.campaignStatus && !['No known issue', 'Unknown'].includes(b.campaignStatus)"),

@@ -25,7 +25,7 @@ function expectedCount(game) {
     // The family overview deliberately has no build-count heading.
     return '';
   }
-  return `SHOWING ${visible.length} BUILDS`;
+  return `Showing ${visible.length} builds`;
 }
 async function run(url, response = {ok:true, json:async()=>data}) {
   const nodes = new Map();
@@ -113,10 +113,10 @@ async function run(url, response = {ok:true, json:async()=>data}) {
       (data.families || []).some(f => f.game === 'ha'));
     assert.deepEqual(defaultGame.redirects,[]);
     const failure = await run(root+'catalogue.html?game=unknown',{ok:false,status:503});
-    assert.equal(failure.count,'COULD NOT LOAD CATALOGUE');
+    assert.equal(failure.count,'Could not load catalogue');
     assert.deepEqual(failure.redirects,[]);
     const invalid = await run(root+'catalogue.html?game=unknown',{ok:true,json:async()=>({})});
-    assert.equal(invalid.count,'COULD NOT LOAD CATALOGUE');
+    assert.equal(invalid.count,'Could not load catalogue');
     assert.deepEqual(invalid.redirects,[]);
   }
 })().catch(error=>{console.error(error);process.exitCode=1;});

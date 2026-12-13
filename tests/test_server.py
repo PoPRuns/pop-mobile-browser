@@ -42,7 +42,7 @@ class LocalServerTests(unittest.TestCase):
             self.assertIn('>Source code</span></a>', html)
             self.assertIn('Prince of Persia · Java Mobile Game Archive', html)
             self.assertIn('href="https://github.com/PoPRuns/pop-mobile-browser" target="_blank"', html)
-            self.assertIn('NOT AFFILIATED WITH UBISOFT OR GAMELOFT', html)
+            self.assertIn('Not affiliated with Ubisoft or Gameloft', html)
             self.assertNotIn('Many kingdoms', html)
             self.assertNotIn('id="approach"', html)
         with urllib.request.urlopen(self.url + '/data/catalogue.json') as r:

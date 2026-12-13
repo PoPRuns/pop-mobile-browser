@@ -43,7 +43,8 @@ class SharedShellTests(unittest.TestCase):
         self.assertNotIn('class="archive-link"', heading)
         toolbar = html.split('<div class="results-toolbar">', 1)[1].split('<div id="families"', 1)[0]
         self.assertLess(toolbar.index('id="family-back"'), toolbar.index('id="result-count"'))
-        self.assertIn('>TEXT SEARCH</label>', html)
+        self.assertIn('>Text search</label>', html)
+        self.assertIn("$('result-dataset').textContent = currentGameTitle;", (ROOT / 'assets/app.js').read_text(encoding='utf-8'))
         for name in ('campaign', 'resolution', 'language', 'content'):
             self.assertIn(f'<select id="filter-{name}"><option value="">Any</option>', html)
 
@@ -53,7 +54,7 @@ class SharedShellTests(unittest.TestCase):
                 html = (ROOT / page).read_text(encoding='utf-8')
                 footer = html.split('<popruns-footer>', 1)[1].split('</popruns-footer>', 1)[0]
                 self.assertIn('slot="extra"', footer)
-                for text in ('NOT AFFILIATED WITH UBISOFT OR GAMELOFT', 'Built with CheerpJ', 'freej2me-web',
+                for text in ('Not affiliated with Ubisoft or Gameloft', 'Built with CheerpJ', 'freej2me-web',
                              'href="THIRD_PARTY_NOTICES.md"', 'issues/new?template=site-bug.md'):
                     self.assertIn(text, footer)
 

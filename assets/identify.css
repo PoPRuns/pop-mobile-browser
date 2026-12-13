@@ -39,10 +39,10 @@
 .identify-unknown-message { margin: 0; line-height: 1.55; }
 .identify-warning { color: #f0c58c; border-left: 2px solid #c39355; padding-left: 12px; margin: 12px 0; line-height: 1.55; }
 .identify-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; margin: 18px 0; }
-.identify-grid dt { color: var(--mute, #a4b5c5); font: 11px/1.5 var(--mono, monospace); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 5px; }
+.identify-grid dt { color: var(--mute, #a4b5c5); font: 500 12px/1.5 var(--sans, sans-serif); margin: 0 0 5px; }
 .identify-grid dd { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
 .identify-grid .wide { grid-column: 1/-1; }
-.identify-grid code { font-size: 13px; }
+.identify-grid code { font: 13px/1.5 var(--mono, monospace); }
 .identify-grid .identify-crc32 code { font-size: 1em; }
 .identify-actions { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin-top: 17px; }
 .identify-copy-text { width: 100%; min-height: 100px; padding: 10px; margin-top: 10px; border: 1px solid var(--line, #887b59); background: var(--bg, #080f17); color: var(--ink, #e7eef5); font: 13px/1.5 var(--mono, monospace); resize: vertical; }

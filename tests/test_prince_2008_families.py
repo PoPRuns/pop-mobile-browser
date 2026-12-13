@@ -133,7 +133,6 @@ class Prince2008FamiliesTests(unittest.TestCase):
             self.assertIn(f"'{fid}': 'assets/previews/{file}'", js)
         self.assertIn("'Classic-G04': 'Alternate Edition'", js)
         self.assertIn("'T2T-G03': 'Alternate Edition'", js)
-        self.assertIn("'2008': 'PRINCE OF PERSIA (2008)'", js)
         self.assertIn('family-overview-mode', js)
         self.assertIn("$('family-back').addEventListener('click'", js)
 

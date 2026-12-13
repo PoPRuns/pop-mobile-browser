@@ -100,7 +100,6 @@ class TwoThronesFamilyTests(unittest.TestCase):
         ]:
             self.assertIn(f"'{fid}': '{label}'", js)
             self.assertIn(f"'{fid}': 'assets/previews/{fid.lower()}.png'", js)
-        self.assertIn("'t2t': 'THE TWO THRONES'", js)
         self.assertIn('const hasFamilies = families.length > 0;', js)
         self.assertIn('family-overview-mode', js)
         self.assertIn("$('family-back').addEventListener('click'", js)

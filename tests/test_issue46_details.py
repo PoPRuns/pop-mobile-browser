@@ -29,13 +29,13 @@ const build = {id: 'test', group: 'HA-G02-7', resolution: '128x128', language: '
   campaignEvidence: 'PRIVATE AUDIT EVIDENCE', campaignRuntimeResult: 'PRIVATE RUNTIME RESULT',
   crc32: 'F4A8B0A3', sha1: 'sha1', sha256: 'sha256'};
 const row = renderJarRow(build);
-assert.ok(row.includes('HA-G02-7 <span aria-hidden="true">/</span> 128x128 <span aria-hidden="true">/</span> German</div>'));
+assert.ok(row.includes('<span class="jar-group-id">HA-G02-7</span> <span aria-hidden="true">/</span> 128x128 <span aria-hidden="true">/</span> German</div>'));
 assert.ok(!row.includes('7-level campaign'));
 assert.ok(!row.includes('Broken level 7'), 'Research status not visible on rows');
 const details = renderBuildDetails(build);
-assert.ok(details.includes('CAMPAIGN LENGTH</span><strong>7 levels</strong>'));
-assert.ok(details.includes('CAMPAIGN VARIANT</span><strong>HA-GRID-04</strong>'));
-for (const label of ['CAMPAIGN STATUS', 'VERIFICATION', 'CONTENT COMPARISON', 'STORED MAPS', 'LOADER ENTRIES', 'LEGACY GROUP']) assert.ok(!details.includes(label), label);
+assert.ok(details.includes('Campaign length</span><strong>7 levels</strong>'));
+assert.ok(details.includes('Campaign variant</span><strong>HA-GRID-04</strong>'));
+for (const label of ['CAMPAIGN STATUS', 'VERIFICATION', 'CONTENT COMPARISON', 'STORED MAPS', 'LOADER ENTRIES', 'LEGACY GROUP']) assert.ok(!details.toLowerCase().includes(label.toLowerCase()), label);
 for (const hash of ['CRC32', 'SHA-1', 'SHA-256']) assert.ok(details.includes(`aria-label="Copy ${hash}"`));
 assert.ok(!details.includes('Campaign evidence'));
 assert.ok(!details.includes('PRIVATE AUDIT EVIDENCE'));

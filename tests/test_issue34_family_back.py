@@ -86,11 +86,11 @@ async function run(gameId) {
     get('filter-unplayable').checked = true;
     get('filter-unplayable').fire('change');
     assert.equal(get('filter-unplayable').checked, hasUnplayable, `${family.id}: hidden toggle must reset`);
-    assert.equal(get('result-count').textContent, `SHOWING ${members.length} BUILDS`);
+    assert.equal(get('result-count').textContent, `Showing ${members.length} builds`);
     get('filter-search').value = 'unmatchable-unplayable-test';
     get('filter-search').fire('input');
     assert.equal(get('filter-unplayable-wrap').hidden, !hasUnplayable, `${family.id}: search must not change toggle visibility`);
-    assert.equal(get('result-count').textContent, 'SHOWING 0 BUILDS');
+    assert.equal(get('result-count').textContent, 'Showing 0 builds');
     const choices = new Set(members.map(campaignValue));
     const hasChoice = choices.size > 1;
     assert.equal(get('filter-campaign-wrap').hidden, !hasChoice, `${family.id}: sidebar visibility`);
@@ -118,15 +118,15 @@ async function run(gameId) {
   get('filter-campaign').value = level;
   get('filter-campaign').fire('change');
   const matching = data.builds.filter(b => b.family === first.id && !b.unplayable && campaignValue(b) === level);
-  assert.equal(get('result-count').textContent, `SHOWING ${matching.length} BUILDS`);
+  assert.equal(get('result-count').textContent, `Showing ${matching.length} builds`);
   get('filter-content').value = contentValue(representative);
   get('filter-content').fire('change');
-  assert.equal(get('result-count').textContent, `SHOWING ${matching.filter(b => contentValue(b) === contentValue(representative)).length} BUILDS`);
+  assert.equal(get('result-count').textContent, `Showing ${matching.filter(b => contentValue(b) === contentValue(representative)).length} builds`);
 
   // Reproduce #34: a search inside the selected edition yields no builds.
   get('filter-search').value = 'unmatchable-issue34-string';
   get('filter-search').fire('input');
-  assert.equal(get('result-count').textContent, 'SHOWING 0 BUILDS');
+  assert.equal(get('result-count').textContent, 'Showing 0 builds');
   assert.equal(get('filter-campaign-wrap').hidden, false, 'search must not hide campaign controls');
   assert.equal(get('filter-campaign').value, level, 'search must preserve campaign selection');
   assert.equal(get('empty-state').hidden, false);
@@ -161,7 +161,7 @@ async function run(gameId) {
   // Opening the same edition again must show all playable JARs.
   get('families').fire('click', {target: {closest() {return {dataset: {family: first.id}};}}});
   const playable = data.builds.filter(b => b.game === gameId && b.family === first.id && !b.unplayable);
-  assert.equal(get('result-count').textContent, `SHOWING ${playable.length} BUILDS`);
+  assert.equal(get('result-count').textContent, `Showing ${playable.length} builds`);
   assert.equal(get('empty-state').hidden, playable.length !== 0);
 }
 (async () => {

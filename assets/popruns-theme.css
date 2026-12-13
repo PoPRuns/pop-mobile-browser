@@ -56,11 +56,11 @@ body {
     padding-top: 14px;
     border-top: 1px solid var(--gold-border);
     font-size: 12px;
-    letter-spacing: 0.06em;
+    font-family: inherit;
     line-height: 1.5;
     text-align: center;
 }
-.footer-extra .footer-disclaimer { color: var(--text-dim); }
+.footer-extra .footer-disclaimer { font: inherit; letter-spacing: normal; text-transform: none; color: var(--text-dim); }
 .footer-extra .footer-credits { justify-content: center; text-align: center; margin-top: 0; color: var(--text-muted); }
 .footer-extra .footer-credits a { color: var(--gold); text-decoration: none; }
 .footer-extra .footer-credits a:hover,
@@ -233,7 +233,7 @@ body {
 .jar-sub { color: var(--text-muted); }
 .jar-sha { color: var(--text-muted); }
 .jar-sha span { color: var(--gold); }
-.jar-sha code { color: var(--text-main); }
+.jar-sha code { color: var(--text-muted); }
 .jar-actions .jar-go { border-color: var(--gold-border-bright); }
 .jar-actions .jar-go:hover { background: var(--gold-bg-hover); }
 .meta-field span, .inline-build-details .hash-label { color: var(--text-muted); }
