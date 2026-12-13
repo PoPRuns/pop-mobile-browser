@@ -657,10 +657,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000..0cb4bfd
+index 0000000..cbf1da5
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,375 @@
+@@ -0,0 +1,427 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -671,6 +671,7 @@ index 0000000..0cb4bfd
 +import org.objectweb.asm.MethodAdapter;
 +import org.objectweb.asm.Label;
 +import org.objectweb.asm.Opcodes;
++import org.objectweb.asm.tree.*;
 +
 +/** Verified T2T and Classic scheduling and audio compatibility changes. */
 +final class T2TSchedulingCompat implements Opcodes {
@@ -708,6 +709,9 @@ index 0000000..0cb4bfd
 +        }
 +        if ("f".equals(owner) && "2dcdfb486aab310a6b3827cad6b2f737fe8af484026478d03188ba07a9232578".equals(hex.toString()))
 +            return wrapClassicVolume(downstream);
++        // #89: the optional audio index is always invalid
++        if ("f".equals(owner) && "7f6cb2beeceddfcf2974a6538c47f9e0bb6a3e03456fca09dd8e37969935bba9".equals(hex.toString()))
++            return wrap2008Audio(downstream);
 +        // 2-in-1 Pack: move idle sleep outside queue monitor.
 +        if ("p".equals(owner) && "5a7e9a1e1aa89621f9bc986e317c5783575aca17fd49742d3471fae2ea6c0384".equals(hex.toString()))
 +            return wrapPackAudioLock(downstream, owner);
@@ -1034,6 +1038,54 @@ index 0000000..0cb4bfd
 +                System.out.println("[POP-COMPAT] Applied 2-in-1 Pack 7B67FCB6 audio queue locking fix");
 +            }
 +        };
++    }
++    // Preserve all resource loading; skip the optional block that always throws on a JVM
++    private static ClassVisitor wrap2008Audio(ClassVisitor downstream) {
++        return new ClassAdapter(downstream) {
++            private int patched;
++
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                final MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (!"z".equals(name) || !"()V".equals(desc)) return target;
++                return new MethodNode(access, name, desc, signature, exceptions) {
++                    public void visitEnd() {
++                        trimOptionalAudio(this);
++                        accept(target);
++                        patched++;
++                    }
++                };
++            }
++
++            public void visitEnd() {
++                if (patched != 1) throw new IllegalStateException("Unexpected 2008 audio method count");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied 2008 DC54AE4E optional audio index fix");
++            }
++        };
++    }
++
++    static void trimOptionalAudio(MethodNode method) {
++        if (method.tryCatchBlocks.size() != 2)
++            throw new IllegalStateException("Unexpected 2008 audio exception table");
++        TryCatchBlockNode optional = (TryCatchBlockNode) method.tryCatchBlocks.get(1);
++        AbstractInsnNode first = optional.start.getNext();
++        while (first != null && first.getOpcode() < 0) first = first.getNext();
++        if (!(first instanceof FieldInsnNode) || first.getOpcode() != GETSTATIC
++                || !"f".equals(((FieldInsnNode) first).owner)
++                || !"bU".equals(((FieldInsnNode) first).name)
++                || !"[[B".equals(((FieldInsnNode) first).desc)
++                || first.getNext().getOpcode() != ICONST_M1
++                || first.getNext().getNext().getOpcode() != AALOAD
++                || !"java/lang/Exception".equals(optional.type))
++            throw new IllegalStateException("Unexpected 2008 optional audio access");
++        method.tryCatchBlocks.remove(optional);
++        for (AbstractInsnNode insn = optional.start.getNext(); insn != null;) {
++            AbstractInsnNode next = insn.getNext();
++            method.instructions.remove(insn);
++            insn = next;
++        }
++        method.instructions.add(new InsnNode(RETURN));
 +    }
 +}
 diff --git a/src/org/recompile/mobile/T2TSoftkeyCompat.java b/src/org/recompile/mobile/T2TSoftkeyCompat.java

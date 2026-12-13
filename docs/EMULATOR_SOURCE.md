@@ -52,6 +52,8 @@ The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fir
 | [#73](https://github.com/PoPRuns/pop-mobile-browser/issues/73) | Classic | Restore the standard key callbacks and repaint owner in the verified JAM-adapted `b.class` of CRC32 `01A83997` |
 | 2-in-1 Pack `7B67FCB6` | Classic + T2T | Move the idle 100 ms sleep outside the verified `p.run()` audio queue monitor |
 
+**PoP 2008 #89 (`DC54AE4E`):** The fingerprinted `f.z()` method completes resource loading, then accesses `bU[-1]` in an optional audio block. A conforming JVM catches the resulting exception and returns; the CheerpJ trace unexpectedly proceeds past the negative access and freezes. The compatibility transformer removes only that optional block, preserving all resource extraction and cleanup. The traced workaround passed Firefox gameplay; the final class-load integration is pending local confirmation. No original game JAR is changed.
+
 ### Superseded game-specific workarounds
 
 The following builds now use catalogue compatibility settings instead of targeted, game-specific changes:
@@ -94,7 +96,7 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `3caec9f1fd365c2e466dbe54881c1b0ad0dd96787e86b1a5db3cc8b0d2490140` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `d6f949a8ea655917c3258676852eb3035c6a5aa29e706136a7bb55cbbbc7a91e` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
