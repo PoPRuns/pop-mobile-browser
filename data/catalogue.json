@@ -34,7 +34,7 @@
    "year": "2004",
    "description": "Warrior Within releases across Java-enabled phones.",
    "count": 93,
-   "groups": 5,
+   "groups": 4,
    "resolutions": 17,
    "languages": 4,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 95,
+  "groups": 94,
   "games": 9,
   "resolutions": 58,
   "languages": 11,
@@ -597,6 +597,7 @@
     "ce6cdb3a9fb1aedbb8f6f3a1e106536d6964e432a9c26ca05d9c86eaaf716249",
     "1acf85cdff7e7400669cb278b97a7554c32fb6ac8c57ea5bbfc9d0c1b0d4343a",
     "f559393889f0f8306531b9004a1e572d758f17a534dd4fc8ffcce601dcb32f8a",
+    "b2ab6417f2563d1af577ca6f856ea3096263029d095a09284b6ae6ff18fa9d38",
     "d94375f896e75032806ac9999a6367fa2e80bc49d78d1509f2e293397812943b",
     "1745a7bfc1bd9a48ee2697c83c1d1522bd98bf5be666a50bb33b3e8c6473ede7",
     "3eb4bc0b81089ca6e5d0e99b823b9a72047f37ed6b086d612cd7272a5e540e93",
@@ -645,7 +646,7 @@
     "ceca14b5bd22b6426d64f72bfa0bacdbe255bf6a80df8b96d9d1c3ca031dd813",
     "6896f307a4964d2904a4da3e875ec2ba4f45f777b81259a513150a89d5de6926"
    ],
-   "count": 63,
+   "count": 64,
    "resolutions": [
     "240x300",
     "128x160",
@@ -735,28 +736,6 @@
    "notes": [
     "Sleep on thread yield"
    ]
-  },
-  {
-   "id": "WW-G01-unknown",
-   "game": "warrior-within",
-   "collection": "WW",
-   "title": "Prince of Persia: Warrior Within",
-   "unclassified": false,
-   "buildIds": [
-    "b2ab6417f2563d1af577ca6f856ea3096263029d095a09284b6ae6ff18fa9d38"
-   ],
-   "count": 1,
-   "resolutions": [
-    "132x176"
-   ],
-   "languages": [
-    "English"
-   ],
-   "devices": [],
-   "vendors": [
-    "Gameloft SA"
-   ],
-   "notes": []
   },
   {
    "id": "WW-G02-7",
@@ -12873,7 +12852,7 @@
    "campaignClassification": "WW-G01-10"
   },
   {
-   "group": "WW-G01-unknown",
+   "group": "WW-G01-10",
    "name": "PrinceOfPersia_WarriorWithin",
    "displayTitle": "Prince of Persia: Warrior Within",
    "version": "1.0.0",
@@ -12904,8 +12883,8 @@
    "size": 164636,
    "sheetRow": 19,
    "legacyGroup": "WW-G01-d",
-   "campaignLevels": null,
-   "campaignVariant": "",
+   "campaignLevels": 10,
+   "campaignVariant": "WW-C03",
    "campaignStatus": "Extraction incomplete",
    "campaignVerification": "Unverified",
    "campaignEvidence": "Unavailable in phase3; e.class: error: Error -3 while decompressing data: invalid block type; l11: error: Error -3 while decompressing data: invalid distance too far back; l12: BadZipFile: Bad magic number for file header; l2: BadZipFile: Bad CRC-32 for file 'l2'; l3: BadZipFile: Bad magic number for file header; l8: BadZipFile: Bad CRC-32 for file 'l8'; l9: BadZipFile: Bad magic number for file header",
@@ -12919,9 +12898,9 @@
    "unplayable": true,
    "fpsLimit": null,
    "family": "WW-G01",
-   "variant": "unknown",
+   "variant": "10",
    "mainGameplayGroup": "WW-G01",
-   "campaignClassification": "WW-G01-unknown"
+   "campaignClassification": "WW-G01-10"
   },
   {
    "group": "WW-G01-10",
