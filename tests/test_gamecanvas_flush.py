@@ -1,5 +1,7 @@
 """Regression guard for the partial-flush backport and removal of the #67 workaround."""
 from pathlib import Path
+import re
+import subprocess
 import unittest
 import zipfile
 
@@ -9,12 +11,17 @@ WEB = ROOT / "vendor/freej2me-web/web"
 
 class GameCanvasFlushTests(unittest.TestCase):
     def test_partial_flush_height(self):
-        # getHeight() - y, requested height, nop, nop, Math.min(), store height.
-        # This checks the exact two-byte incremental patch in the pinned binary.
-        with zipfile.ZipFile(WEB / "freej2me-web.jar") as jar:
-            code = jar.read("javax/microedition/lcdui/game/GameCanvas.class")
-        self.assertIn(bytes.fromhex("2a b6 00 21 1c 64 15 04 00 00 b8 00 25 36 04"), code)
-        self.assertNotIn(bytes.fromhex("2a b6 00 21 1c 64 15 04 1c 64 b8 00 25 36 04"), code)
+        code = subprocess.check_output([
+            "javap", "-c", "-classpath", str(WEB / "freej2me-web.jar"),
+            "javax.microedition.lcdui.game.GameCanvas",
+        ], text=True)
+        method = code.split("public void flushGraphics(int, int, int, int);", 1)[1]
+        instructions = re.findall(r"^\s*\d+:\s+(.*)$", method, re.MULTILINE)
+        instructions = [" ".join(i.split()) for i in instructions if i.strip() != "nop"]
+        self.assertRegex(instructions[1], r"^invokevirtual #\d+ // Method getHeight:\(\)I$")
+        self.assertEqual(instructions[2:5], ["iload_2", "isub", "iload 4"])
+        self.assertRegex(instructions[5], r"^invokestatic #\d+ // Method java/lang/Math\.min:\(II\)I$")
+        self.assertEqual(instructions[6], "istore 4")
         source = (WEB / "source-patches/pop-mobile-compat.patch").read_text()
         self.assertIn("+\t\theight = Math.min(getHeight()-y, height);", source)
 

@@ -68,9 +68,11 @@ The following builds now use catalogue compatibility settings instead of targete
 | [#64](https://github.com/PoPRuns/pop-mobile-browser/issues/64), [#71](https://github.com/PoPRuns/pop-mobile-browser/issues/71) | `80B1E13B`, `D13D0727`, `CF079A77`, `BC17162F`, `893EE597` | Sleep on thread yield; unrelated #71 volume fix retained |
 | [#67](https://github.com/PoPRuns/pop-mobile-browser/issues/67) | `3F298FFB` | Queue repaint calls + general height fix |
 
+The [rotated pointer correction](../vendor/freej2me-web/web/source-patches/rotated-pointer.patch) inverts the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events.
+
 ## Rebuild the Java emulator
 
-The base Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Apply the sensor/LG follow-up patch after it. Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
+The base Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Apply the sensor/LG and rotated pointer follow-up patches after it. Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
 
 ```sh
 SITE_ROOT="$(pwd)"
@@ -83,6 +85,7 @@ git apply --check "$PATCH"
 git apply "$PATCH"
 git apply --check "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
 git apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
+git -c core.whitespace=cr-at-eol apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/rotated-pointer.patch"
 ant -Dant.build.javac.source=1.8
 ```
 
@@ -98,12 +101,12 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `77e45a1796090fe7e166f7ac4a248557eedcbdedef85033f5fcb2162bc583af9` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `7909809adadbcbf7be10c3cd41a1a9e401c0b36c3a58d4ae7bd6bfab13e71f51` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
 
-The base archive predates the Java compatibility fixes. Use both patches above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
+The base archive predates the Java compatibility fixes. Use the patches above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
 
 ## Original FM General MIDI SoundFont
 
