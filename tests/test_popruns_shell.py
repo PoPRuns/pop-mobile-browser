@@ -24,6 +24,17 @@ class SharedShellTests(unittest.TestCase):
                 self.assertNotIn('<header', html)
                 self.assertNotIn('<footer', html)
 
+    def test_leaderboards_link_precedes_source_code_in_shared_navbar(self):
+        for page in ('index.html', 'catalogue.html'):
+            with self.subTest(page=page):
+                html = (ROOT / page).read_text(encoding='utf-8')
+                navbar = html.split('<popruns-navbar tagline="Java Mobile Archive">', 1)[1].split('</popruns-navbar>', 1)[0]
+                link, = re.findall(r'<a\b[^>]*href="https://www\.speedrun\.com/pop_mobile"[^>]*>.*?</a>', navbar)
+                for text in ('class="nav-link"', 'target="_blank"', 'rel="noopener noreferrer"',
+                             'class="fa fa-trophy" aria-hidden="true"></i>', '<span class="nav-link-text">Leaderboards</span>'):
+                    self.assertIn(text, link)
+                self.assertLess(navbar.index(link), navbar.index('>Source code</span>'))
+
     def test_credits_stay_visible_inside_the_shared_footer(self):
         for page in ('index.html', 'catalogue.html'):
             with self.subTest(page=page):
