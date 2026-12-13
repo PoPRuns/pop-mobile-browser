@@ -107,18 +107,19 @@ class Prince2008FamiliesTests(unittest.TestCase):
         data = json.loads((ROOT / 'data/catalogue.json').read_text(encoding='utf-8'))
         builds = [b for b in data['builds'] if b['game'] == 'prince-2008']
         families = [f for f in data['families'] if f['game'] == 'prince-2008']
-        self.assertEqual(len(builds), 187)
+        self.assertTrue(builds, 'The 2008 catalogue must contain builds')
         self.assertEqual([f['id'] for f in families], ['2008-G001', '2008-G002', '2008-G003'])
-        self.assertEqual([f['count'] for f in families], [151, 16, 20])
+        self.assertEqual({b['family'] for b in builds}, {f['id'] for f in families})
         self.assertEqual(sum(f['count'] for f in families), len(builds))
         for family in families:
+            self.assertGreater(family['count'], 0)
             members = [b for b in builds if b.get('family') == family['id']]
             self.assertEqual(family['count'], len(members))
             self.assertEqual(family['buildIds'], [b['sha256'] for b in members])
             self.assertTrue(all(b['group'].startswith(family['id'] + '-') for b in members))
             self.assertGreater((ROOT / family['image']).stat().st_size, 1000)
-        self.assertEqual(len({b['sha256'] for b in data['builds']}), 944)
-        self.assertEqual(data['stats']['builds'], 944)
+        self.assertEqual(len({b['sha256'] for b in data['builds']}), len(data['builds']))
+        self.assertEqual(data['stats']['builds'], len(data['builds']))
 
     def test_site_shows_three_previews_and_preserves_other_editions(self):
         js = (ROOT / 'assets/app.js').read_text(encoding='utf-8')

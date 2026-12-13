@@ -15,7 +15,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('assets/app.js', 'utf8');
-const catalogue = JSON.parse(fs.readFileSync('data/catalogue.json', 'utf8'));
 const start = source.indexOf('  function compareCampaignKeys(');
 const end = source.indexOf('  function refreshCampaignFilters(', start);
 assert.ok(start !== -1 && end > start);
@@ -28,41 +27,49 @@ const {compareBuildGroups, campaignCounts} = vm.runInNewContext(
 assert.ok(source.includes('filteredBuilds.sort(compareBuildGroups)'),
   'render() must sort the displayed JAR rows using the tested comparator');
 
-function members(family) {return catalogue.builds.filter(b => b.family === family);}
-function groups(family) {
-  return [...new Set(members(family).sort(compareBuildGroups).map(b => b.group))];
+// Use synthetic examples instead of demanding that the live spreadsheet
+// continue to contain particular groups, lengths, or unknown classifications.
+function sortedGroups(input) {
+  return input.map(group => ({group})).sort(compareBuildGroups).map(b => b.group);
 }
-function campaignKeys(family) {
-  return Array.from(campaignCounts(members(family)), ([key]) => key);
-}
-assert.deepEqual(groups('Classic-G01'), [
+assert.deepEqual(sortedGroups([
+  'Classic-G01-5', 'Classic-G01-8-b', 'Classic-G01-14',
+  'Classic-G01-unknown', 'Classic-G01-6', 'Classic-G01-8-a'
+]), [
   'Classic-G01-14', 'Classic-G01-8-a', 'Classic-G01-8-b',
   'Classic-G01-6', 'Classic-G01-5', 'Classic-G01-unknown'
 ]);
-assert.deepEqual(campaignKeys('Classic-G01'), ['14','8','6','5','unknown']);
-assert.deepEqual(groups('Classic-G02'), ['Classic-G02-10', 'Classic-G02-9']);
-assert.deepEqual(groups('HA-G03'), ['HA-G03-8', 'HA-G03-7', 'HA-G03-6', 'HA-G03-4']);
-assert.deepEqual(groups('SoT-G02'), ['SoT-G02-8', 'SoT-G02-6']);
-assert.deepEqual(groups('WW-G01'), ['WW-G01-10', 'WW-G01-8', 'WW-G01-unknown']);
-assert.deepEqual(groups('T2T-G01'), ['T2T-G01-9', 'T2T-G01-7']);
-assert.deepEqual(campaignKeys('C+T2T-G01'), ['14+9','14+7','8+9','8+7']);
-
-// Sorting must not reverse the numbered game/edition prefixes themselves.
-const betweenFamilies = ['Classic-G02-10', 'Classic-G01-5', 'Classic-G01-14']
-  .map(group => ({group})).sort(compareBuildGroups).map(b => b.group);
-assert.deepEqual(betweenFamilies, ['Classic-G01-14', 'Classic-G01-5', 'Classic-G02-10']);
-// 2008 now has reviewed editions with level-count suffixes; sort longest first.
-assert.deepEqual(groups('2008-G001'), [
-  '2008-G001-11', '2008-G001-9', '2008-G001-7', '2008-G001-4', '2008-G001-unknown'
+// Unknown is permitted but never required in the real catalogue.
+assert.deepEqual(sortedGroups([
+  '2008-G001-4', '2008-G001-11', '2008-G001-7', '2008-G001-9'
+]), [
+  '2008-G001-11', '2008-G001-9', '2008-G001-7', '2008-G001-4'
 ]);
-assert.deepEqual(groups('2008-G002'), ['2008-G002-7', '2008-G002-6']);
-assert.deepEqual(groups('2008-G003'), ['2008-G003-6', '2008-G003-4', '2008-G003-unknown']);
-// Forgotten Sands still uses sequential group IDs, not campaign lengths.
-for (const game of ['forgotten-sands']) {
-  const values = [...new Set(catalogue.builds.filter(b => b.game === game).map(b => b.group))];
-  const expected = [...values].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
-  assert.deepEqual(values.map(group => ({group})).sort(compareBuildGroups).map(b => b.group), expected);
-}
+// Sorting must not reverse the numbered game/edition prefixes themselves.
+assert.deepEqual(sortedGroups([
+  'Classic-G02-10', 'Classic-G01-5', 'Classic-G01-14'
+]), ['Classic-G01-14', 'Classic-G01-5', 'Classic-G02-10']);
+// Sequential group IDs (e.g. Forgotten Sands) retain natural ordering.
+assert.deepEqual(sortedGroups([
+  'TFS-G010', 'TFS-G002', 'TFS-G001'
+]), ['TFS-G001', 'TFS-G002', 'TFS-G010']);
+
+// Verify the campaign filter and overview summaries use the same longest-first
+// ordering, independent of how many builds the current workbook contains.
+const standardCampaigns = [14, 8, 5, null, 8].map(campaignLevels => ({
+  collection: 'Classic', campaignLevels
+}));
+assert.deepEqual(Array.from(campaignCounts(standardCampaigns), ([key, count]) => [key, count]), [
+  ['14', 1], ['8', 2], ['5', 1], ['unknown', 1]
+]);
+const combinedCampaigns = [
+  [8, 7], [14, 7], [14, 9], [8, 9]
+].map(([campaignLevels, t2tCampaignLevels]) => ({
+  collection: 'Classic + T2T', campaignLevels, t2tCampaignLevels
+}));
+assert.deepEqual(Array.from(campaignCounts(combinedCampaigns), ([key]) => key), [
+  '14+9', '14+7', '8+9', '8+7'
+]);
 """
         subprocess.run(['node', '-e', script], cwd=ROOT, check=True)
 
