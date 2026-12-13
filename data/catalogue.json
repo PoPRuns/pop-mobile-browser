@@ -82,7 +82,7 @@
    "year": "2008",
    "description": "The 2008 mobile adaptation.",
    "count": 187,
-   "groups": 8,
+   "groups": 7,
    "resolutions": 37,
    "languages": 4,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 98,
+  "groups": 97,
   "games": 9,
   "resolutions": 58,
   "languages": 11,
@@ -2250,9 +2250,10 @@
     "181a4ab0edd93373786c1820b6adc37265ea753a2f489dd17c7ba013d14f0496",
     "ff42a61b7b09c254f5e6bca09f38018226d4c87b7a772ce93a9964353dd14441",
     "bd5862267fd332e3f13590fd580040b8b2c78267b6e9cc2b822eb6dfbc4ec883",
-    "2c0869e731823104cabce3edf497f8a8ce1c2b11f6a462db1a2130920b84f7a5"
+    "2c0869e731823104cabce3edf497f8a8ce1c2b11f6a462db1a2130920b84f7a5",
+    "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e"
    ],
-   "count": 13,
+   "count": 14,
    "resolutions": [
     "128x128",
     "130x130",
@@ -2273,7 +2274,9 @@
     "Gameloft SA",
     "Gameloft SA by konon.mobi"
    ],
-   "notes": []
+   "notes": [
+    "Demo"
+   ]
   },
   {
    "id": "2008-G003-6",
@@ -2357,30 +2360,6 @@
     "Gameloft SA"
    ],
    "notes": []
-  },
-  {
-   "id": "2008-G003-7",
-   "game": "prince-2008",
-   "collection": "2008",
-   "title": "Prince of Persia (2008)",
-   "unclassified": false,
-   "buildIds": [
-    "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e"
-   ],
-   "count": 1,
-   "resolutions": [
-    "128x160"
-   ],
-   "languages": [
-    "English"
-   ],
-   "devices": [],
-   "vendors": [
-    "Gameloft SA"
-   ],
-   "notes": [
-    "Demo"
-   ]
   },
   {
    "id": "TFS-G001",
@@ -4910,9 +4889,10 @@
     "181a4ab0edd93373786c1820b6adc37265ea753a2f489dd17c7ba013d14f0496",
     "ff42a61b7b09c254f5e6bca09f38018226d4c87b7a772ce93a9964353dd14441",
     "bd5862267fd332e3f13590fd580040b8b2c78267b6e9cc2b822eb6dfbc4ec883",
-    "2c0869e731823104cabce3edf497f8a8ce1c2b11f6a462db1a2130920b84f7a5"
+    "2c0869e731823104cabce3edf497f8a8ce1c2b11f6a462db1a2130920b84f7a5",
+    "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e"
    ],
-   "count": 13
+   "count": 14
   },
   {
    "id": "2008-G003",
@@ -4940,10 +4920,9 @@
     "a2e22efd54319d9cb2477f5f3878db8dac38aae2ca2e1a3dcf8b71fac449abb4",
     "1640a98217acd65b3a4aea944ec63e2e268956ec3c83f3fab1444464954b88fd",
     "d6cd1d980a0ddbd524a35e8b32ff484db1c5d794891a23ff8cc8c6bf7d3a80e5",
-    "55bede63bebb274c630d965403f284f508ecac3cde6225a1bebb90f6b7b11561",
-    "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e"
+    "55bede63bebb274c630d965403f284f508ecac3cde6225a1bebb90f6b7b11561"
    ],
-   "count": 23
+   "count": 22
   }
  ],
  "builds": [
@@ -43888,6 +43867,58 @@
    "campaignClassification": "2008-G002-7"
   },
   {
+   "group": "2008-G002-7",
+   "name": "Prince of Persia DEMO",
+   "displayTitle": "Prince of Persia",
+   "version": "1.0.0",
+   "vendor": "Gameloft SA",
+   "cldc": "1.0",
+   "midp": "2.0",
+   "resolution": "128x160",
+   "language": "English",
+   "aboutName": "Prince of Persia",
+   "aboutVersion": "v1.0.0",
+   "aboutAuthor": "2008 Gameloft",
+   "sourceFilenames": "Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (403DF53E).jar",
+   "oldFilename": "",
+   "archivePaths": "Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (403DF53E).jar Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GLDemo.GloftGLMH) (2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e).jar",
+   "device": "",
+   "notesGeneral": "Unplayable",
+   "notesGameplay": "",
+   "notesGameplay2": "Demo",
+   "crc32": "403DF53E",
+   "sha1": "761f651f5ca8303f172357bbccfdc3392c9a88a9",
+   "sha256": "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e",
+   "id": "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e",
+   "game": "prince-2008",
+   "collection": "2008",
+   "urls": [
+    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%20Demo%2FPrince%20of%20Persia%20DEMO%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28403DF53E%29.jar",
+    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Demo%2FPrince%20of%20Persia%20DEMO%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GLDemo.GloftGLMH%29%20%282c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e%29.jar"
+   ],
+   "size": 511280,
+   "sheetRow": 166,
+   "legacyGroup": "2008-G019",
+   "campaignLevels": 7,
+   "campaignVariant": "2008-GRID-404",
+   "campaignStatus": "Unknown",
+   "campaignVerification": "Unverified",
+   "campaignEvidence": "Demo compilation with POPZ/ resource prefix; normal loader sequence not resolved.; KeyError('3'); Bytecode numeric resource selection table(s); longest aligned table; normal termination not established",
+   "campaignContentBasis": "unresolved",
+   "campaignRuntimeResult": "",
+   "t2tCampaignLevels": null,
+   "t2tCampaignVariant": "",
+   "campaignStoredMaps": null,
+   "campaignLoaderEntries": 7,
+   "phoneType": null,
+   "unplayable": true,
+   "fpsLimit": null,
+   "family": "2008-G002",
+   "variant": "7",
+   "mainGameplayGroup": "2008-G002",
+   "campaignClassification": "2008-G002-7"
+  },
+  {
    "group": "2008-G003-6",
    "name": "Prince of Persia",
    "displayTitle": "Prince of Persia",
@@ -43918,7 +43949,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.4%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%281e094a720026cd1de38eb7d535af9c8809ca585415f5ccaae5e65da46204cadd%29.jar"
    ],
    "size": 143862,
-   "sheetRow": 166,
+   "sheetRow": 167,
    "legacyGroup": "2008-G084",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -43969,7 +44000,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.5%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28ebba3956cd7029b96e512a99324c382d8c650de6a06e92e19b92f8be9cec4b3c%29.jar"
    ],
    "size": 157468,
-   "sheetRow": 167,
+   "sheetRow": 168,
    "legacyGroup": "2008-G084",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44021,7 +44052,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.5%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28fb13ca36b54d5b0b3d54886456c4ff235d937f277711305027b107bfe8be5da1%29.jar"
    ],
    "size": 144930,
-   "sheetRow": 168,
+   "sheetRow": 169,
    "legacyGroup": "2008-G084",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44073,7 +44104,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%2858a87311f722a532935e6b69e2f63b8d04ea0915cfd905c600a4f70b2b756356%29.jar"
    ],
    "size": 138549,
-   "sheetRow": 169,
+   "sheetRow": 170,
    "legacyGroup": "2008-G014",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44124,7 +44155,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.1%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28ac6fefd588b5fc5d404e70ac65e4cf672016227f043cc00cd9c256d54f38612e%29.jar"
    ],
    "size": 144038,
-   "sheetRow": 170,
+   "sheetRow": 171,
    "legacyGroup": "2008-G030",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44175,7 +44206,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.4%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%284c185ef1c550b0cda4c905af5c1f6df8e7e9bb9b7e5e130eeb16e09476766053%29.jar"
    ],
    "size": 121759,
-   "sheetRow": 171,
+   "sheetRow": 172,
    "legacyGroup": "2008-G074",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44226,7 +44257,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.5%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28dabe50f5307d24c2e5cb74ba667e574284fa56cf7fbae90e572a15dec0ca4e9e%29.jar"
    ],
    "size": 120225,
-   "sheetRow": 172,
+   "sheetRow": 173,
    "legacyGroup": "2008-G095",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44278,7 +44309,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.3.6%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%282a85c4312aeb9ce8c9e3170e737aa6455b3e86f27e1bac2963ac8100e1edb0db%29.jar"
    ],
    "size": 137765,
-   "sheetRow": 173,
+   "sheetRow": 174,
    "legacyGroup": "2008-G130",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-05",
@@ -44329,7 +44360,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.1.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%287a7b61a71bedd9aa329c3045490d6fea6c04490c71cbd5db67ff4a21338e28dd%29.jar"
    ],
    "size": 126702,
-   "sheetRow": 174,
+   "sheetRow": 175,
    "legacyGroup": "2008-G127",
    "campaignLevels": 4,
    "campaignVariant": "2008-GRID-13",
@@ -44381,7 +44412,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.1.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28dd76bf8f6e0708459a0b26c02bd8456b49c3c98cfd65cfb6e859205c125d0d0f%29.jar"
    ],
    "size": 116101,
-   "sheetRow": 175,
+   "sheetRow": 176,
    "legacyGroup": "2008-G127",
    "campaignLevels": 4,
    "campaignVariant": "2008-GRID-13",
@@ -44433,7 +44464,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.1.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28e30c8eda17346556f55182fc9b269e48a3af71940f355b82886fd918bad4fbd6%29.jar"
    ],
    "size": 115068,
-   "sheetRow": 176,
+   "sheetRow": 177,
    "legacyGroup": "2008-G127",
    "campaignLevels": 4,
    "campaignVariant": "2008-GRID-13",
@@ -44485,7 +44516,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.1.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28e51e2ff5696cb0c0bf012ac335c7b41546853c77709b82aeaf7f6ff83c8d0004%29.jar"
    ],
    "size": 115704,
-   "sheetRow": 177,
+   "sheetRow": 178,
    "legacyGroup": "2008-G127",
    "campaignLevels": 4,
    "campaignVariant": "2008-GRID-13",
@@ -44537,7 +44568,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%282d8e65d6155b02bd9ebb2f466c06b7e95a8b324e7c0155c889402b8974ed1393%29.jar"
    ],
    "size": 184799,
-   "sheetRow": 178,
+   "sheetRow": 179,
    "legacyGroup": "2008-G043",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-14",
@@ -44589,7 +44620,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28ad4b7ca3876205179981dd613aab39e1b1150755ef263c0b7e71ec778d68f2b5%29.jar"
    ],
    "size": 245539,
-   "sheetRow": 179,
+   "sheetRow": 180,
    "legacyGroup": "2008-G060",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-14",
@@ -44641,7 +44672,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Demo%2FPrince%20of%20Persia%20Demo%20%28Gameloft%20SA%29%20%281.0.3%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%289093656531e436ecb4b6b92e4b35e98e241ac01fc2dae914cdbca8fcda09b5da%29.jar"
    ],
    "size": 258677,
-   "sheetRow": 180,
+   "sheetRow": 181,
    "legacyGroup": "2008-G066",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-14",
@@ -44693,7 +44724,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.4%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%286774132277ad377b6dea4492b234589eea3fc5e7b7d1bbc22fb4b654b707ead5%29.jar"
    ],
    "size": 127052,
-   "sheetRow": 181,
+   "sheetRow": 182,
    "legacyGroup": "2008-G076",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-16",
@@ -44745,7 +44776,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20by%20konon.mobi%2FPrince%20of%20Persia%20by%20konon.mobi%20%28Gameloft%20SA%20by%20konon.mobi%29%20%281.0.4%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28466c05c8f5d6abca21d7f31d1eb06f363a7a55da80e8a0813b06def350435a30%29.jar"
    ],
    "size": 127766,
-   "sheetRow": 182,
+   "sheetRow": 183,
    "legacyGroup": "2008-G076",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-16",
@@ -44797,7 +44828,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28a1885d08d1da317a47732f3f1782b7fcaff1d1a2c31f2a6c7e8d3f30d91a7932%29.jar"
    ],
    "size": 138335,
-   "sheetRow": 183,
+   "sheetRow": 184,
    "legacyGroup": "2008-G014",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-17",
@@ -44849,7 +44880,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.1.1%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28a2e22efd54319d9cb2477f5f3878db8dac38aae2ca2e1a3dcf8b71fac449abb4%29.jar"
    ],
    "size": 135646,
-   "sheetRow": 184,
+   "sheetRow": 185,
    "legacyGroup": "2008-G125",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-17",
@@ -44900,7 +44931,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%281640a98217acd65b3a4aea944ec63e2e268956ec3c83f3fab1444464954b88fd%29.jar"
    ],
    "size": 136273,
-   "sheetRow": 185,
+   "sheetRow": 186,
    "legacyGroup": "2008-G039",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-19",
@@ -44953,7 +44984,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.2%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%28d6cd1d980a0ddbd524a35e8b32ff484db1c5d794891a23ff8cc8c6bf7d3a80e5%29.jar"
    ],
    "size": 117210,
-   "sheetRow": 186,
+   "sheetRow": 187,
    "legacyGroup": "2008-G047",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-20",
@@ -45005,7 +45036,7 @@
     "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20Of%20Persia%2FPrince%20of%20Persia%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GloftPOPZ%29%20%2855bede63bebb274c630d965403f284f508ecac3cde6225a1bebb90f6b7b11561%29.jar"
    ],
    "size": 102046,
-   "sheetRow": 187,
+   "sheetRow": 188,
    "legacyGroup": "2008-G003",
    "campaignLevels": 6,
    "campaignVariant": "2008-GRID-21",
@@ -45025,58 +45056,6 @@
    "variant": "6",
    "mainGameplayGroup": "2008-G003",
    "campaignClassification": "2008-G003-6"
-  },
-  {
-   "group": "2008-G003-7",
-   "name": "Prince of Persia DEMO",
-   "displayTitle": "Prince of Persia",
-   "version": "1.0.0",
-   "vendor": "Gameloft SA",
-   "cldc": "1.0",
-   "midp": "2.0",
-   "resolution": "128x160",
-   "language": "English",
-   "aboutName": "Prince of Persia",
-   "aboutVersion": "v1.0.0",
-   "aboutAuthor": "2008 Gameloft",
-   "sourceFilenames": "Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (403DF53E).jar",
-   "oldFilename": "",
-   "archivePaths": "Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (403DF53E).jar Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GLDemo.GloftGLMH) (2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e).jar",
-   "device": "",
-   "notesGeneral": "Unplayable",
-   "notesGameplay": "",
-   "notesGameplay2": "Demo",
-   "crc32": "403DF53E",
-   "sha1": "761f651f5ca8303f172357bbccfdc3392c9a88a9",
-   "sha256": "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e",
-   "id": "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e",
-   "game": "prince-2008",
-   "collection": "2008",
-   "urls": [
-    "https://archive.org/download/96x65pixels_j2me/JARchiveLite_v11.7z/Prince%20of%20Persia%20Demo%2FPrince%20of%20Persia%20DEMO%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28403DF53E%29.jar",
-    "https://archive.org/download/96x65pixels_j2me/JARchive_v11.7z/Prince%20of%20Persia%20Demo%2FPrince%20of%20Persia%20DEMO%20%28Gameloft%20SA%29%20%281.0.0%29%20%28CLDC-1.0%2C%20MIDP-2.0%29%20%28GLDemo.GloftGLMH%29%20%282c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e%29.jar"
-   ],
-   "size": 511280,
-   "sheetRow": 188,
-   "legacyGroup": "2008-G019",
-   "campaignLevels": 7,
-   "campaignVariant": "2008-GRID-404",
-   "campaignStatus": "Unknown",
-   "campaignVerification": "Unverified",
-   "campaignEvidence": "Demo compilation with POPZ/ resource prefix; normal loader sequence not resolved.; KeyError('3'); Bytecode numeric resource selection table(s); longest aligned table; normal termination not established",
-   "campaignContentBasis": "unresolved",
-   "campaignRuntimeResult": "",
-   "t2tCampaignLevels": null,
-   "t2tCampaignVariant": "",
-   "campaignStoredMaps": null,
-   "campaignLoaderEntries": 7,
-   "phoneType": null,
-   "unplayable": true,
-   "fpsLimit": null,
-   "family": "2008-G003",
-   "variant": "7",
-   "mainGameplayGroup": "2008-G003",
-   "campaignClassification": "2008-G003-7"
   },
   {
    "group": "TFS-G001",
