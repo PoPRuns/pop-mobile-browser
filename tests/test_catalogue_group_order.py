@@ -51,8 +51,14 @@ assert.deepEqual(campaignKeys('C+T2T-G01'), ['14+9','14+7','8+9','8+7']);
 const betweenFamilies = ['Classic-G02-10', 'Classic-G01-5', 'Classic-G01-14']
   .map(group => ({group})).sort(compareBuildGroups).map(b => b.group);
 assert.deepEqual(betweenFamilies, ['Classic-G01-14', 'Classic-G01-5', 'Classic-G02-10']);
-// 2008 and Forgotten Sands group numbers are IDs, not campaign lengths.
-for (const game of ['prince-2008','forgotten-sands']) {
+// 2008 now has reviewed editions with level-count suffixes; sort longest first.
+assert.deepEqual(groups('2008-G001'), [
+  '2008-G001-11', '2008-G001-9', '2008-G001-7', '2008-G001-4', '2008-G001-unknown'
+]);
+assert.deepEqual(groups('2008-G002'), ['2008-G002-7', '2008-G002-6']);
+assert.deepEqual(groups('2008-G003'), ['2008-G003-6', '2008-G003-4', '2008-G003-unknown']);
+// Forgotten Sands still uses sequential group IDs, not campaign lengths.
+for (const game of ['forgotten-sands']) {
   const values = [...new Set(catalogue.builds.filter(b => b.game === game).map(b => b.group))];
   const expected = [...values].sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
   assert.deepEqual(values.map(group => ({group})).sort(compareBuildGroups).map(b => b.group), expected);

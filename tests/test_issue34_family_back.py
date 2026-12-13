@@ -155,7 +155,7 @@ async function run(gameId) {
   assert.equal(get('empty-state').hidden, playable.length !== 0);
 }
 (async () => {
-  for (const id of ['harem-adventures', 'sands-of-time', 'warrior-within', 'two-thrones', 'classic', 'classic-two-thrones']) {
+  for (const id of ['harem-adventures', 'sands-of-time', 'warrior-within', 'two-thrones', 'classic', 'classic-two-thrones', 'prince-2008']) {
     await run(id);
   }
 })().catch(err => {console.error(err); process.exitCode = 1;});

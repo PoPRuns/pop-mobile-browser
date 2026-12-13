@@ -34,6 +34,7 @@ WW_FAMILY = re.compile(r'^(WW-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 T2T_FAMILY = re.compile(r'^(T2T-G0[123])(?:-([a-z]+))?$', re.IGNORECASE)
 CLASSIC_FAMILY = re.compile(r'^(Classic-G0[1-4])(?:-([a-z]+))?$', re.IGNORECASE)
 CLASSIC_T2T_FAMILY = re.compile(r'^(C\+T2T-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
+PRINCE_2008_FAMILY = re.compile(r'^(2008-G00[123])(?:-([a-z]+))?$', re.IGNORECASE)
 HAREM_PREVIEWS = {
     'HA-G01': 'assets/previews/harem-g01.png',
     'HA-G02': 'assets/previews/harem-g02.png',
@@ -62,6 +63,11 @@ CLASSIC_T2T_PREVIEWS = {
     'C+T2T-G01': 'assets/previews/t2t-classic-g01.png',
     'C+T2T-G02': 'assets/previews/t2t-classic-g02.png',
 }
+PRINCE_2008_PREVIEWS = {
+    '2008-G001': 'assets/previews/2008-g01.png',
+    '2008-G002': 'assets/previews/2008-g02.png',
+    '2008-G003': 'assets/previews/2008-g03.png',
+}
 # Only these collections have reviewed gameplay families and preview images.
 # Legacy workbooks keep letter suffixes; migrated workbooks derive level-count subdivisions.
 FAMILY_CONFIG = {
@@ -71,6 +77,7 @@ FAMILY_CONFIG = {
     'T2T': (T2T_FAMILY, 'T2T-G', T2T_PREVIEWS),
     'Classic': (CLASSIC_FAMILY, 'Classic-G', CLASSIC_PREVIEWS),
     'Classic + T2T': (CLASSIC_T2T_FAMILY, 'C+T2T-G', CLASSIC_T2T_PREVIEWS),
+    '2008': (PRINCE_2008_FAMILY, '2008-G', PRINCE_2008_PREVIEWS),
 }
 
 # Manufacturer names explicitly supported by the bundled FreeJ2ME phone menu.
@@ -355,7 +362,9 @@ def convert(input_path, output):
                 match = pattern.fullmatch(values['group'])
                 if not match:
                     errors.append(f'{sheet_name}!A{sheet_row}: unrecognized gameplay family {values["group"]!r}'); continue
-                values['family'] = prefix + match.group(1)[-2:]
+                # Family IDs vary in width: 2008 uses G001/G002/G003,
+                # while the older editions use G01/G02/etc.
+                values['family'] = match.group(1)
                 values['variant'] = (match.group(2) or '').lower()
                 if migrated:
                     # The two-in-one pack's reviewed G01/G02 classifications are

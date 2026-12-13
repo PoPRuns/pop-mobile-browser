@@ -77,7 +77,7 @@
     const currentGameTitle = data.game.ungrouped ? 'Others' : data.game.title;
     document.title = `PoP Mobile · ${currentGameTitle}`;
     $('game-title').textContent = currentGameTitle;
-    $('result-dataset').textContent = ({'sands-of-time': 'SANDS OF TIME', 'warrior-within': 'WARRIOR WITHIN', 'two-thrones': 'THE TWO THRONES'})[data.game.id] || data.game.sheet.toUpperCase();
+    $('result-dataset').textContent = ({'sands-of-time': 'SANDS OF TIME', 'warrior-within': 'WARRIOR WITHIN', 'two-thrones': 'THE TWO THRONES', 'prince-2008': 'PRINCE OF PERSIA (2008)'})[data.game.id] || data.game.sheet.toUpperCase();
     state.buildMap = new Map(data.builds.map(b => [b.id, b]));
     state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     if (data.relatedFiles.length) {
@@ -242,7 +242,10 @@
     'Classic-G03': 'Compact Edition 2',
     'Classic-G04': 'Alternate Edition',
     'C+T2T-G01': 'Standard Edition',
-    'C+T2T-G02': 'Compact Edition'
+    'C+T2T-G02': 'Compact Edition',
+    '2008-G001': 'Standard Edition',
+    '2008-G002': 'Compact Edition',
+    '2008-G003': 'Alternate Edition'
   });
   const FAMILY_IMAGES = Object.freeze({
     'HA-G01': 'assets/previews/harem-g01.png',
@@ -260,7 +263,10 @@
     'Classic-G03': 'assets/previews/classic-g03.png',
     'Classic-G04': 'assets/previews/classic-g04.png',
     'C+T2T-G01': 'assets/previews/t2t-classic-g01.png',
-    'C+T2T-G02': 'assets/previews/t2t-classic-g02.png'
+    'C+T2T-G02': 'assets/previews/t2t-classic-g02.png',
+    '2008-G001': 'assets/previews/2008-g01.png',
+    '2008-G002': 'assets/previews/2008-g02.png',
+    '2008-G003': 'assets/previews/2008-g03.png'
   });
   function campaignKey(b) {
     const primary = b.campaignLevels == null ? 'unknown' : String(b.campaignLevels);
@@ -299,7 +305,7 @@
   }
   // Descend by campaign length within an edition, but keep edition/group
   // numbers in their existing order. Ties use a, b, ... ascending.
-  // Other IDs (e.g. 2008-G001 or TFS-G001) retain natural ordering.
+  // Other IDs (e.g. TFS-G001) retain natural ordering.
   function compareBuildGroups(a, b) {
     const left = String(a.group || ''), right = String(b.group || '');
     const numbered = /^(.+-G\d+)-(\d+)(?:-([a-z]+))?$/i;

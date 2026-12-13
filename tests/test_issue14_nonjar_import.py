@@ -43,7 +43,7 @@ class NonJarImportTests(unittest.TestCase):
                     headers = base + (['Platform', 'Actual Game'] if legacy or sheet == 'Other' else [])
                     wb.create_sheet(sheet).append(headers)
                 # A normal JAR still interprets Applet Name and Device(s) as before.
-                jar = ['2008-G099', 'JAR name', 'Nokia', 'test.jar', '', 100, 'a' * 64]
+                jar = ['2008-G001', 'JAR name', 'Nokia', 'test.jar', '', 100, 'a' * 64]
                 wb['2008'].append(jar)
                 for sheet, group, filename, platform, title, device, name in cases:
                     row = [group, name, device, filename, 'Research note', None, None]
@@ -87,12 +87,12 @@ class NonJarImportTests(unittest.TestCase):
                 wb.save(source)
                 with contextlib.redirect_stdout(io.StringIO()):
                     return convert(source, output)
-            for group in ('2008-G001', '2008-G042'):
+            for group in ('2008-G001', '2008-G002'):
                 sheet['A3'] = sheet['A4'] = group
                 related = run()['relatedFiles'][0]
                 self.assertEqual(related['group'], group)
                 self.assertEqual(related['relatedBuildCrc32s'], ['07BC5C65', '72001488'])
-            sheet['A4'] = '2008-G043'
+            sheet['A4'] = '2008-G003'
             with self.assertRaisesRegex(ValueError, 'different groups'):
                 run()
             sheet['F4'] = 'AAAAAAAA'
