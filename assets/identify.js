@@ -5,9 +5,9 @@
   const SRC = 'https://www.speedrun.com/pop_mobile';
   // Direct SRC leaderboard links supplied by the moderators. No generic fallback
   // in result cards: the footer already links to the overall leaderboard.
-  // TODO (#57): add 2008 and TFS links after manual gameplay classification
-  // and SRC leaderboard setup are complete. Combined Classic + T2T packs
-  // reuse the existing individual-game leaderboard links.
+  // TODO (#57): add TFS links after manual gameplay classification and SRC
+  // leaderboard setup. Combined Classic + T2T packs reuse the existing
+  // individual-game leaderboard links.
   const leaderboardQueries = Object.freeze({
     'HA-G01': '?h=harem-adventures-standard&x=wk67pnxd-2lgx09en.q5vwr9nl',
     'HA-G02': '?h=harem-adventures-compact&x=wk67pnxd-2lgx09en.lx52nvr1',
@@ -37,7 +37,14 @@
     'Classic-G02-10': '?h=classic-compact-10-levels&x=vdoo0mvd-dlo1pk58.12vy99dq',
     'Classic-G02-9': '?h=classic-compact-9-levels&x=vdoo0mvd-dlo1pk58.1pymeev1',
     'Classic-G03-7': '?h=classic-compact-7-levels&x=vdoo0mvd-dlo1pk58.q75m22p1',
-    'Classic-G04-6': '?h=classic-alternate-6-levels&x=vdoo0mvd-dlo1pk58.1gnz996l'
+    'Classic-G04-6': '?h=classic-alternate-6-levels&x=vdoo0mvd-dlo1pk58.1gnz996l',
+    '2008-G001-11': '?h=2008-standard-11-levels&x=w20wpv5d-5ly4jj2l.ln8je2jl',
+    '2008-G001-9': '?h=2008-standard-9-levels&x=w20wpv5d-5ly4jj2l.10vk6r2l',
+    '2008-G001-7': '?h=2008-standard-7-levels&x=w20wpv5d-5ly4jj2l.qj7k253q',
+    '2008-G001-4': '?h=2008-standard-4-levels&x=w20wpv5d-5ly4jj2l.q656vjjl',
+    '2008-G002': '?h=2008-compact&x=w20wpv5d-5ly4jj2l.lmo029m1',
+    '2008-G003-6': '?h=2008-alternate-6-levels&x=w20wpv5d-5ly4jj2l.1w4x70vq',
+    '2008-G003-4': '?h=2008-alternate-4-levels&x=w20wpv5d-5ly4jj2l.qox6jvxq'
   });
   const crcTable = Uint32Array.from({length: 256}, (_, i) => {
     let c = i;
@@ -84,7 +91,11 @@
     'WW-G02': {name: 'Compact', levels: [6, 7], suffix: true},
     'T2T-G01': {name: 'Standard', levels: [7, 9], suffix: true},
     'T2T-G02': {name: 'Compact', levels: [7, 9], suffix: true},
-    'T2T-G03': {name: 'Alternate', levels: [6, 7, 9], suffix: true}
+    'T2T-G03': {name: 'Alternate', levels: [6, 7, 9], suffix: true},
+    '2008-G001': {name: 'Standard', levels: [4, 7, 9, 11], suffix: true},
+    // SRC has one Compact category, independent of campaign length.
+    '2008-G002': {name: 'Compact'},
+    '2008-G003': {name: 'Alternate', levels: [4, 6], suffix: true}
   });
   // Classic SRC categories are keyed by exact database subgroup, not just
   // campaign length. The two Standard 8-level campaigns must stay separate.
@@ -104,7 +115,7 @@
     'warrior-within': 'Warrior Within', 'two-thrones': 'The Two Thrones',
     'classic': 'Classic', 'prince-2008': '2008', 'forgotten-sands': 'The Forgotten Sands'
   });
-  const familyGames = {HA: 'harem-adventures', SoT: 'sands-of-time', WW: 'warrior-within', T2T: 'two-thrones'};
+  const familyGames = {HA: 'harem-adventures', SoT: 'sands-of-time', WW: 'warrior-within', T2T: 'two-thrones', '2008': 'prince-2008'};
   function srcClassification(b) {
     const category = categories[b.game] || null;
     const family = b.mainGameplayGroup || b.family;
@@ -121,7 +132,16 @@
       return {category, edition: classic.name, note: ''};
     }
     if (!edition || familyGames[family.split('-')[0]] !== b.game) return {category, edition: null, note: ''};
-    if (!edition.levels.includes(b.campaignLevels)) return {category, edition: null, note: 'No confirmed SRC edition for this campaign length. Ask the moderators.'};
+    // 2008 subgroups must agree with the reviewed edition and campaign length.
+    // Compact has no level-specific SRC category, so only its family is checked.
+    if (b.game === 'prince-2008') {
+      const expectedGroup = edition.suffix ? `${family}-${b.campaignLevels}` : family;
+      if (typeof b.group !== 'string' ||
+          !(b.group === expectedGroup || b.group.startsWith(`${expectedGroup}-`))) {
+        return {category, edition: null, note: 'No confirmed SRC edition for this 2008 build. Ask the moderators.'};
+      }
+    }
+    if (edition.levels && !edition.levels.includes(b.campaignLevels)) return {category, edition: null, note: 'No confirmed SRC edition for this campaign length. Ask the moderators.'};
     return {category, edition: edition.name + (edition.suffix ? ` (${b.campaignLevels} levels)` : ''), note: ''};
   }
   function leaderboardUrl(b, ambiguous = false) {

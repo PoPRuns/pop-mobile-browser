@@ -128,7 +128,56 @@ const builds = catalogue.builds;
   assert.equal(leaderboardUrl({...classic8a, campaignStatus: 'Broken level 1'}), null);
   assert.equal(leaderboardUrl(classic8a, true), null, 'Ambiguous matches must not link');
   assert.equal(leaderboardUrl(builds.find(b => b.group === 'Classic-G01-unknown')), null);
-  for (const b of builds.filter(b => !['harem-adventures','sands-of-time','warrior-within','two-thrones','classic'].includes(b.game))) assert.equal(srcClassification(b).edition, null);
+  for (const b of builds.filter(b => !['harem-adventures','sands-of-time','warrior-within','two-thrones','classic','prince-2008'].includes(b.game))) assert.equal(srcClassification(b).edition, null);
+  // SRC provides four Standard boards, one shared Compact board, and two
+  // Alternate boards for 2008. Check the exact moderator-provided URLs with
+  // synthetic reviewed records, not counts from the changing spreadsheet.
+  const prince2008Sample = builds.find(b => b.game === 'prince-2008');
+  assert.ok(prince2008Sample, '2008 builds exist in the catalogue');
+  const prince2008Cases = [
+    ['2008-G001', 11, 'Standard (11 levels)', '2008-standard-11-levels', 'ln8je2jl'],
+    ['2008-G001', 9, 'Standard (9 levels)', '2008-standard-9-levels', '10vk6r2l'],
+    ['2008-G001', 7, 'Standard (7 levels)', '2008-standard-7-levels', 'qj7k253q'],
+    ['2008-G001', 4, 'Standard (4 levels)', '2008-standard-4-levels', 'q656vjjl'],
+    ['2008-G002', 7, 'Compact', '2008-compact', 'lmo029m1'],
+    ['2008-G003', 6, 'Alternate (6 levels)', '2008-alternate-6-levels', '1w4x70vq'],
+    ['2008-G003', 4, 'Alternate (4 levels)', '2008-alternate-4-levels', 'qox6jvxq']
+  ];
+  for (const [family, levels, edition, slug, choice] of prince2008Cases) {
+    const example = {
+      ...prince2008Sample, game: 'prince-2008', family,
+      mainGameplayGroup: family, group: `${family}-${levels}`,
+      campaignLevels: levels, unplayable: false, unclassified: false,
+      campaignStatus: 'No known issue'
+    };
+    assert.deepEqual(srcClassification(example), {category: '2008', edition, note: ''});
+    assert.equal(leaderboardUrl(example),
+      `https://www.speedrun.com/pop_mobile?h=${slug}&x=w20wpv5d-5ly4jj2l.${choice}`);
+    assert.ok(submissionText(example, srcClassification(example)).includes(`Gameplay edition: ${edition}`));
+    assert.equal(leaderboardUrl(example, true), null, 'Ambiguous hash cannot link');
+    assert.equal(leaderboardUrl({...example, unplayable: true}), null);
+    assert.equal(leaderboardUrl({...example, campaignStatus: 'Broken level 1'}), null);
+    assert.equal(leaderboardUrl({...example, group: '2008-G999-11'}), null);
+  }
+  // Compact is one SRC category regardless of the pack's campaign length.
+  const compact = {...prince2008Sample, game: 'prince-2008', family: '2008-G002',
+    mainGameplayGroup: '2008-G002', group: '2008-G002-6', campaignLevels: 6,
+    unplayable: false, unclassified: false, campaignStatus: 'No known issue'};
+  assert.equal(srcClassification(compact).edition, 'Compact');
+  assert.equal(leaderboardUrl(compact),
+    'https://www.speedrun.com/pop_mobile?h=2008-compact&x=w20wpv5d-5ly4jj2l.lmo029m1');
+  const standard11 = {...compact, family: '2008-G001', mainGameplayGroup: '2008-G001',
+    group: '2008-G001-11', campaignLevels: 11};
+  assert.equal(leaderboardUrl({...standard11, group: '2008-G001-9'}), null,
+    'Mismatched 2008 subgroup and level count cannot link');
+  assert.equal(leaderboardUrl({...standard11, group: '2008-G001-12', campaignLevels: 12}), null,
+    'Unsupported Standard levels cannot link');
+  assert.equal(leaderboardUrl({...standard11, group: '2008-G001-unknown', campaignLevels: null}), null);
+  assert.equal(leaderboardUrl({...standard11, unclassified: true}), null);
+  assert.equal(leaderboardUrl({...standard11, game: 'forgotten-sands'}), null);
+  assert.ok((require('node:fs').readFileSync('identify.html', 'utf8'))
+    .includes('assets/identify.js?v=2008-src-1'), 'Identify page must load the new script');
+
   for (const b of builds.filter(b => ['prince-2008','forgotten-sands'].includes(b.game) && !b.unplayable && !b.unclassified && b.campaignStatus === 'No known issue')) {
     assert.equal(srcClassification(b).note, '', 'No unfinished-SRC hint for known builds');
   }
@@ -166,7 +215,14 @@ const builds = catalogue.builds;
     'Classic-G02-10': ['classic-compact-10-levels','vdoo0mvd-dlo1pk58.12vy99dq'],
     'Classic-G02-9': ['classic-compact-9-levels','vdoo0mvd-dlo1pk58.1pymeev1'],
     'Classic-G03-7': ['classic-compact-7-levels','vdoo0mvd-dlo1pk58.q75m22p1'],
-    'Classic-G04-6': ['classic-alternate-6-levels','vdoo0mvd-dlo1pk58.1gnz996l']
+    'Classic-G04-6': ['classic-alternate-6-levels','vdoo0mvd-dlo1pk58.1gnz996l'],
+    '2008-G001-11': ['2008-standard-11-levels','w20wpv5d-5ly4jj2l.ln8je2jl'],
+    '2008-G001-9': ['2008-standard-9-levels','w20wpv5d-5ly4jj2l.10vk6r2l'],
+    '2008-G001-7': ['2008-standard-7-levels','w20wpv5d-5ly4jj2l.qj7k253q'],
+    '2008-G001-4': ['2008-standard-4-levels','w20wpv5d-5ly4jj2l.q656vjjl'],
+    '2008-G002': ['2008-compact','w20wpv5d-5ly4jj2l.lmo029m1'],
+    '2008-G003-6': ['2008-alternate-6-levels','w20wpv5d-5ly4jj2l.1w4x70vq'],
+    '2008-G003-4': ['2008-alternate-4-levels','w20wpv5d-5ly4jj2l.qox6jvxq']
   };
   const haAlternateBuilds = {
     4: ['A791260A', '6A1A60CE'],
@@ -197,7 +253,8 @@ for (const [levels, crcs] of Object.entries(haAlternateBuilds)) {
 
 let linked = 0;
   for (const b of builds) {
-    const target = expectedLinks[b.group];
+    const target = expectedLinks[b.group] ||
+      (b.game === 'prince-2008' && b.family === '2008-G002' ? expectedLinks['2008-G002'] : null);
     const expectedUrl = target && srcClassification(b).edition
       ? `https://www.speedrun.com/pop_mobile?h=${target[0]}&x=${target[1]}` : null;
     assert.equal(leaderboardUrl(b), expectedUrl, b.group);
