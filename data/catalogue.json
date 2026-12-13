@@ -58,7 +58,7 @@
    "year": "2007",
    "description": "Classic reimagined for Java ME devices.",
    "count": 186,
-   "groups": 10,
+   "groups": 9,
    "resolutions": 30,
    "languages": 6,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 94,
+  "groups": 93,
   "games": 9,
   "resolutions": 58,
   "languages": 11,
@@ -1484,12 +1484,14 @@
     "d7fa852c4c306c47bac737b712c093bb9d4661ec3efa31677b199042ce056349",
     "d37c1a438356ea82c0b0abaa29507a5f1112dda9c7dbbb5584a316aa1ba37ec8",
     "f8392974d01bf2df2835fef10f70ff7703e362baefdfa0478734db5cd214fc7e",
-    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db"
+    "ef7abaa413cea4073f1f00cc624a706f8e61319b8f9088cdfa0afad7a95fa2db",
+    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334"
    ],
-   "count": 15,
+   "count": 16,
    "resolutions": [
     "240x320",
-    "240x300"
+    "240x300",
+    "208x208"
    ],
    "languages": [
     "English",
@@ -1508,35 +1510,14 @@
     "Motorola E1000, RAZR V3xx"
    ],
    "vendors": [
-    "Gameloft SA"
+    "Gameloft SA",
+    "Gameloft SA/Dedomil"
    ],
    "notes": [
     "Limit FPS to 15",
     "Sleep on thread yield",
     "Queue repaint calls"
    ]
-  },
-  {
-   "id": "Classic-G01-unknown",
-   "game": "classic",
-   "collection": "Classic",
-   "title": "Prince of Persia: Classic",
-   "unclassified": false,
-   "buildIds": [
-    "4ed4e0a3af115af1e06565b3c29b7d60f651f576b32390448c3234e9f05b4334"
-   ],
-   "count": 1,
-   "resolutions": [
-    "208x208"
-   ],
-   "languages": [
-    "English"
-   ],
-   "devices": [],
-   "vendors": [
-    "Gameloft SA/Dedomil"
-   ],
-   "notes": []
   },
   {
    "id": "Classic-G02-10",
@@ -31588,7 +31569,7 @@
    "campaignClassification": "Classic-G01-8-b"
   },
   {
-   "group": "Classic-G01-unknown",
+   "group": "Classic-G01-8-b",
    "name": "Prince of Persia Classic",
    "displayTitle": "Prince of Persia: Classic",
    "version": "1.0.3",
@@ -31619,8 +31600,8 @@
    "size": 304360,
    "sheetRow": 136,
    "legacyGroup": "Classic-G21",
-   "campaignLevels": null,
-   "campaignVariant": "",
+   "campaignLevels": 8,
+   "campaignVariant": "CL-04",
    "campaignStatus": "Extraction incomplete",
    "campaignVerification": "Unverified",
    "campaignEvidence": "Not decoded or not fully readable in phase 4; Original scan missing or unreadable",
@@ -31634,9 +31615,9 @@
    "unplayable": true,
    "fpsLimit": null,
    "family": "Classic-G01",
-   "variant": "unknown",
+   "variant": "8-b",
    "mainGameplayGroup": "Classic-G01",
-   "campaignClassification": "Classic-G01-unknown"
+   "campaignClassification": "Classic-G01-8-b"
   },
   {
    "group": "Classic-G01-8-a",
