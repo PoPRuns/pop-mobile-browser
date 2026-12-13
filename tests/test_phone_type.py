@@ -24,7 +24,13 @@ class PhoneTypeTests(unittest.TestCase):
             'SonyEricsson K800i': 'SonyEricsson',
             'Sony-Ericsson W810i': 'SonyEricsson',
             'Samsung SGH-F480': None,
-            'LG KU990': None,
+            'LG KU990': 'LG',
+            'lg KG800': 'LG',
+            'LG KU800, KU970, KF510': 'LG',
+            'LG KG800 and Samsung SGH-F480': None,
+            'LG KG800 and Nokia 6300': None,
+            'LG KG800 and LG KU990': 'LG',
+            'notlg': None,
             'LG U880, SonyEricsson K700, K750i': None,
             'Samsung SGH-F480 and Nokia C2-03': None,
             'SonyEricsson SATIO, U5i Vivaz, Nokia 5800 Xpress Music': None,
@@ -43,11 +49,25 @@ class PhoneTypeTests(unittest.TestCase):
     def test_explicit_phone_profile_note(self):
         self.assertEqual(importer.classify_phone_override(['Queue repaint calls; phone TYPE: siemens']), 'Siemens')
         self.assertEqual(importer.classify_phone_override(['Phone type: Nokia', 'Phone type: nokia']), 'Nokia')
+        self.assertEqual(importer.classify_phone_override(['Phone type: lg']), 'LG')
         self.assertIsNone(importer.classify_phone_override(['Try phone type: Siemens']))
         with self.assertRaisesRegex(ValueError, 'conflicting phone types'):
             importer.classify_phone_override(['Phone type: Nokia', 'Phone type: Siemens'])
         with self.assertRaisesRegex(ValueError, 'unsupported phone type'):
             importer.classify_phone_override(['Phone type: unknown'])
+
+    def test_lg_catalogue_defaults(self):
+        builds = json.loads((ROOT / 'data/catalogue.json').read_text())['builds']
+        build = next(b for b in builds if b['sha256'] ==
+                     '9320174214be1deaec1eec43a01c21a1bc216fe6050c5285995897dadf132d5c')
+        self.assertEqual(build['device'], 'LG KG800')
+        self.assertEqual(build['phoneType'], 'LG')
+        lg_builds = [b for b in builds if importer.classify_device(b['device']) == 'LG']
+        self.assertTrue(lg_builds)
+        for b in lg_builds:
+            with self.subTest(crc32=b['crc32']):
+                override = importer.classify_phone_override([b[k] for k in ('notesGeneral', 'notesGameplay', 'notesGameplay2')])
+                self.assertEqual(b['phoneType'], override or 'LG')
 
     @unittest.skipUnless(shutil.which('node'), 'Node.js required for bridge mock')
     def test_launcher_and_per_build_overrides(self):
@@ -64,6 +84,7 @@ class PhoneTypeTests(unittest.TestCase):
                 return params;
             }
             assert.equal(paramsFor({phoneType:'Siemens'}).get('phoneType'), 'Siemens');
+            assert.equal(paramsFor({phoneType:'LG'}).get('phoneType'), 'LG');
             assert.equal(paramsFor({phoneType:null}).get('phoneType'), 'Nokia');
             assert.equal(paramsFor({phoneType:'invalid'}).get('phoneType'), 'Nokia');
             assert.equal(paramsFor({}).has('phoneType'), false);
@@ -217,6 +238,12 @@ class PhoneTypeTests(unittest.TestCase):
                 values.set(yieldKey(C),'invalid');
                 await launch(C,'Nokia',undefined,128,128,'off','30','off');
                 assert.equal(disk.yieldAsSleep,'off');
+                const D = 'd'.repeat(64);
+                await launch(D,'LG'); assert.equal(disk.phone,'LG');
+                await launch(C,'Nokia'); assert.equal(disk.phone,'Nokia');
+                disk.phone='LG'; await restart(); await launch(C,'Nokia',location.href);
+                assert.equal(values.get(phoneKey(C)),'LG');
+                assert.equal(disk.phone,'LG');
             }
             run().catch(e=>{console.error(e);process.exitCode=1;});
         '''

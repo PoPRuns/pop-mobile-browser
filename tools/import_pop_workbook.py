@@ -80,9 +80,10 @@ PHONE_TYPES = {
     'Siemens': r'\bsiemens\b',
     'Motorola': r'\bmotorola\b',
     'SonyEricsson': r'\bsony[\s-]*ericsson\b',
+    'LG': r'\blg\b',
 }
 OTHER_MANUFACTURERS = re.compile(
-    r'\b(?:samsung|lg|alcatel|sagem|sharp|panasonic|philips|nec|benq|'
+    r'\b(?:samsung|alcatel|sagem|sharp|panasonic|philips|nec|benq|'
     r'blackberry|htc|huawei|zte|sanyo|toshiba|kyocera|pantech|'
     r'vodafone|fujitsu|mitsubishi|ericsson|sony)\b', re.IGNORECASE)
 

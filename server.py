@@ -150,7 +150,7 @@ EMULATOR_RESOLUTION_HOOK = r"""
     const popSha = /^([a-f0-9]{64})\.jar$/i.exec(popJar)?.[1].toLowerCase();
     const popKey = popSha ? 'pop-mobile-resolution-v1:' + popSha : null;
     // Only manage phone settings for launchers opting in with a valid profile.
-    const popPhoneTypes = ['Standard', 'Nokia', 'Siemens', 'Motorola', 'SonyEricsson'];
+    const popPhoneTypes = ['Standard', 'Nokia', 'Siemens', 'Motorola', 'SonyEricsson', 'LG'];
     let popPhone = sp.get('phoneType');
     if (!popPhoneTypes.includes(popPhone)) popPhone = null;
     const popPhoneKey = popSha && popPhone ? 'pop-mobile-phone-v1:' + popSha : null;

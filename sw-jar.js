@@ -4,7 +4,7 @@
  */
 'use strict';
 const CACHE_NAME = 'pop-mobile-verified-jars-v1';
-const RUNTIME_CACHE = 'pop-mobile-emulator-runtime-c19416e-v29';
+const RUNTIME_CACHE = 'pop-mobile-emulator-runtime-c19416e-v30';
 const PATH_RE = /\/emulator\/jar\/([a-f0-9]{64})\.jar$/;
 const EMULATOR_JAR = '/emulator/freej2me-web.jar';
 let runtimeJarFlight = null; // Share a single download across parallel CheerpJ Range requests.
@@ -62,7 +62,7 @@ self.addEventListener('fetch', event => {
       if (!stored) {
         if (!runtimeJarFlight) {
           runtimeJarFlight = (async () => {
-            const downloaded = await fetch(pathnameRequest);
+            const downloaded = await fetch(new Request(pathnameRequest, {cache: 'no-store'}));
             if (!downloaded.ok) return downloaded;
             const bytes = await downloaded.arrayBuffer();
             const magic = new Uint8Array(bytes, 0, 4);

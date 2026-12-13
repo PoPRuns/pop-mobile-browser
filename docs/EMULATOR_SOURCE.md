@@ -21,6 +21,12 @@ Some fixes made were universal and are upstream pull requests, in addition to fi
 | [#25](https://github.com/zb3/freej2me-web/pull/25) | `GameCanvas.flushGraphics`: clip the requested height using `Math.min(getHeight()-y, height)` |
 | [#28](https://github.com/zb3/freej2me-web/pull/28) | Optional `Sleep on thread yield`: replace static `Thread.yield()` calls in instrumented game classes with a 1 ms sleep, preserving interrupt status. Disabled by default |
 
+### Sensor and LG compatibility (#84, #88)
+
+The follow-up [`sensor-lg-compat.patch`](../vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch) adds JSR-256 `SensorManager` discovery returning an empty sensor list and minimal DoCoMo gesture-reader fallbacks returning stationary motion. The DoCoMo namespace delegates to the runtime loader. These are compatibility stubs, not physical motion sensor implementations. Startup was verified with `8B0BDFED`, `6A52CA77`, `330DB980`, and `6940B262`; the last build logged one audio-related exception during the diagnostic test. The ten missing-JAD builds are not repaired by these changes.
+
+The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fire keys and separate pressed-key slots for the LG softkeys. Internal menus normalize the softkeys to the existing menu codes. The catalogue automatically selects LG for unambiguous LG device entries (original device metadata retained); mixed manufacturers remain ambiguous. Explicit `Phone type: ...` workbook overrides take precedence. LG is also selectable in the emulator menu. The combined runtime was verified locally with all four sensor builds and `B93B6965`; other automatically selected LG builds still require gameplay regression testing. No game JARs or Wasm binaries are modified.
+
 ### Retained game-specific fixes
 
 | Issue | Game | Fix |
@@ -60,7 +66,7 @@ The following builds now use catalogue compatibility settings instead of targete
 
 ## Rebuild the Java emulator
 
-The active Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
+The base Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Apply the sensor/LG follow-up patch after it. Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
 
 ```sh
 SITE_ROOT="$(pwd)"
@@ -71,6 +77,8 @@ cd freej2me-web-pop-build
 git checkout --detach c19416e75cbc15f9a27f7e967ee81cb108761e30
 git apply --check "$PATCH"
 git apply "$PATCH"
+git apply --check "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
+git apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
 ant -Dant.build.javac.source=1.8
 ```
 
@@ -86,12 +94,12 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `de9bc5ef7ef4ace3940f3a45a5441ceac5095f7f6ae181dc2a56c9d6c7be2fd5` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `3caec9f1fd365c2e466dbe54881c1b0ad0dd96787e86b1a5db3cc8b0d2490140` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
 
-The base archive predates the Java compatibility fixes. Use the cumulative patch above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
+The base archive predates the Java compatibility fixes. Use both patches above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
 
 ## Original FM General MIDI SoundFont
 

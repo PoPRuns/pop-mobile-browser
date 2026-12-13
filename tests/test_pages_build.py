@@ -23,7 +23,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertTrue((site / 'emulator/freej2me-web.jar').is_file())
             html = (site / 'catalogue.html').read_text()
             self.assertIn('name="pop-mobile-static"', html)
-            self.assertIn('assets/app.js?v=pages-related-build-links-1', html)
+            self.assertIn('assets/app.js?v=pages-sensor-lg-1', html)
             main = (site / 'emulator/src/main.js').read_text()
             upstream = (ROOT / 'vendor/freej2me-web/web/src/main.js').read_text()
             self.assertNotIn('popMapNumpadKey(', upstream)
@@ -49,7 +49,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('if (width < 0 || height < 0) return;', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
             self.assertIn('Math.max(0, clipWidth), Math.max(0, clipHeight)', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
             self.assertIn('new Blob([normalizeIndexedPNG(bytes)])', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
-            self.assertIn('src/main.js?v=indexed-png-1', (site / 'emulator/run.html').read_text())
+            self.assertIn('src/main.js?v=sensor-lg-1', (site / 'emulator/run.html').read_text())
             for html_name in ('index.html','catalogue.html'):
                 self.assertIn('Built with CheerpJ', (site / html_name).read_text())
                 self.assertNotIn('href="identify.html"', (site / html_name).read_text())

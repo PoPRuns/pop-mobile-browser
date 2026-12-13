@@ -725,7 +725,7 @@
     const params = new URLSearchParams({jar: state.selectedPlay + '.jar', fractionScale: '1', numpad: numpadMode, v: 'yield-as-sleep-3', jarSource: state.readyPlaySource, jarSize: String(build.size)});
     // Older catalogues without the derived field retain the native settings.
     if (Object.prototype.hasOwnProperty.call(build, 'phoneType')) {
-      const profile = ['Nokia', 'Siemens', 'Motorola', 'SonyEricsson'].includes(build.phoneType)
+      const profile = ['Nokia', 'Siemens', 'Motorola', 'SonyEricsson', 'LG'].includes(build.phoneType)
         ? build.phoneType : 'Nokia';
       params.set('phoneType', profile);
     }

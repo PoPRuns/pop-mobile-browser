@@ -18,6 +18,7 @@ const context = {
   fetch: async request => {
     fetchCount++;
     assert.equal(request.url,base+'emulator/freej2me-web.jar');
+    assert.equal(request.cache,'no-store');
     return new Response(bytes);
   },
   self:{
