@@ -2188,9 +2188,7 @@
     "Gameloft SA",
     "Gameloft SA by konon.mobi"
    ],
-   "notes": [
-    "Demo"
-   ]
+   "notes": []
   },
   {
    "id": "2008-G003-6",
@@ -2243,6 +2241,7 @@
    ],
    "notes": [
     "Demo",
+    "Limit FPS to 15",
     "Queue repaint calls"
    ]
   },
@@ -43797,9 +43796,9 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (403DF53E).jar Prince of Persia Demo/Prince of Persia DEMO (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GLDemo.GloftGLMH) (2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e).jar",
    "device": "",
-   "notesGeneral": "Unplayable",
+   "notesGeneral": "Demo",
    "notesGameplay": "",
-   "notesGameplay2": "Demo",
+   "notesGameplay2": "",
    "crc32": "403DF53E",
    "sha1": "761f651f5ca8303f172357bbccfdc3392c9a88a9",
    "sha256": "2c36d85b79c5f11f39395d272cd785b2d5a2c19f1d2bed2791375a9a0eb9cb1e",
@@ -43825,7 +43824,7 @@
    "campaignStoredMaps": null,
    "campaignLoaderEntries": 7,
    "phoneType": null,
-   "unplayable": true,
+   "unplayable": false,
    "fpsLimit": null,
    "family": "2008-G002",
    "variant": "7",
@@ -44833,7 +44832,7 @@
    "archivePaths": "Prince Of Persia/Prince of Persia (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (GloftPOPZ) (1640a98217acd65b3a4aea944ec63e2e268956ec3c83f3fab1444464954b88fd).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Limit FPS to 15",
    "notesGameplay2": "Queue repaint calls",
    "crc32": "6D4CC9BA",
    "sha1": "95915db45091b94412d969573d7031aa520343be",
@@ -44860,7 +44859,7 @@
    "campaignLoaderEntries": 6,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null,
+   "fpsLimit": 15,
    "queuedPaint": true,
    "family": "2008-G003",
    "variant": "6",
@@ -44885,7 +44884,7 @@
    "archivePaths": "Prince of Persia/Prince of Persia (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (7612C535).jar Prince Of Persia/Prince of Persia (Gameloft SA) (1.0.2) (CLDC-1.0, MIDP-2.0) (GloftPOPZ) (d6cd1d980a0ddbd524a35e8b32ff484db1c5d794891a23ff8cc8c6bf7d3a80e5).jar",
    "device": "",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Limit FPS to 15",
    "notesGameplay2": "",
    "crc32": "7612C535",
    "sha1": "b23f9f6ed9139f7383b51f457d21edda6e4beb1f",
@@ -44913,7 +44912,7 @@
    "campaignLoaderEntries": 6,
    "phoneType": null,
    "unplayable": false,
-   "fpsLimit": null,
+   "fpsLimit": 15,
    "family": "2008-G003",
    "variant": "6",
    "mainGameplayGroup": "2008-G003",
