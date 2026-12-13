@@ -27,6 +27,7 @@ URL=re.compile(r'https?://[^\s\r\n]+')
 FPS_NOTE = re.compile(r'\blimit\s+fps\s+to\s+(15|30|60)\b', re.IGNORECASE)
 QUEUED_PAINT_NOTE = re.compile(r'(?:^|[;\n])\s*queue\s+repaint\s+calls\s*(?=$|[;\n])', re.IGNORECASE)
 YIELD_AS_SLEEP_NOTE = re.compile(r'(?:^|[;\n])\s*sleep\s+on\s+thread\s+yield\s*(?=$|[;\n])', re.IGNORECASE)
+ROTATE_NOTE = re.compile(r'(?:^|[;\n])\s*rotate\s*:\s*on\s*(?=$|[;\n])', re.IGNORECASE)
 UNPLAYABLE_NOTE = re.compile(r'\bunplayable\b', re.IGNORECASE)
 HAREM_FAMILY = re.compile(r'^(HA-G[0-9]{2})(?:-([a-z]+))?$', re.IGNORECASE)
 SOT_FAMILY = re.compile(r'^(SoT-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
@@ -145,6 +146,10 @@ def classify_queued_paint(notes):
 
 def classify_yield_as_sleep(notes):
     return any(YIELD_AS_SLEEP_NOTE.search(note) for note in notes if note)
+
+
+def classify_rotate(notes):
+    return any(ROTATE_NOTE.search(note) for note in notes if note)
 
 
 def classify_phone_override(notes):
@@ -357,6 +362,8 @@ def convert(input_path, output):
                 values['queuedPaint'] = True
             if classify_yield_as_sleep(notes):
                 values['yieldAsSleep'] = True
+            if classify_rotate(notes):
+                values['rotate'] = True
             if sheet_name in FAMILY_CONFIG:
                 pattern, prefix, _previews = FAMILY_CONFIG[sheet_name]
                 match = pattern.fullmatch(values['group'])

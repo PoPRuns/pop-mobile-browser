@@ -36,6 +36,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn("await config.appSettings.put('phone', popPhone)", main)
             self.assertIn("await config.appSettings.put('queuedPaint', popQueuedPaint)", main)
             self.assertIn("await config.appSettings.put('yieldAsSleep', popYieldAsSleep)", main)
+            self.assertIn("await config.appSettings.put('rotate', popRotate)", main)
             self.assertIn('cheerpOSAddStringFile(path, bytes)', main)
             self.assertIn('await new File(args[1])', main)
             self.assertFalse((site / 'server.py').exists())
@@ -53,7 +54,7 @@ class PagesBuildTests(unittest.TestCase):
             self.assertIn('if (width < 0 || height < 0) return;', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
             self.assertIn('Math.max(0, clipWidth), Math.max(0, clipHeight)', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
             self.assertIn('new Blob([normalizeIndexedPNG(bytes)])', (site / 'emulator/libjs/libcanvasgraphics.js').read_text())
-            self.assertIn('src/main.js?v=sensor-lg-1', (site / 'emulator/run.html').read_text())
+            self.assertIn('src/main.js?v=rotate-1', (site / 'emulator/run.html').read_text())
             for html_name in ('index.html','catalogue.html'):
                 self.assertIn('Built with CheerpJ', (site / html_name).read_text())
                 self.assertNotIn('href="identify.html"', (site / html_name).read_text())

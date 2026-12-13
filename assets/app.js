@@ -730,7 +730,7 @@
     // No mobile=1: that opt-in makes freej2me-web draw its virtual keypads.
     const build = state.buildMap.get(state.selectedPlay);
     const screen = build && playerResolution(build);
-    const params = new URLSearchParams({jar: state.selectedPlay + '.jar', fractionScale: '1', numpad: numpadMode, v: 'yield-as-sleep-3', jarSource: state.readyPlaySource, jarSize: String(build.size)});
+    const params = new URLSearchParams({jar: state.selectedPlay + '.jar', fractionScale: '1', numpad: numpadMode, v: 'rotate-1', jarSource: state.readyPlaySource, jarSize: String(build.size)});
     // Older catalogues without the derived field retain the native settings.
     if (Object.prototype.hasOwnProperty.call(build, 'phoneType')) {
       const profile = ['Nokia', 'Siemens', 'Motorola', 'SonyEricsson', 'LG'].includes(build.phoneType)
@@ -740,6 +740,7 @@
     // Explicit off prevents settings shared by MIDlet app ID from leaking.
     params.set('queuedPaint', build.queuedPaint === true ? 'on' : 'off');
     params.set('yieldAsSleep', build.yieldAsSleep === true ? 'on' : 'off');
+    params.set('rotate', build.rotate === true ? 'on' : 'off');
     if ([15, 30, 60].includes(Number(build.fpsLimit))) params.set('fpsLimit', String(build.fpsLimit));
     else params.set('fpsLimit', '0'); // Prevent shared app-ID settings leaking between builds.
     if (screen) {

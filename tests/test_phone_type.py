@@ -70,12 +70,13 @@ class PhoneTypeTests(unittest.TestCase):
         code = re.search(r"    if \(Object.prototype.hasOwnProperty.call\(build, 'phoneType'\)\) \{[\s\S]*?\n    }", app).group(0)
         queued_code = re.search(r"    params.set\('queuedPaint'.*?;", app).group(0)
         yield_code = re.search(r"    params.set\('yieldAsSleep'.*?;", app).group(0)
+        rotate_code = re.search(r"    params.set\('rotate'.*?;", app).group(0)
         fps_code = re.search(r"    if \(\[15, 30, 60\].*?\n    else params.set\('fpsLimit'.*?;", app).group(0)
         script = r'''
             const assert = require('node:assert/strict');
             function paramsFor(build) {
                 const params = new URLSearchParams();
-        ''' + code + queued_code + yield_code + fps_code + r'''
+        ''' + code + queued_code + yield_code + rotate_code + fps_code + r'''
                 return params;
             }
             assert.equal(paramsFor({phoneType:'Siemens'}).get('phoneType'), 'Siemens');
@@ -92,6 +93,10 @@ class PhoneTypeTests(unittest.TestCase):
             assert.equal(paramsFor({yieldAsSleep:false}).get('yieldAsSleep'), 'off');
             assert.equal(paramsFor({}).get('yieldAsSleep'), 'off');
             assert.equal(paramsFor({yieldAsSleep:'true'}).get('yieldAsSleep'), 'off');
+            assert.equal(paramsFor({rotate:true}).get('rotate'), 'on');
+            assert.equal(paramsFor({rotate:false}).get('rotate'), 'off');
+            assert.equal(paramsFor({}).get('rotate'), 'off');
+            assert.equal(paramsFor({rotate:'on'}).get('rotate'), 'off');
             assert.equal(paramsFor({fpsLimit:60}).get('fpsLimit'), '60');
             assert.equal(paramsFor({fpsLimit:30}).get('fpsLimit'), '30');
             assert.equal(paramsFor({fpsLimit:15}).get('fpsLimit'), '15');
@@ -102,6 +107,7 @@ class PhoneTypeTests(unittest.TestCase):
             const phoneKey = sha => 'pop-mobile-phone-v1:' + sha;
             const queuedKey = sha => 'pop-mobile-queued-paint-v1:' + sha;
             const yieldKey = sha => 'pop-mobile-yield-as-sleep-v1:' + sha;
+            const rotateKey = sha => 'pop-mobile-rotate-v1:' + sha;
             const sizeKey = sha => 'pop-mobile-resolution-v1:' + sha;
             const values = new Map();
             let blocked = false, wrap = false, reloads = 0;
@@ -113,7 +119,7 @@ class PhoneTypeTests(unittest.TestCase):
             const history = {replaceState(a,b,url){location.href=url;}};
             const window = {parent:{postMessage(){}}};
             // Deliberately use one shared config for all three JARs.
-            let disk = {phone:'Motorola',width:'128',height:'128',sound:'on',queuedPaint:'on',yieldAsSleep:'off',fps:'0'};
+            let disk = {phone:'Motorola',width:'128',height:'128',sound:'on',queuedPaint:'on',yieldAsSleep:'off',rotate:'off',fps:'0'};
             let saves = 0;
             class File { constructor(path){this.path=path;} async getName(){return 'game.jar';} }
             class Config {
@@ -128,13 +134,14 @@ class PhoneTypeTests(unittest.TestCase):
             const lib = {java:{io:{File}},org:{recompile:{mobile:{MIDletLoader:{
                 getMIDletLoader:async()=>({getAppId:async()=> 'Prince'})}},freej2me:{Config}}},
                 pl:{zb3:{freej2me:{launcher:{LauncherUtil:{ensureAppId:async()=>{}}}}}}};
-            async function launch(sha, phone, url, width=128, height=128, queued=null, fps=null, sleep=null) {
+            async function launch(sha, phone, url, width=128, height=128, queued=null, fps=null, sleep=null, rotate=null) {
                 const next=new URL('http://localhost:8000/emulator/run.html');
                 next.searchParams.set('jar',sha+'.jar');
                 if(phone!==null)next.searchParams.set('phoneType',phone);
                 if(queued!==null)next.searchParams.set('queuedPaint',queued);
                 if(fps!==null)next.searchParams.set('fpsLimit',fps);
                 if(sleep!==null)next.searchParams.set('yieldAsSleep',sleep);
+                if(rotate!==null)next.searchParams.set('rotate',rotate);
                 if(width)next.searchParams.set('screenWidth',String(width));
                 if(height)next.searchParams.set('screenHeight',String(height));
                 location.href=url||next.href;
@@ -233,6 +240,29 @@ class PhoneTypeTests(unittest.TestCase):
                 values.set(yieldKey(C),'invalid');
                 await launch(C,'Nokia',undefined,128,128,'off','30','off');
                 assert.equal(disk.yieldAsSleep,'off');
+                const RA = 'e'.repeat(64), RB = 'f'.repeat(64);
+                await launch(RA,'Nokia',undefined,240,400,null,null,null,'on');
+                assert.equal(disk.rotate,'on');
+                assert.equal(disk.width,'240'); assert.equal(disk.height,'400');
+                await launch(RB,'Nokia',undefined,128,160,null,null,null,'off');
+                assert.equal(disk.rotate,'off');
+                await launch(RA,'Nokia',undefined,240,400,null,null,null,'on');
+                assert.equal(disk.rotate,'on');
+                disk.rotate='off'; await restart(); wrap=true;
+                await launch(RA,'Nokia',location.href); wrap=false;
+                assert.equal(values.get(rotateKey(RA)),'off');
+                await launch(RA,'Nokia',undefined,240,400,null,null,null,'on');
+                assert.equal(disk.rotate,'off');
+                assert.equal(values.has(rotateKey(RB)),false);
+                await launch(RB,'Nokia',undefined,128,160,null,null,null,'off');
+                disk.rotate='on'; await restart(); blocked=true;
+                await launch(RB,'Nokia',location.href);
+                assert.equal(disk.rotate,'on');
+                assert.equal(new URL(location.href).searchParams.get('rotate'),'on');
+                blocked=false;
+                values.set(rotateKey(RB),'invalid');
+                await launch(RB,'Nokia',undefined,240,400,null,null,null,'off');
+                assert.equal(disk.rotate,'off');
                 const D = 'd'.repeat(64);
                 await launch(D,'LG'); assert.equal(disk.phone,'LG');
                 await launch(C,'Nokia'); assert.equal(disk.phone,'Nokia');

@@ -62,7 +62,7 @@ def build_site(output: Path):
     # Bust cached launcher modules when the player adapter changes.
     run_html = emulator / 'run.html'
     run_html.write_text(run_html.read_text(encoding='utf-8').replace(
-        'src="src/main.js"', 'src="src/main.js?v=sensor-lg-1"', 1), encoding='utf-8')
+        'src="src/main.js"', 'src="src/main.js?v=rotate-1"', 1), encoding='utf-8')
     # Preserve upstream license in the downloadable static distribution.
     shutil.copy2(ROOT / 'vendor/freej2me-web/LICENSE', emulator / 'LICENSE')
     # Avoid Jekyll filtering underscore-named files on a project Pages site.

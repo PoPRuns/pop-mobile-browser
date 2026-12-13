@@ -94,7 +94,7 @@
    "year": "2010",
    "description": "The Forgotten Sands across phones, languages and devices.",
    "count": 160,
-   "groups": 57,
+   "groups": 56,
    "resolutions": 19,
    "languages": 6,
    "ungrouped": false
@@ -125,7 +125,7 @@
  ],
  "stats": {
   "builds": 944,
-  "groups": 93,
+  "groups": 92,
   "games": 9,
   "resolutions": 58,
   "languages": 11,
@@ -2275,16 +2275,15 @@
    "notes": []
   },
   {
-   "id": "TFS-G001",
+   "id": "?",
    "game": "tfs",
    "collection": "TFS",
    "title": "Prince of Persia: The Forgotten Sands",
    "unclassified": false,
    "buildIds": [
-    "a42c32e2f7f4df46ffeadcdfe94e719cc84cb2e1351db213ccec217b1db46569",
-    "b2008910159694fafb649957ae36ed6182c095639ec1b8dcb5418b480161b590"
+    "a42c32e2f7f4df46ffeadcdfe94e719cc84cb2e1351db213ccec217b1db46569"
    ],
-   "count": 2,
+   "count": 1,
    "resolutions": [
     "208x208"
    ],
@@ -2298,46 +2297,27 @@
    "notes": []
   },
   {
-   "id": "TFS-G003",
+   "id": "TFS-G001",
    "game": "tfs",
    "collection": "TFS",
    "title": "Prince of Persia: The Forgotten Sands",
    "unclassified": false,
    "buildIds": [
-    "f32d235eb7255630ea1b747dd98a274e8ec71ccc1b1f1e772181751f22578053"
-   ],
-   "count": 1,
-   "resolutions": [
-    "240x304"
-   ],
-   "languages": [
-    "English"
-   ],
-   "devices": [
-    "LG KE970"
-   ],
-   "vendors": [
-    "Gameloft SA"
-   ],
-   "notes": []
-  },
-  {
-   "id": "TFS-G004",
-   "game": "tfs",
-   "collection": "TFS",
-   "title": "Prince of Persia: The Forgotten Sands",
-   "unclassified": false,
-   "buildIds": [
+    "b2008910159694fafb649957ae36ed6182c095639ec1b8dcb5418b480161b590",
+    "f32d235eb7255630ea1b747dd98a274e8ec71ccc1b1f1e772181751f22578053",
     "08958b78132199e2a234e5fd395c011f77d55411e40e2ef9c07e8736a7d57fb7"
    ],
-   "count": 1,
+   "count": 3,
    "resolutions": [
+    "208x208",
+    "240x304",
     "240x320"
    ],
    "languages": [
     "English"
    ],
    "devices": [
+    "LG KE970",
     "Nokia X2-00"
    ],
    "vendors": [
@@ -2356,7 +2336,7 @@
    ],
    "count": 1,
    "resolutions": [
-    "400x240"
+    "240x400"
    ],
    "languages": [
     "English"
@@ -2367,7 +2347,9 @@
    "vendors": [
     "Gameloft SA by dedomil.net"
    ],
-   "notes": []
+   "notes": [
+    "Rotate: on"
+   ]
   },
   {
    "id": "TFS-G006",
@@ -44971,7 +44953,7 @@
    "campaignClassification": "2008-G003-6"
   },
   {
-   "group": "TFS-G001",
+   "group": "?",
    "name": "Prince of Persia The Forgotten Sands",
    "displayTitle": "Prince of Persia: The Forgotten Sands",
    "version": "1.0.0",
@@ -45016,8 +44998,8 @@
    "phoneType": null,
    "unplayable": false,
    "fpsLimit": null,
-   "mainGameplayGroup": "TFS-G001",
-   "campaignClassification": "TFS-G001-7"
+   "mainGameplayGroup": "?",
+   "campaignClassification": "?-7"
   },
   {
    "group": "TFS-G001",
@@ -45069,7 +45051,7 @@
    "campaignClassification": "TFS-G001-7"
   },
   {
-   "group": "TFS-G003",
+   "group": "TFS-G001",
    "name": "Prince of Persia The Forgotten Sands",
    "displayTitle": "Prince of Persia: The Forgotten Sands",
    "version": "1.0.0",
@@ -45085,7 +45067,7 @@
    "oldFilename": "240x320 (LG KE970).jar",
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (6555D779).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPP10) (f32d235eb7255630ea1b747dd98a274e8ec71ccc1b1f1e772181751f22578053).jar",
    "device": "LG KE970",
-   "notesGeneral": "",
+   "notesGeneral": "Phone type: Nokia",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "6555D779",
@@ -45112,14 +45094,14 @@
    "t2tCampaignVariant": "",
    "campaignStoredMaps": null,
    "campaignLoaderEntries": 7,
-   "phoneType": "LG",
+   "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
-   "mainGameplayGroup": "TFS-G003",
-   "campaignClassification": "TFS-G003-7"
+   "mainGameplayGroup": "TFS-G001",
+   "campaignClassification": "TFS-G001-7"
   },
   {
-   "group": "TFS-G004",
+   "group": "TFS-G001",
    "name": "Prince of Persia The Forgotten Sands",
    "displayTitle": "Prince of Persia: The Forgotten Sands",
    "version": "1.0.0",
@@ -45165,8 +45147,8 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
-   "mainGameplayGroup": "TFS-G004",
-   "campaignClassification": "TFS-G004-7"
+   "mainGameplayGroup": "TFS-G001",
+   "campaignClassification": "TFS-G001-7"
   },
   {
    "group": "TFS-G005",
@@ -45176,7 +45158,7 @@
    "vendor": "Gameloft SA by dedomil.net",
    "cldc": "1.0",
    "midp": "2.0",
-   "resolution": "400x240",
+   "resolution": "240x400",
    "language": "English",
    "aboutName": "Prince of Persia The Forgotten Sands",
    "aboutVersion": "v1.0.0",
@@ -45186,7 +45168,7 @@
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA by dedomil.net) (1.0.0) (CLDC-1.0, MIDP-2.0) (960BFD62).jar Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA by dedomil.net) (1.0.0) (CLDC-1.0, MIDP-2.0) (GloftPP10) (259aaa837a2b19cda5bf1b9b0a7ab1c1af2123196bd0d8ddc404255789bb4e32).jar",
    "device": "Nokia Asha 305, 308, 311",
    "notesGeneral": "",
-   "notesGameplay": "",
+   "notesGameplay": "Rotate: on",
    "notesGameplay2": "",
    "crc32": "960BFD62",
    "sha1": "0397ebcab4852223c54e6d6b4941ec00edc0b892",
@@ -45215,6 +45197,7 @@
    "phoneType": "Nokia",
    "unplayable": false,
    "fpsLimit": null,
+   "rotate": true,
    "mainGameplayGroup": "TFS-G005",
    "campaignClassification": "TFS-G005-7"
   },
