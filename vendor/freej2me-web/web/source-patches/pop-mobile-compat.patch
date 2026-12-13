@@ -1158,10 +1158,10 @@ index 0000000000000000000000000000000000000000..7ec14f0b1024423dcdc88d14f63242a2
 +}
 diff --git a/src/org/recompile/mobile/TextEncodingCompat.java b/src/org/recompile/mobile/TextEncodingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..a8685aaa46783610cd993b83ef0fc8afc80e2b4b
+index 0000000000000000000000000000000000000000..5d0f5c6d318fbda80d2fff1ab997b29b5f1ffd0c
 --- /dev/null
 +++ b/src/org/recompile/mobile/TextEncodingCompat.java
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,86 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -1201,6 +1201,8 @@ index 0000000000000000000000000000000000000000..a8685aaa46783610cd993b83ef0fc8af
 +            if (n < 16) hex.append('0');
 +            hex.append(Integer.toHexString(n));
 +        }
++        if ("c".equals(className) && Koi8TextCompat.CLASS_SHA256.equals(hex.toString()))
++            return Koi8TextCompat.remap(reader);
 +        boolean issue17 = "c".equals(className) && CLASS_SHA256.equals(hex.toString());
 +        boolean issue21 = "a".equals(className) && ISSUE21_SHA256.equals(hex.toString());
 +        final boolean issue22 = "b".equals(className) && (ISSUE22_SHA256.equals(hex.toString())
@@ -1244,6 +1246,102 @@ index 0000000000000000000000000000000000000000..a8685aaa46783610cd993b83ef0fc8af
 +        ClassReader result = new ClassReader(writer.toByteArray());
 +        System.out.println("[POP-COMPAT] Applied Warrior Within issue #" + (issue26 ? "26" : issue22 ? "22" : issue21 ? "21" : "17") + " single-byte text decoding fix");
 +        return result;
++    }
++}
+diff --git a/src/org/recompile/mobile/Koi8TextCompat.java b/src/org/recompile/mobile/Koi8TextCompat.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..691de9d9dbc68a8cb482d1164b9ce8ef0ff6370d
+--- /dev/null
++++ b/src/org/recompile/mobile/Koi8TextCompat.java
+@@ -0,0 +1,90 @@
++package org.recompile.mobile;
++
++import java.io.DataInputStream;
++import java.io.IOException;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import org.objectweb.asm.*;
++
++/** Issue #87: decode the verified Russian text tables without modifying the game JAR. */
++public final class Koi8TextCompat implements Opcodes {
++    static final String CLASS_SHA256 = "b4826ffeb5cfdf545a33cd2eaec63a5410ec2279bc261187e3b08e8c6592686a";
++    private static final String[] TABLES = {
++        "7b8fd82808fff24047f7d4829dbf96a50a423d7caf89b0ff8f985806f1ab9f73",
++        "262b149d1ecf4236a0c976a9886fba9e063b318d571376c5a3e4d818b9a475af",
++        "954f60bedfe9bf3fb26bcc8aab4769bd79a191c38aaf6fddc4d10d5fe6d584fc",
++        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
++        "0a06beb4f9dfc0dfa9cd6215488a7f56bb9a66805caae0663705a9ef34cf70b0",
++        "6b7ad191ff8c059bd8fd6a27abae78755904240ff513db4ea4cad5a2e3e74d4f",
++        "8d87386a9acd684a451e24feba45608350306c7900eecbfe849c5870d536a0c9",
++        "5dba80497601f707028987aaaceb2470cddcc196ab4e5b8facb3442cb824d06b"
++    };
++    private static final String HIGH =
++        "\u2500\u2502\u250c\u2510\u2514\u2518\u251c\u2524\u252c\u2534\u253c\u2580\u2584\u2588\u258c\u2590" +
++        "\u2591\u2592\u2593\u2320\u25a0\u2219\u221a\u2248\u2264\u2265\u00a0\u2321\u00b0\u00b2\u00b7\u00f7" +
++        "\u2550\u2551\u2552\u0451\u2553\u2554\u2555\u2556\u2557\u2558\u2559\u255a\u255b\u255c\u255d\u255e" +
++        "\u255f\u2560\u2561\u0401\u2562\u2563\u2564\u2565\u2566\u2567\u2568\u2569\u256a\u256b\u256c\u00a9" +
++        "\u044e\u0430\u0431\u0446\u0434\u0435\u0444\u0433\u0445\u0438\u0439\u043a\u043b\u043c\u043d\u043e" +
++        "\u043f\u044f\u0440\u0441\u0442\u0443\u0436\u0432\u044c\u044b\u0437\u0448\u044d\u0449\u0447\u044a" +
++        "\u042e\u0410\u0411\u0426\u0414\u0415\u0424\u0413\u0425\u0418\u0419\u041a\u041b\u041c\u041d\u041e" +
++        "\u041f\u042f\u0420\u0421\u0422\u0423\u0416\u0412\u042c\u042b\u0417\u0428\u042d\u0429\u0427\u042a";
++
++    public static String readText(DataInputStream in, byte[] table) throws IOException {
++        String hash;
++        try {
++            StringBuilder hex = new StringBuilder();
++            for (byte b : MessageDigest.getInstance("SHA-256").digest(table)) {
++                int n = b & 255;
++                if (n < 16) hex.append('0');
++                hex.append(Integer.toHexString(n));
++            }
++            hash = hex.toString();
++        } catch (NoSuchAlgorithmException e) {
++            throw new IOException(e);
++        }
++        for (String expected : TABLES) {
++            if (expected.equals(hash)) return readKoi8(in);
++        }
++        return in.readUTF();
++    }
++
++    static String readKoi8(DataInputStream in) throws IOException {
++        byte[] bytes = new byte[in.readUnsignedShort()];
++        in.readFully(bytes);
++        char[] chars = new char[bytes.length];
++        for (int i = 0; i < bytes.length; i++) {
++            int n = bytes[i] & 255;
++            chars[i] = n < 128 ? (char)n : HIGH.charAt(n - 128);
++        }
++        return new String(chars);
++    }
++
++    static ClassReader remap(ClassReader reader) {
++        ClassWriter writer = new ClassWriter(reader, 0);
++        final int[] changed = {0};
++        reader.accept(new ClassAdapter(writer) {
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (!"a".equals(name) || !"(I[B)V".equals(desc)) return target;
++                return new MethodAdapter(target) {
++                    public void visitMethodInsn(int opcode, String owner, String name, String desc) {
++                        if (opcode == INVOKEVIRTUAL && "java/io/DataInputStream".equals(owner)
++                                && "readUTF".equals(name) && "()Ljava/lang/String;".equals(desc)) {
++                            mv.visitVarInsn(ALOAD, 1);
++                            super.visitMethodInsn(INVOKESTATIC, "org/recompile/mobile/Koi8TextCompat",
++                                    "readText", "(Ljava/io/DataInputStream;[B)Ljava/lang/String;");
++                            changed[0]++;
++                        } else super.visitMethodInsn(opcode, owner, name, desc);
++                    }
++                    public void visitMaxs(int maxStack, int maxLocals) {
++                        super.visitMaxs(maxStack + 1, maxLocals);
++                    }
++                };
++            }
++        }, 0);
++        if (changed[0] != 1) throw new IllegalStateException("Unexpected 2008 text decoder count: " + changed[0]);
++        System.out.println("[POP-COMPAT] Applied 2008 A04B2D01 Russian text decoder fix");
++        return new ClassReader(writer.toByteArray());
 +    }
 +}
 diff --git a/src/org/recompile/mobile/SiemensHACompat.java b/src/org/recompile/mobile/SiemensHACompat.java

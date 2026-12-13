@@ -83,7 +83,7 @@
    "description": "The 2008 mobile adaptation.",
    "count": 187,
    "groups": 4,
-   "resolutions": 36,
+   "resolutions": 37,
    "languages": 4,
    "ungrouped": false
   },
@@ -1895,9 +1895,11 @@
     "176x206",
     "176x220",
     "240x320",
+    "480x800",
     "240x380"
    ],
    "languages": [
+    "Russian",
     "English",
     "Czech"
    ],
@@ -35100,7 +35102,7 @@
    "cldc": "1.0",
    "midp": "2.0",
    "resolution": "176x206",
-   "language": "English",
+   "language": "Russian",
    "aboutName": "Prince of Persia",
    "aboutVersion": "v1.0.3",
    "aboutAuthor": "2008 Gameloft",
@@ -35298,7 +35300,7 @@
    "vendor": "Gameloft SA",
    "cldc": "1.0",
    "midp": "2.0",
-   "resolution": "240x320",
+   "resolution": "480x800",
    "language": "Czech",
    "aboutName": "Prince of Persia",
    "aboutVersion": "v1.0.1",
@@ -35348,7 +35350,7 @@
    "vendor": "Gameloft SA",
    "cldc": "1.0",
    "midp": "2.0",
-   "resolution": "240x320",
+   "resolution": "480x800",
    "language": "English",
    "aboutName": "Prince of Persia",
    "aboutVersion": "v1.0.1",
