@@ -63,8 +63,8 @@ class Prince2008FamiliesTests(unittest.TestCase):
             ('2008-G002', 7, 'Unplayable'),
             ('2008-G003', 6, 'Demo'),
         ]))
-        builds = [b for b in data['builds'] if b['game'] == 'prince-2008']
-        families = [f for f in data['families'] if f['game'] == 'prince-2008']
+        builds = [b for b in data['builds'] if b['game'] == '2008']
+        families = [f for f in data['families'] if f['game'] == '2008']
         self.assertEqual([b['family'] for b in builds],
                          ['2008-G001', '2008-G001', '2008-G002', '2008-G003'])
         self.assertEqual([b['group'] for b in builds],
@@ -86,7 +86,7 @@ class Prince2008FamiliesTests(unittest.TestCase):
             ('2008-G001-a', None, ''), ('2008-G002-b', None, ''),
             ('2008-G003-c', None, ''),
         ], migrated=False))
-        builds = [b for b in data['builds'] if b['game'] == 'prince-2008']
+        builds = [b for b in data['builds'] if b['game'] == '2008']
         self.assertEqual([b['group'] for b in builds],
                          ['2008-G001-a', '2008-G002-b', '2008-G003-c'])
         self.assertEqual([b['variant'] for b in builds], ['a', 'b', 'c'])
@@ -105,8 +105,8 @@ class Prince2008FamiliesTests(unittest.TestCase):
 
     def test_live_catalogue_and_previews(self):
         data = json.loads((ROOT / 'data/catalogue.json').read_text(encoding='utf-8'))
-        builds = [b for b in data['builds'] if b['game'] == 'prince-2008']
-        families = [f for f in data['families'] if f['game'] == 'prince-2008']
+        builds = [b for b in data['builds'] if b['game'] == '2008']
+        families = [f for f in data['families'] if f['game'] == '2008']
         self.assertTrue(builds, 'The 2008 catalogue must contain builds')
         self.assertEqual([f['id'] for f in families], ['2008-G001', '2008-G002', '2008-G003'])
         self.assertEqual({b['family'] for b in builds}, {f['id'] for f in families})
@@ -133,10 +133,10 @@ class Prince2008FamiliesTests(unittest.TestCase):
             self.assertIn(f"'{fid}': 'assets/previews/{file}'", js)
         self.assertIn("'Classic-G04': 'Alternate Edition'", js)
         self.assertIn("'T2T-G03': 'Alternate Edition'", js)
-        self.assertIn("'prince-2008': 'PRINCE OF PERSIA (2008)'", js)
+        self.assertIn("'2008': 'PRINCE OF PERSIA (2008)'", js)
         self.assertIn('family-overview-mode', js)
         self.assertIn("$('family-back').addEventListener('click'", js)
-        self.assertIn('app.js?v=2008-editions-1', html)
+        self.assertIn('app.js?v=game-ids-1', html)
 
 
 if __name__ == '__main__':

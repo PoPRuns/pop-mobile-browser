@@ -13,7 +13,7 @@ const SRC = 'https://www.speedrun.com/pop_mobile';
 // a newly reclassified or removed JAR must not break the deployment tests.
 const example = {
   sha256: 'a'.repeat(64), crc32: 'FAFECD5C',
-  game: 'two-thrones', collection: 'T2T', family: 'T2T-G01',
+  game: 't2t', collection: 'T2T', family: 'T2T-G01',
   mainGameplayGroup: 'T2T-G01', group: 'T2T-G01-7', campaignLevels: 7,
   campaignVariant: '', campaignStatus: 'No known issue', unplayable: false,
   unclassified: false, resolution: '176x208', language: 'English'
@@ -64,23 +64,23 @@ function board(build, edition, query, category) {
   // Leaderboard links for every supported game. These are isolated contract
   // cases; they remain tested even when a group has zero live members.
   const cases = [
-    ['harem-adventures', 'HA-G01', 'HA-G01-7', 7, 'Standard', 'harem-adventures-standard', 'wk67pnxd-2lgx09en.q5vwr9nl', 'Harem Adventures'],
-    ['harem-adventures', 'HA-G02', 'HA-G02-7', 7, 'Compact', 'harem-adventures-compact', 'wk67pnxd-2lgx09en.lx52nvr1', 'Harem Adventures'],
+    ['ha', 'HA-G01', 'HA-G01-7', 7, 'Standard', 'harem-adventures-standard', 'wk67pnxd-2lgx09en.q5vwr9nl', 'Harem Adventures'],
+    ['ha', 'HA-G02', 'HA-G02-7', 7, 'Compact', 'harem-adventures-compact', 'wk67pnxd-2lgx09en.lx52nvr1', 'Harem Adventures'],
     ...[[4,'qvv5vp5q'],[6,'139n98k1'],[7,'qox6xpgq'],[8,'14omz5jq']].map(([n,choice]) =>
-      ['harem-adventures','HA-G03',`HA-G03-${n}`,n,`Alternate (${n} levels)`,`harem-adventures-alternate-${n}-levels`,`wk67pnxd-2lgx09en.${choice}`,'Harem Adventures']),
-    ['sands-of-time','SoT-G01','SoT-G01-8',8,'Standard','sands-of-time-standard','9kvmp78k-68kxk63n.ln8vx8dl','Sands of Time'],
+      ['ha','HA-G03',`HA-G03-${n}`,n,`Alternate (${n} levels)`,`harem-adventures-alternate-${n}-levels`,`wk67pnxd-2lgx09en.${choice}`,'Harem Adventures']),
+    ['sot','SoT-G01','SoT-G01-8',8,'Standard','sands-of-time-standard','9kvmp78k-68kxk63n.ln8vx8dl','Sands of Time'],
     ...[[6,'10vn4v5l'],[8,'1gnzweml']].map(([n,choice]) =>
-      ['sands-of-time','SoT-G02',`SoT-G02-${n}`,n,`Compact (${n} levels)`,`sands-of-time-compact-${n}-levels`,`9kvmp78k-68kxk63n.${choice}`,'Sands of Time']),
+      ['sot','SoT-G02',`SoT-G02-${n}`,n,`Compact (${n} levels)`,`sands-of-time-compact-${n}-levels`,`9kvmp78k-68kxk63n.${choice}`,'Sands of Time']),
     ...[[8,'qznzrvmq'],[10,'q8kvyegq']].map(([n,choice]) =>
-      ['warrior-within','WW-G01',`WW-G01-${n}`,n,`Standard (${n} levels)`,`warrior-within-standard-${n}-levels`,`rklqxvn2-yn2k47gn.${choice}`,'Warrior Within']),
+      ['ww','WW-G01',`WW-G01-${n}`,n,`Standard (${n} levels)`,`warrior-within-standard-${n}-levels`,`rklqxvn2-yn2k47gn.${choice}`,'Warrior Within']),
     ...[[6,'lr3oej2l'],[7,'qyz20x41']].map(([n,choice]) =>
-      ['warrior-within','WW-G02',`WW-G02-${n}`,n,`Compact (${n} levels)`,`warrior-within-compact-${n}-levels`,`rklqxvn2-yn2k47gn.${choice}`,'Warrior Within']),
-    ['two-thrones','T2T-G01','T2T-G01-9',9,'Standard (9 levels)','the-two-thrones-standard-9-levels','ndxmj7r2-jlz1ogxn.1dkxj4jl','The Two Thrones'],
-    ['two-thrones','T2T-G01','T2T-G01-7',7,'Standard (7 levels)','the-two-thrones-standard-7-levels','ndxmj7r2-jlz1ogxn.q5vw3pvl','The Two Thrones'],
-    ['two-thrones','T2T-G02','T2T-G02-9',9,'Compact','the-two-thrones-compact','ndxmj7r2-jlz1ogxn.lx5269g1','The Two Thrones'],
+      ['ww','WW-G02',`WW-G02-${n}`,n,`Compact (${n} levels)`,`warrior-within-compact-${n}-levels`,`rklqxvn2-yn2k47gn.${choice}`,'Warrior Within']),
+    ['t2t','T2T-G01','T2T-G01-9',9,'Standard (9 levels)','the-two-thrones-standard-9-levels','ndxmj7r2-jlz1ogxn.1dkxj4jl','The Two Thrones'],
+    ['t2t','T2T-G01','T2T-G01-7',7,'Standard (7 levels)','the-two-thrones-standard-7-levels','ndxmj7r2-jlz1ogxn.q5vw3pvl','The Two Thrones'],
+    ['t2t','T2T-G02','T2T-G02-9',9,'Compact','the-two-thrones-compact','ndxmj7r2-jlz1ogxn.lx5269g1','The Two Thrones'],
     // Alternate 7 currently has the SAME submitted URL as Compact.
-    ['two-thrones','T2T-G03','T2T-G03-7',7,'Alternate (7 levels)','the-two-thrones-compact','ndxmj7r2-jlz1ogxn.lx5269g1','The Two Thrones'],
-    ['two-thrones','T2T-G03','T2T-G03-6',6,'Alternate (6 levels)','the-two-thrones-alternate-6-levels','ndxmj7r2-jlz1ogxn.14omwpkq','The Two Thrones'],
+    ['t2t','T2T-G03','T2T-G03-7',7,'Alternate (7 levels)','the-two-thrones-compact','ndxmj7r2-jlz1ogxn.lx5269g1','The Two Thrones'],
+    ['t2t','T2T-G03','T2T-G03-6',6,'Alternate (6 levels)','the-two-thrones-alternate-6-levels','ndxmj7r2-jlz1ogxn.14omwpkq','The Two Thrones'],
     ['classic','Classic-G01','Classic-G01-14',14,'Standard (14 levels)','classic-standard-14-levels','vdoo0mvd-dlo1pk58.q5vj447l','Classic'],
     ['classic','Classic-G01','Classic-G01-8-a',8,'Standard (8 levels, version 1)','classic-standard-8-levels-version-1','vdoo0mvd-dlo1pk58.lx57gg31','Classic'],
     ['classic','Classic-G01','Classic-G01-8-b',8,'Standard (8 levels, version 2)','classic-standard-8-levels-version-2','vdoo0mvd-dlo1pk58.192oxrkq','Classic'],
@@ -91,10 +91,10 @@ function board(build, edition, query, category) {
     ['classic','Classic-G03','Classic-G03-7',7,'Compact (7 levels)','classic-compact-7-levels','vdoo0mvd-dlo1pk58.q75m22p1','Classic'],
     ['classic','Classic-G04','Classic-G04-6',6,'Alternate (6 levels)','classic-alternate-6-levels','vdoo0mvd-dlo1pk58.1gnz996l','Classic'],
     ...[[11,'ln8je2jl'],[9,'10vk6r2l'],[7,'qj7k253q'],[4,'q656vjjl']].map(([n,choice]) =>
-      ['prince-2008','2008-G001',`2008-G001-${n}`,n,`Standard (${n} levels)`,`2008-standard-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008']),
-    ['prince-2008','2008-G002','2008-G002-7',7,'Compact','2008-compact','w20wpv5d-5ly4jj2l.lmo029m1','2008'],
+      ['2008','2008-G001',`2008-G001-${n}`,n,`Standard (${n} levels)`,`2008-standard-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008']),
+    ['2008','2008-G002','2008-G002-7',7,'Compact','2008-compact','w20wpv5d-5ly4jj2l.lmo029m1','2008'],
     ...[[6,'1w4x70vq'],[4,'qox6jvxq']].map(([n,choice]) =>
-      ['prince-2008','2008-G003',`2008-G003-${n}`,n,`Alternate (${n} levels)`,`2008-alternate-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008'])
+      ['2008','2008-G003',`2008-G003-${n}`,n,`Alternate (${n} levels)`,`2008-alternate-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008'])
   ];
   for (const [game,family,group,levels,edition,slug,variable,category] of cases) {
     board(make(game,family,group,levels), edition, `?h=${slug}&x=${variable}`, category);
@@ -102,16 +102,16 @@ function board(build, edition, query, category) {
 
   // Shared Compact boards must not depend on JAR campaign length or subgroup.
   for (const [game,family,group,levels,edition,slug,variable,category] of cases.filter(c =>
-    (c[0] === 'two-thrones' || c[0] === 'prince-2008') && c[4] === 'Compact')) {
+    (c[0] === 't2t' || c[0] === '2008') && c[4] === 'Compact')) {
     board(make(game,family,`${family}-6`,6), edition, `?h=${slug}&x=${variable}`, category);
     board(make(game,family,`${family}-unknown`,null), edition, `?h=${slug}&x=${variable}`, category);
   }
-  const standard = make('two-thrones','T2T-G01','T2T-G01-9',9);
+  const standard = make('t2t','T2T-G01','T2T-G01-9',9);
   assert.equal(leaderboardUrl({...standard,campaignLevels: 12}), null);
   assert.equal(leaderboardUrl({...standard,campaignLevels: null}), null);
-  assert.equal(leaderboardUrl(make('two-thrones','T2T-G03','T2T-G03-9',9)), null,
+  assert.equal(leaderboardUrl(make('t2t','T2T-G03','T2T-G03-9',9)), null,
     'Removed Alternate 9 category must not link');
-  assert.equal(leaderboardUrl(make('two-thrones','T2T-G01','T2T-G01-unknown',null)), null);
+  assert.equal(leaderboardUrl(make('t2t','T2T-G01','T2T-G01-unknown',null)), null);
   assert.equal(leaderboardUrl(make('classic','Classic-G01','Classic-G01-8',8)), null,
     'Unversioned Classic Standard 8 must not link');
   assert.equal(leaderboardUrl(make('classic','Classic-G01','Classic-G01-8-a',7)), null,
@@ -120,23 +120,23 @@ function board(build, edition, query, category) {
     'Classic family must agree with group');
   assert.notEqual(leaderboardUrl(make('classic','Classic-G01','Classic-G01-8-a',8)),
     leaderboardUrl(make('classic','Classic-G01','Classic-G01-8-b',8)));
-  const standard11 = make('prince-2008','2008-G001','2008-G001-11',11);
+  const standard11 = make('2008','2008-G001','2008-G001-11',11);
   assert.equal(leaderboardUrl({...standard11,group:'2008-G001-9'}), null);
   assert.equal(leaderboardUrl({...standard11,campaignLevels:12,group:'2008-G001-12'}), null);
-  assert.equal(leaderboardUrl({...standard11,game:'forgotten-sands'}), null);
-  assert.equal(leaderboardUrl(make('prince-2008','2008-G003','2008-G003-unknown',null)), null);
+  assert.equal(leaderboardUrl({...standard11,game:'tfs'}), null);
+  assert.equal(leaderboardUrl(make('2008','2008-G003','2008-G003-unknown',null)), null);
 
   // A combined JAR must give two independent component result cards. The
   // contents of the live workbook can change; use an explicit supported pack
   // fixture to test the leaderboard behavior.
   const pack = {
-    ...example, game: 'classic-two-thrones', family: 'C+T2T-G01',
+    ...example, game: 't2t-classic', family: 'C+T2T-G01',
     group: 'C+T2T-G01', notesGameplay2: 'T2T: G01, Classic: G01',
     t2tCampaignLevels: 9, campaignLevels: 8, campaignVariant: 'CL-02'
   };
   assert.equal(leaderboardUrl(pack), null);
   let [t2t, classic] = componentsForBuild(pack);
-  assert.equal(t2t.game, 'two-thrones');
+  assert.equal(t2t.game, 't2t');
   assert.equal(classic.game, 'classic');
   assert.equal(t2t.group, 'T2T-G01-9');
   assert.equal(classic.group, 'Classic-G01-8-a');
@@ -159,10 +159,10 @@ function board(build, edition, query, category) {
 
   // Live pack records must still split correctly and preserve identical hashes,
   // even when a new research status makes one/both components SRC-ineligible.
-  for (const b of builds.filter(b => b.game === 'classic-two-thrones')) {
+  for (const b of builds.filter(b => b.game === 't2t-classic')) {
     const [first, second, third] = componentsForBuild(b);
     assert.equal(third, undefined);
-    assert.equal(first.game, 'two-thrones');
+    assert.equal(first.game, 't2t');
     assert.equal(second.game, 'classic');
     for (const component of [first,second]) {
       assert.equal(component.sha256, b.sha256);
@@ -173,7 +173,7 @@ function board(build, edition, query, category) {
     }
   }
   const html = fs.readFileSync('identify.html','utf8');
-  assert.ok(html.includes('assets/identify.js?v=t2t-compact-1'),
+  assert.ok(html.includes('assets/identify.js?v=game-ids-1'),
     'Identifier page must load the updated mapping script');
   console.log(`JAR identifier tests passed (${builds.length} SHA-256 lookups; ${cases.length} SRC mapping fixtures).`);
 })().catch(err => {console.error(err); process.exitCode = 1;});

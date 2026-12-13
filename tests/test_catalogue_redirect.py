@@ -57,7 +57,7 @@ async function run(url, response = {ok:true, json:async()=>data}) {
 }
 (async()=>{
   for (const root of ['https://popruns.github.io/pop-mobile-browser/', 'http://localhost:8000/']) {
-    for (const query of ['?game=harem-adventuress','?game=','?game=unknown&sha256=123#group/foo']) {
+    for (const query of ['?game=has','?game=','?game=unknown&sha256=123#group/foo']) {
       const result = await run(root+'catalogue.html'+query);
       assert.deepEqual(result.redirects,[root+'index.html']);
       assert.equal(result.workerCalls,0);
@@ -72,22 +72,35 @@ async function run(url, response = {ok:true, json:async()=>data}) {
       assert.equal(result.workerCalls,1);
       assert.equal(result.unplayableHidden, !data.builds.some(b => b.game === game.id && b.unplayable), game.id);
     }
+    // Existing bookmarks using the pre-abbreviation URLs must still load.
+    const oldIds = {
+      'harem-adventures': 'ha', 'sands-of-time': 'sot',
+      'warrior-within': 'ww', 'two-thrones': 't2t',
+      'classic-two-thrones': 't2t-classic', 'prince-2008': '2008',
+      'forgotten-sands': 'tfs', 'needs-review': 'others'
+    };
+    for (const [oldId, newId] of Object.entries(oldIds)) {
+      const result = await run(root+'catalogue.html?game='+oldId);
+      assert.deepEqual(result.redirects,[], oldId);
+      assert.equal(result.count,expectedCount(data.games.find(g => g.id === newId)),oldId);
+      assert.equal(result.workerCalls,1,oldId);
+    }
     const fixture = structuredClone(data);
     const refs = ['07BC5C65','72001488'];
-    const builds = refs.map(crc => fixture.builds.find(b => b.game === 'prince-2008' && b.crc32 === crc));
+    const builds = refs.map(crc => fixture.builds.find(b => b.game === '2008' && b.crc32 === crc));
     assert.ok(builds.every(Boolean));
     fixture.relatedFiles = [
-      {game:'prince-2008',group:builds[0].group,relatedBuildCrc32s:refs,filename:'both.apk',platform:'Android'},
-      {game:'prince-2008',group:builds[0].group,relatedBuildCrc32s:[refs[0]],filename:'single.apk',platform:'Android'},
-      {game:'prince-2008',group:builds[0].group,filename:'group.cab',platform:'Windows Mobile'},
-      {game:'prince-2008',group:'2008-NJ01',actualGame:'Separate game',filename:'native.sis',platform:'Symbian'},
-      {game:'prince-2008',group:refs.join('; '),filename:'legacy.apk',platform:'Android'},
+      {game:'2008',group:builds[0].group,relatedBuildCrc32s:refs,filename:'both.apk',platform:'Android'},
+      {game:'2008',group:builds[0].group,relatedBuildCrc32s:[refs[0]],filename:'single.apk',platform:'Android'},
+      {game:'2008',group:builds[0].group,filename:'group.cab',platform:'Windows Mobile'},
+      {game:'2008',group:'2008-NJ01',actualGame:'Separate game',filename:'native.sis',platform:'Symbian'},
+      {game:'2008',group:refs.join('; '),filename:'legacy.apk',platform:'Android'},
     ];
-    const links = await run(root+'catalogue.html?game=prince-2008', {ok:true,json:async()=>fixture});
+    const links = await run(root+'catalogue.html?game=2008', {ok:true,json:async()=>fixture});
     const sections = links.relatedHtml.split('<section class="related-group">').slice(1);
     assert.equal(sections.length,4);
     for (const b of builds) {
-      assert.ok(sections[0].includes(`href="?game=prince-2008&amp;sha256=${b.sha256}">${b.crc32} →</a>`));
+      assert.ok(sections[0].includes(`href="?game=2008&amp;sha256=${b.sha256}">${b.crc32} →</a>`));
     }
     assert.ok(sections[0].includes('both.apk') && sections[0].includes('legacy.apk'));
     assert.ok(sections[1].includes('single.apk') && sections[1].includes(builds[0].sha256));
@@ -95,9 +108,9 @@ async function run(url, response = {ok:true, json:async()=>data}) {
     assert.ok(sections[2].includes(`href="#group/${builds[0].group}"`));
     assert.ok(!sections[3].includes('<a '));
     const defaultGame = await run(root+'catalogue.html');
-    assert.equal(defaultGame.count,expectedCount(data.games.find(g => g.id === 'harem-adventures')));
+    assert.equal(defaultGame.count,expectedCount(data.games.find(g => g.id === 'ha')));
     assert.equal(defaultGame.familyOverview,
-      (data.families || []).some(f => f.game === 'harem-adventures'));
+      (data.families || []).some(f => f.game === 'ha'));
     assert.deepEqual(defaultGame.redirects,[]);
     const failure = await run(root+'catalogue.html?game=unknown',{ok:false,status:503});
     assert.equal(failure.count,'COULD NOT LOAD CATALOGUE');

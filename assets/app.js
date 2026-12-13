@@ -77,7 +77,7 @@
     const currentGameTitle = data.game.ungrouped ? 'Others' : data.game.title;
     document.title = `PoP Mobile · ${currentGameTitle}`;
     $('game-title').textContent = currentGameTitle;
-    $('result-dataset').textContent = ({'sands-of-time': 'SANDS OF TIME', 'warrior-within': 'WARRIOR WITHIN', 'two-thrones': 'THE TWO THRONES', 'prince-2008': 'PRINCE OF PERSIA (2008)'})[data.game.id] || data.game.sheet.toUpperCase();
+    $('result-dataset').textContent = ({'sot': 'SANDS OF TIME', 'ww': 'WARRIOR WITHIN', 't2t': 'THE TWO THRONES', '2008': 'PRINCE OF PERSIA (2008)'})[data.game.id] || data.game.sheet.toUpperCase();
     state.buildMap = new Map(data.builds.map(b => [b.id, b]));
     state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     if (data.relatedFiles.length) {
@@ -753,8 +753,17 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const entire = await response.json();
       if (!Array.isArray(entire.groups) || !Array.isArray(entire.builds) || !Array.isArray(entire.games)) throw new Error('Invalid full-catalogue format');
-      const requested = new URLSearchParams(location.search).get('game') ?? 'harem-adventures';
-      const game = entire.games.find(g => g.id === requested);
+      // Accept bookmarks using the original catalogue IDs as well as the
+      // current speedrun.com-style abbreviations.
+      const legacyGames = {
+        'harem-adventures': 'ha', 'sands-of-time': 'sot',
+        'warrior-within': 'ww', 'two-thrones': 't2t',
+        'classic-two-thrones': 't2t-classic', 'prince-2008': '2008',
+        'forgotten-sands': 'tfs', 'needs-review': 'others'
+      };
+      const requested = new URLSearchParams(location.search).get('game') ?? 'ha';
+      const gameId = legacyGames[requested] || requested;
+      const game = entire.games.find(g => g.id === gameId);
       if (!game) {
         location.replace(new URL('index.html', location.href).href);
         return;

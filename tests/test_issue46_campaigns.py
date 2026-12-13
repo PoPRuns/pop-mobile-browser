@@ -73,7 +73,7 @@ class CampaignTests(unittest.TestCase):
         builds = data['builds']
         self.assertEqual(len(builds), data['stats']['builds'])
         self.assertEqual(len({b['sha256'] for b in builds}), len(builds))
-        self.assertTrue(all(b['t2tCampaignLevels'] is None or b['game'] == 'classic-two-thrones'
+        self.assertTrue(all(b['t2tCampaignLevels'] is None or b['game'] == 't2t-classic'
                             for b in builds))
         self.assertTrue(all(b['campaignLevels'] is None or
                             isinstance(b['campaignLevels'], int) and b['campaignLevels'] > 0

@@ -65,7 +65,7 @@ class RepositoryReadinessTests(unittest.TestCase):
 
     def test_only_one_identical_cover_file(self):
         home = (ROOT / 'assets/home.js').read_text(encoding='utf8')
-        self.assertIn("'classic-two-thrones':'two-thrones.jpg'", home)
+        self.assertIn("'t2t-classic':'two-thrones.jpg'", home)
         self.assertFalse((ROOT / 'assets/covers/classic-two-thrones.jpg').exists())
 
 

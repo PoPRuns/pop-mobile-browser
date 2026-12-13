@@ -57,11 +57,11 @@ class FullCatalogueTests(unittest.TestCase):
    self.assertIn(build['sha256'],groups[build['group']]['buildIds'])
    self.assertTrue(all(url.startswith('https://archive.org/download/') for url in build['urls']))
  def test_needs_review_is_not_a_gameplay_group(self):
-  unclassified=[b for b in DATA['builds'] if b['game']=='needs-review']
-  self.assertEqual(len(unclassified), next(g for g in DATA['games'] if g['id']=='needs-review')['count'])
+  unclassified=[b for b in DATA['builds'] if b['game']=='others']
+  self.assertEqual(len(unclassified), next(g for g in DATA['games'] if g['id']=='others')['count'])
   self.assertTrue(all(b['unclassified'] for b in unclassified))
-  self.assertTrue(all(g['unclassified'] for g in DATA['groups'] if g['game']=='needs-review'))
-  self.assertEqual(next(g for g in DATA['games'] if g['id']=='needs-review')['groups'],0)
+  self.assertTrue(all(g['unclassified'] for g in DATA['groups'] if g['game']=='others'))
+  self.assertEqual(next(g for g in DATA['games'] if g['id']=='others')['groups'],0)
  def test_compact_catalogue_matches_home_navigation(self):
   home=(ROOT/'index.html').read_text()
   catalogue=(ROOT/'catalogue.html').read_text()

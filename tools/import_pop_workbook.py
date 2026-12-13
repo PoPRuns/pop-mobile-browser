@@ -8,15 +8,15 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 COLLECTIONS = [
- ('Harem Adventures','harem-adventures','Prince of Persia: Harem Adventures','2003–2004','Early mobile Prince of Persia editions and device variants.'),
- ('SoT','sands-of-time','Prince of Persia: The Sands of Time','2003','Explore the Sands of Time Java ME releases.'),
- ('WW','warrior-within','Prince of Persia: Warrior Within','2004','Warrior Within releases across Java-enabled phones.'),
- ('T2T','two-thrones','Prince of Persia: The Two Thrones','2005','The Two Thrones mobile versions and their many builds.'),
+ ('Harem Adventures','ha','Prince of Persia: Harem Adventures','2003–2004','Early mobile Prince of Persia editions and device variants.'),
+ ('SoT','sot','Prince of Persia: The Sands of Time','2003','Explore the Sands of Time Java ME releases.'),
+ ('WW','ww','Prince of Persia: Warrior Within','2004','Warrior Within releases across Java-enabled phones.'),
+ ('T2T','t2t','Prince of Persia: The Two Thrones','2005','The Two Thrones mobile versions and their many builds.'),
  ('Classic','classic','Prince of Persia: Classic','2007','Classic reimagined for Java ME devices.'),
- ('Classic + T2T','classic-two-thrones','Prince of Persia: Classic + The Two Thrones','2007','The two-in-one mobile pack.'),
- ('2008','prince-2008','Prince of Persia (2008)','2008','The 2008 mobile adaptation.'),
- ('TFS','forgotten-sands','Prince of Persia: The Forgotten Sands','2010','The Forgotten Sands across phones, languages and devices.'),
- ('Other','needs-review','Others','—','Console emulator wrappers, mods, reskins and related applications.'),
+ ('Classic + T2T','t2t-classic','Prince of Persia: Classic + The Two Thrones','2007','The two-in-one mobile pack.'),
+ ('2008','2008','Prince of Persia (2008)','2008','The 2008 mobile adaptation.'),
+ ('TFS','tfs','Prince of Persia: The Forgotten Sands','2010','The Forgotten Sands across phones, languages and devices.'),
+ ('Other','others','Others','—','Console emulator wrappers, mods, reskins and related applications.'),
 ]
 FIELDS=['group','name','displayTitle','version','vendor','cldc','midp','resolution','language',
         'aboutName','aboutVersion','aboutAuthor','sourceFilenames','oldFilename','archivePaths',

@@ -112,11 +112,11 @@
     'Classic-G04-6': {name: 'Alternate (6 levels)', levels: 6}
   });
   const categories = Object.freeze({
-    'harem-adventures': 'Harem Adventures', 'sands-of-time': 'Sands of Time',
-    'warrior-within': 'Warrior Within', 'two-thrones': 'The Two Thrones',
-    'classic': 'Classic', 'prince-2008': '2008', 'forgotten-sands': 'The Forgotten Sands'
+    'ha': 'Harem Adventures', 'sot': 'Sands of Time',
+    'ww': 'Warrior Within', 't2t': 'The Two Thrones',
+    'classic': 'Classic', '2008': '2008', 'tfs': 'The Forgotten Sands'
   });
-  const familyGames = {HA: 'harem-adventures', SoT: 'sands-of-time', WW: 'warrior-within', T2T: 'two-thrones', '2008': 'prince-2008'};
+  const familyGames = {HA: 'ha', SoT: 'sot', WW: 'ww', T2T: 't2t', '2008': '2008'};
   function srcClassification(b) {
     const category = categories[b.game] || null;
     const family = b.mainGameplayGroup || b.family;
@@ -135,7 +135,7 @@
     if (!edition || familyGames[family.split('-')[0]] !== b.game) return {category, edition: null, note: ''};
     // 2008 subgroups must agree with the reviewed edition and campaign length.
     // Compact has no level-specific SRC category, so only its family is checked.
-    if (b.game === 'prince-2008') {
+    if (b.game === '2008') {
       const expectedGroup = edition.suffix ? `${family}-${b.campaignLevels}` : family;
       if (typeof b.group !== 'string' ||
           !(b.group === expectedGroup || b.group.startsWith(`${expectedGroup}-`))) {
@@ -157,7 +157,7 @@
   // "Notes #2 (gameplay)" records each component's independently reviewed
   // family; the Classic and T2T campaign-length columns are also separate.
   function componentsForBuild(b) {
-    if (b.game !== 'classic-two-thrones') return [b];
+    if (b.game !== 't2t-classic') return [b];
     const note = /^T2T:\s*(G0[1-3]),\s*Classic:\s*(G0[1-4])$/i.exec((b.notesGameplay2 || '').trim());
     const hasReviewedGroup = /^C\+T2T-G0[12](?:-[a-z])?$/.test(b.group || '');
     const t2tFamily = note && hasReviewedGroup ? `T2T-${note[1].toUpperCase()}` : null;
@@ -183,7 +183,7 @@
       packEdition: name && levels ? `${name} (${levels} levels)` : null
     });
     return [
-      part('two-thrones', t2tFamily, t2tGroup, t2tLevels, t2tName),
+      part('t2t', t2tFamily, t2tGroup, t2tLevels, t2tName),
       part('classic', classicFamily, classicGroup, classicLevels, classicName)
     ];
   }
@@ -308,7 +308,7 @@
       if (matches.length) {
         $('identify-status').textContent = matches.length > 1
           ? `${matches.length} matches. Select your JAR to resolve the ambiguity.`
-          : matches[0].game === 'classic-two-thrones'
+          : matches[0].game === 't2t-classic'
             ? `Found in the catalogue of ${data.builds.length} builds. This 2-in-1 JAR has separate leaderboards for The Two Thrones and Classic.`
             : `Found in the catalogue of ${data.builds.length} builds.`;
         results.append(...matches.flatMap(b => componentsForBuild(b).map(

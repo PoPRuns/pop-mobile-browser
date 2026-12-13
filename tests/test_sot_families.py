@@ -38,8 +38,8 @@ class SandsOfTimeFamilyTests(unittest.TestCase):
             target = Path(temp) / 'catalogue.json'
             workbook.save(source)
             data = importer.convert(source, target)
-            families = [f for f in data['families'] if f['game'] == 'sands-of-time']
-            builds = [b for b in data['builds'] if b['game'] == 'sands-of-time']
+            families = [f for f in data['families'] if f['game'] == 'sot']
+            builds = [b for b in data['builds'] if b['game'] == 'sot']
             self.assertEqual([f['id'] for f in families], ['SoT-G01', 'SoT-G02'])
             self.assertEqual([f['count'] for f in families], [2, 2])
             self.assertEqual([b['group'] for b in builds],
@@ -69,8 +69,8 @@ class SandsOfTimeFamilyTests(unittest.TestCase):
             self.assertIn(f"'{family}': '{label}'", js)
         card_renderer = js.split('  function renderFamilyCard(', 1)[1].split('  function render() {', 1)[0]
         self.assertNotIn('family-card-code', card_renderer)
-        self.assertIn("'sands-of-time': 'SANDS OF TIME'", js)
-        self.assertIn("'warrior-within': 'WARRIOR WITHIN'", js)
+        self.assertIn("'sot': 'SANDS OF TIME'", js)
+        self.assertIn("'ww': 'WARRIOR WITHIN'", js)
         self.assertIn('const hasFamilies = families.length > 0;', js)
         self.assertIn('family-overview-mode', js)
         for name in ('sot-g01.png', 'sot-g02.png'):

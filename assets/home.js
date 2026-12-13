@@ -3,10 +3,10 @@
   const $ = id => document.getElementById(id);
   const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const COVER = {
-    'sands-of-time':'sands-of-time.jpg','warrior-within':'warrior-within.jpg',
-    'two-thrones':'two-thrones.jpg','prince-2008':'prince-2008.jpg',
-    'forgotten-sands':'forgotten-sands.jpg','classic':'classic.jpg',
-    'classic-two-thrones':'two-thrones.jpg'
+    'sot':'sands-of-time.jpg','ww':'warrior-within.jpg',
+    't2t':'two-thrones.jpg','2008':'prince-2008.jpg',
+    'tfs':'forgotten-sands.jpg','classic':'classic.jpg',
+    't2t-classic':'two-thrones.jpg'
   };
   // Backgrounds and logos of the PoPRuns home page, loaded from the site that serves the shared navbar
   const SHARED_IMAGES = (() => {
@@ -17,14 +17,14 @@
   const HAREM_LOGO = 'pop_harem_logo.webp';
   const T2T_LOGO = 'pop_t2t_logo.webp';
   const SHARED_ART = {
-    'harem-adventures': {bg:'pop1_bg.webp', logo:HAREM_LOGO, logoClass:'logo-harem'},
+    'ha': {bg:'pop1_bg.webp', logo:HAREM_LOGO, logoClass:'logo-harem'},
     'classic': {bg:'pop_sot_bg.jpg', logo:CLASSIC_LOGO, logoClass:'logo-classic'},
-    'sands-of-time': {bg:'pop_sot_bg.jpg', logo:'pop_sot_logo.webp', logoClass:'logo-sot'},
-    'warrior-within': {bg:'pop_ww_bg.webp', logo:'pop_ww_logo.webp'},
-    'two-thrones': {bg:'pop_t2t_bg.webp', logo:T2T_LOGO},
-    'classic-two-thrones': {bg:'pop_t2t_bg.webp', logos:[CLASSIC_LOGO, '+', T2T_LOGO]},
-    'prince-2008': {bg:'pop_2008_bg.webp', logo:'pop_2008.webp'},
-    'forgotten-sands': {bg:'pop_tfs_bg.webp', logo:'pop_tfs_logo.webp'}
+    'sot': {bg:'pop_sot_bg.jpg', logo:'pop_sot_logo.webp', logoClass:'logo-sot'},
+    'ww': {bg:'pop_ww_bg.webp', logo:'pop_ww_logo.webp'},
+    't2t': {bg:'pop_t2t_bg.webp', logo:T2T_LOGO},
+    't2t-classic': {bg:'pop_t2t_bg.webp', logos:[CLASSIC_LOGO, '+', T2T_LOGO]},
+    '2008': {bg:'pop_2008_bg.webp', logo:'pop_2008.webp'},
+    'tfs': {bg:'pop_tfs_bg.webp', logo:'pop_tfs_logo.webp'}
   };
   async function init() {
     try {

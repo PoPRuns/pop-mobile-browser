@@ -56,8 +56,8 @@ class ClassicT2TFamiliesTests(unittest.TestCase):
 
     def test_two_editions_keep_workbook_groups_and_two_campaign_counts(self):
         data = self.convert(self.workbook(['C+T2T-G01', 'C+T2T-G01', 'C+T2T-G02']))
-        builds = [b for b in data['builds'] if b['game'] == 'classic-two-thrones']
-        families = [f for f in data['families'] if f['game'] == 'classic-two-thrones']
+        builds = [b for b in data['builds'] if b['game'] == 't2t-classic']
+        families = [f for f in data['families'] if f['game'] == 't2t-classic']
         self.assertEqual([f['id'] for f in families], ['C+T2T-G01', 'C+T2T-G02'])
         self.assertEqual([f['count'] for f in families], [2, 1])
         self.assertEqual([f['image'] for f in families], [
@@ -76,7 +76,7 @@ class ClassicT2TFamiliesTests(unittest.TestCase):
 
     def test_legacy_workbook_keeps_edition_grouping(self):
         data = self.convert(self.workbook(['C+T2T-G01-a', 'C+T2T-G02-b'], migrated=False))
-        builds = [b for b in data['builds'] if b['game'] == 'classic-two-thrones']
+        builds = [b for b in data['builds'] if b['game'] == 't2t-classic']
         self.assertEqual([b['group'] for b in builds], ['C+T2T-G01-a', 'C+T2T-G02-b'])
         self.assertEqual([b['family'] for b in builds], ['C+T2T-G01', 'C+T2T-G02'])
         self.assertEqual([b['variant'] for b in builds], ['a', 'b'])
@@ -93,8 +93,8 @@ class ClassicT2TFamiliesTests(unittest.TestCase):
 
     def test_real_catalogue_previews_and_hashes(self):
         data = json.loads((ROOT / 'data/catalogue.json').read_text(encoding='utf-8'))
-        builds = [b for b in data['builds'] if b['game'] == 'classic-two-thrones']
-        families = [f for f in data['families'] if f['game'] == 'classic-two-thrones']
+        builds = [b for b in data['builds'] if b['game'] == 't2t-classic']
+        families = [f for f in data['families'] if f['game'] == 't2t-classic']
         self.assertTrue(builds)
         self.assertEqual([f['id'] for f in families], ['C+T2T-G01', 'C+T2T-G02'])
         self.assertEqual(sum(f['count'] for f in families), len(builds))
@@ -118,7 +118,7 @@ class ClassicT2TFamiliesTests(unittest.TestCase):
             self.assertIn(f"'{fid}': 'assets/previews/{image}'", js)
         self.assertIn("classList.toggle('two-family-overview-mode', overviewMode && families.length === 2)", js)
         self.assertIn("$('family-back').addEventListener('click'", js)
-        self.assertIn('app.js?v=2008-editions-1', html)
+        self.assertIn('app.js?v=game-ids-1', html)
 
 
 if __name__ == '__main__':

@@ -58,10 +58,10 @@ async function run(gameId) {
   // Allow the asynchronous catalogue fetch and initialize() to complete.
   await new Promise(resolve => setImmediate(resolve));
   const families = data.families.filter(f => f.game === gameId);
-  const campaignValue = b => gameId === 'classic-two-thrones'
+  const campaignValue = b => gameId === 't2t-classic'
     ? `${b.campaignLevels ?? 'unknown'}+${b.t2tCampaignLevels ?? 'unknown'}`
     : String(b.campaignLevels ?? 'unknown');
-  const contentValue = b => gameId === 'classic-two-thrones'
+  const contentValue = b => gameId === 't2t-classic'
     ? `${b.campaignVariant || 'unknown'} / ${b.t2tCampaignVariant || 'unknown'}`
     : b.campaignVariant || 'unknown';
   assert.ok(families.length >= 2, `test requires family cards for ${gameId}`);
@@ -155,7 +155,7 @@ async function run(gameId) {
   assert.equal(get('empty-state').hidden, playable.length !== 0);
 }
 (async () => {
-  for (const id of ['harem-adventures', 'sands-of-time', 'warrior-within', 'two-thrones', 'classic', 'classic-two-thrones', 'prince-2008']) {
+  for (const id of ['ha', 'sot', 'ww', 't2t', 'classic', 't2t-classic', '2008']) {
     await run(id);
   }
 })().catch(err => {console.error(err); process.exitCode = 1;});

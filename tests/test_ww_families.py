@@ -51,8 +51,8 @@ class WarriorWithinFamilyTests(unittest.TestCase):
             wb.save(path)
             data = importer.convert(path, out)
             self.assertTrue(out.is_file())
-        builds = [b for b in data['builds'] if b['game'] == 'warrior-within']
-        families = [f for f in data['families'] if f['game'] == 'warrior-within']
+        builds = [b for b in data['builds'] if b['game'] == 'ww']
+        families = [f for f in data['families'] if f['game'] == 'ww']
         self.assertEqual([b['group'] for b in builds], ['WW-G01-a', 'WW-G01-b', 'WW-G02-c', 'WW-G02-d'])
         self.assertEqual([b['family'] for b in builds], ['WW-G01', 'WW-G01', 'WW-G02', 'WW-G02'])
         self.assertEqual([b['variant'] for b in builds], ['a', 'b', 'c', 'd'])
@@ -83,7 +83,7 @@ class WarriorWithinFamilyTests(unittest.TestCase):
             self.assertGreater((ROOT / 'assets/previews' / f'{fid.lower()}.png').stat().st_size, 1000)
         self.assertIn('families.length === 2', js)
         self.assertIn('body.two-family-overview-mode .family-grid', css)
-        self.assertIn("'warrior-within': 'WARRIOR WITHIN'", js)
+        self.assertIn("'ww': 'WARRIOR WITHIN'", js)
         self.assertIn("'HA-G03': 'Alternate Edition'", js)
         self.assertIn("'SoT-G01': 'Standard Edition'", js)
 

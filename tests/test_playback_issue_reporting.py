@@ -33,7 +33,7 @@ const context = {
 vm.createContext(context);
 vm.runInContext(source.slice(start, end), context);
 const testBuild = {
-  game: 'warrior-within', name: 'PrinceWW',
+  game: 'ww', name: 'PrinceWW',
   sourceFilenames: 'PrinceWW (Gameloft).jar', vendor: 'Gameloft',
   version: '1.0', size: 123456, language: 'English',
   resolution: '130x130', fpsLimit: 15,
@@ -50,7 +50,7 @@ for (const expected of [
     'PrinceWW (Gameloft).jar', 'Vendor: Gameloft', 'Version: 1.0',
     'Catalogued screen: 130x130', 'Emulator screen: 208x208',
     'FPS limit: 15', testBuild.sha256,
-    'catalogue.html?game=warrior-within&sha256=' + testBuild.sha256
+    'catalogue.html?game=ww&sha256=' + testBuild.sha256
 ]) assert.ok(metadata.includes(expected), expected);
 console.log('Playback issue URL and metadata OK');
 """

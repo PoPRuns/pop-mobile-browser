@@ -53,8 +53,8 @@ class TwoThronesFamilyTests(unittest.TestCase):
             wb.save(source)
             data = importer.convert(source, output)
             self.assertTrue(output.exists())
-        builds = [b for b in data['builds'] if b['game'] == 'two-thrones']
-        families = [f for f in data['families'] if f['game'] == 'two-thrones']
+        builds = [b for b in data['builds'] if b['game'] == 't2t']
+        families = [f for f in data['families'] if f['game'] == 't2t']
         self.assertEqual([f['id'] for f in families], ['T2T-G01', 'T2T-G02', 'T2T-G03'])
         self.assertEqual([f['count'] for f in families], [2, 1, 2])
         self.assertEqual([f['image'] for f in families], [
@@ -80,8 +80,8 @@ class TwoThronesFamilyTests(unittest.TestCase):
 
     def test_live_catalogue_family_integrity_and_preview_files(self):
         data = json.loads((ROOT / 'data/catalogue.json').read_text(encoding='utf-8'))
-        builds = [b for b in data['builds'] if b['game'] == 'two-thrones']
-        families = [f for f in data['families'] if f['game'] == 'two-thrones']
+        builds = [b for b in data['builds'] if b['game'] == 't2t']
+        families = [f for f in data['families'] if f['game'] == 't2t']
         self.assertEqual([f['id'] for f in families], ['T2T-G01', 'T2T-G02', 'T2T-G03'])
         self.assertEqual(sum(f['count'] for f in families), len(builds))
         for family in families:
@@ -100,7 +100,7 @@ class TwoThronesFamilyTests(unittest.TestCase):
         ]:
             self.assertIn(f"'{fid}': '{label}'", js)
             self.assertIn(f"'{fid}': 'assets/previews/{fid.lower()}.png'", js)
-        self.assertIn("'two-thrones': 'THE TWO THRONES'", js)
+        self.assertIn("'t2t': 'THE TWO THRONES'", js)
         self.assertIn('const hasFamilies = families.length > 0;', js)
         self.assertIn('family-overview-mode', js)
         self.assertIn("$('family-back').addEventListener('click'", js)

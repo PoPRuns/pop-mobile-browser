@@ -33,8 +33,8 @@ class OtherCollectionTests(unittest.TestCase):
                 w = Workbook()
                 w.remove(w.active)
                 for name, slug, *_ in COLLECTIONS:
-                    sheet = w.create_sheet(tab if slug == 'needs-review' else name)
-                    if slug == 'needs-review':
+                    sheet = w.create_sheet(tab if slug == 'others' else name)
+                    if slug == 'others':
                         sheet.append(['Applet Name', 'Notes (general)', 'Notes (gameplay)', 'Size (Bytes)', 'SHA-256'])
                         for i, (note, _) in enumerate(CASES, 1):
                             sheet.append([f'Build {i}', note, 'Limit FPS to 15', 100, f'{i:064x}'])
@@ -45,7 +45,7 @@ class OtherCollectionTests(unittest.TestCase):
                 w.close()
                 with contextlib.redirect_stdout(io.StringIO()):
                     result = convert(path, root / 'catalogue.json')
-                game = next(g for g in result['games'] if g['id'] == 'needs-review')
+                game = next(g for g in result['games'] if g['id'] == 'others')
                 self.assertEqual(game['title'], 'Others')
                 self.assertEqual(game['sheet'], 'Other')
                 self.assertTrue(game['ungrouped'])
@@ -56,7 +56,7 @@ class OtherCollectionTests(unittest.TestCase):
                     self.assertEqual(b['otherType'], label)
                     self.assertTrue(b['unclassified'])
                     self.assertEqual(b['collection'], 'Other')
-                    self.assertEqual(b['game'], 'needs-review')
+                    self.assertEqual(b['game'], 'others')
                     self.assertEqual(b['fpsLimit'], 15)
                     self.assertEqual(b['unplayable'], label == 'Trivia Game')
                 self.assertEqual(result['stats']['groups'], 0)
