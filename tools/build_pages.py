@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import shutil
 from pathlib import Path
 
@@ -41,7 +42,9 @@ def build_site(output: Path):
     if marker in html:
         raise ValueError('Unexpected duplicate static marker')
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + marker, 1)
-    html = html.replace('assets/app.js?v=game-ids-1', 'assets/app.js?v=pages-game-ids-1')
+    html, replacements = re.subn(r'(src="assets/app\.js\?v=)([^"]+)(")', r'\g<1>pages-\g<2>\g<3>', html)
+    if replacements != 1:
+        raise ValueError('Expected one versioned catalogue script')
     catalogue.write_text(html, encoding='utf-8')
 
     vendor = ROOT / 'vendor/freej2me-web/web'

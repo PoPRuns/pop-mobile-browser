@@ -342,9 +342,9 @@
     // so the controls do not disappear while filtering.
     const hasCampaignChoice = !state.data.game.ungrouped && counts.length > 1;
     $('filter-campaign-wrap').hidden = !hasCampaignChoice;
-    setOptions('filter-campaign', hasCampaignChoice ? counts.map(([key]) => [key, campaignLabel(key)]) : [], 'All campaign lengths');
+    setOptions('filter-campaign', hasCampaignChoice ? counts.map(([key]) => [key, campaignLabel(key)]) : [], 'Any');
     const clusters = [...new Set(members.filter(b => Object.hasOwn(b,'campaignLevels')).map(contentKey))].sort();
-    setOptions('filter-content', clusters.map(key => [key,key === 'unknown' ? 'Unknown cluster' : key]), 'All content clusters');
+    setOptions('filter-content', clusters.map(key => [key,key === 'unknown' ? 'Unknown cluster' : key]), 'Any');
   }
   function renderFamilyCard(family) {
     const members = state.data.builds.filter(b => b.family === family.id);
@@ -376,7 +376,10 @@
     document.body.classList.toggle('two-family-overview-mode', overviewMode && families.length === 2);
     document.body.classList.toggle('four-family-overview-mode', overviewMode && families.length === 4);
     $('families').hidden = !hasFamilies;
-    $('family-selection').hidden = !hasFamilies || !state.activeFamily;
+    const showEdition = hasFamilies && !!state.activeFamily;
+    $('family-selection').hidden = !showEdition;
+    $('family-selection-title').hidden = !showEdition;
+    $('family-selection-title').textContent = showEdition ? (FAMILY_LABELS[state.activeFamily] || state.activeFamily) : '';
     if (overviewMode) {
       const visibleFamilies = families.filter(f => filteredBuilds.some(b => b.family === f.id));
       $('families').innerHTML = visibleFamilies.map(renderFamilyCard).join('');
@@ -390,10 +393,9 @@
       $('results').className = 'jar-list';
       $('results').innerHTML = shown.map(renderJarRow).join('');
       if (hasFamilies) {
-        $('family-selection-title').textContent = FAMILY_LABELS[state.activeFamily] || state.activeFamily;
         $('families').hidden = true;
       }
-      $('result-count').textContent = `SHOWING ${shown.length} JAR BUILDS`;
+      $('result-count').textContent = `SHOWING ${shown.length} BUILDS`;
       $('empty-state').hidden = shown.length !== 0;
     }
   }

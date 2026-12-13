@@ -25,7 +25,7 @@ function expectedCount(game) {
     // The family overview deliberately has no build-count heading.
     return '';
   }
-  return `SHOWING ${visible.length} JAR BUILDS`;
+  return `SHOWING ${visible.length} BUILDS`;
 }
 async function run(url, response = {ok:true, json:async()=>data}) {
   const nodes = new Map();

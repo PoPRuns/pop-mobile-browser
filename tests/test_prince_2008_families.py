@@ -136,7 +136,6 @@ class Prince2008FamiliesTests(unittest.TestCase):
         self.assertIn("'2008': 'PRINCE OF PERSIA (2008)'", js)
         self.assertIn('family-overview-mode', js)
         self.assertIn("$('family-back').addEventListener('click'", js)
-        self.assertIn('app.js?v=game-ids-1', html)
 
 
 if __name__ == '__main__':

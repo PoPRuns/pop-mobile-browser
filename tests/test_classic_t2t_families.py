@@ -118,7 +118,6 @@ class ClassicT2TFamiliesTests(unittest.TestCase):
             self.assertIn(f"'{fid}': 'assets/previews/{image}'", js)
         self.assertIn("classList.toggle('two-family-overview-mode', overviewMode && families.length === 2)", js)
         self.assertIn("$('family-back').addEventListener('click'", js)
-        self.assertIn('app.js?v=game-ids-1', html)
 
 
 if __name__ == '__main__':

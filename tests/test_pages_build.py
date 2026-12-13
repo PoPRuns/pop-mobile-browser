@@ -1,5 +1,6 @@
 """Static Pages artifact: project subpath, source adapters, and no game JARs."""
 import shutil
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,10 @@ class PagesBuildTests(unittest.TestCase):
             self.assertTrue((site / 'emulator/freej2me-web.jar').is_file())
             html = (site / 'catalogue.html').read_text()
             self.assertIn('name="pop-mobile-static"', html)
-            self.assertIn('assets/app.js?v=pages-game-ids-1', html)
+            source_html = (ROOT / 'catalogue.html').read_text()
+            version = re.search(r'src="assets/app\.js\?v=([^"]+)"', source_html)
+            self.assertIsNotNone(version)
+            self.assertIn(f'assets/app.js?v=pages-{version.group(1)}"', html)
             main = (site / 'emulator/src/main.js').read_text()
             upstream = (ROOT / 'vendor/freej2me-web/web/src/main.js').read_text()
             self.assertNotIn('popMapNumpadKey(', upstream)

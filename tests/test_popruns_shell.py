@@ -35,6 +35,18 @@ class SharedShellTests(unittest.TestCase):
                     self.assertIn(text, link)
                 self.assertLess(navbar.index(link), navbar.index('>Source code</span>'))
 
+    def test_catalogue_heading_and_filters(self):
+        html = (ROOT / 'catalogue.html').read_text(encoding='utf-8')
+        heading = html.split('<div class="catalogue-heading">', 1)[1].split('</div>', 1)[0]
+        self.assertIn('id="game-title"', heading)
+        self.assertIn('id="family-selection-title" aria-live="polite" hidden', heading)
+        self.assertNotIn('class="archive-link"', heading)
+        toolbar = html.split('<div class="results-toolbar">', 1)[1].split('<div id="families"', 1)[0]
+        self.assertLess(toolbar.index('id="family-back"'), toolbar.index('id="result-count"'))
+        self.assertIn('>TEXT SEARCH</label>', html)
+        for name in ('campaign', 'resolution', 'language', 'content'):
+            self.assertIn(f'<select id="filter-{name}"><option value="">Any</option>', html)
+
     def test_credits_stay_visible_inside_the_shared_footer(self):
         for page in ('index.html', 'catalogue.html'):
             with self.subTest(page=page):
