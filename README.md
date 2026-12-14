@@ -9,7 +9,7 @@
 1. Open the [website](https://popruns.github.io/pop-mobile-browser/), select a game and a JAR build, and click *Play*. If the build is already stored in your browser cache, it can launch directly.
 2. Otherwise, click *Find JAR on the J2ME index* to look up that build on [the J2ME search index](https://toca-1.github.io/new-j2me-software-archive-search/), then use *Choose JAR file...* to import your downloaded file.
 
-Controls include fullscreen, restart, automatic closest-fit emulated resolution, per-JAR browser-local screen size overrides (choose a size in the emulator settings and select Restart), and a persistent setting for phone-style versus standard numpad layout. The emulator automatically selects a supported phone profile from the catalogue's device information or a verified per-build override. The override is saved per JAR in browser storage. A standalone `rotate` note in any of the three workbook notes fields enables native rotation without changing the requested canvas dimensions. Use `rotate & swap` to also exchange the recorded width and height before closest-fit canvas selection. Both leave the catalogue resolution unchanged. The old `Rotate: on` spelling remains an alias for `rotate`. Manual screen size overrides are already logical canvas sizes and are never swapped.
+The emulator automatically selects a supported phone profile and loads per-build compatibility settings from the research database (see below)
 
 ## Start a local preview
 
@@ -26,11 +26,10 @@ Requirements: Python 3.10+ and a current browser. Run `python3 server.py` on Lin
 - `vendor/freej2me-web/web/`: reduced emulator runtime (not the complete upstream source checkout)
 - `tools/build_pages.py`, `.github/workflows/pages.yml`: static GitHub Pages build and deployment
 - `tools/generate_fm_soundfont.py`: source generator for the replacement MIDI sound bank
-- `tools/import_pop_workbook.py`: optional catalogue regeneration from the [research spreadsheet](https://docs.google.com/spreadsheets/d/1hBohTK19FVDa8wyGCd-a4xfeli0SKkFb)
+- `PoP Java Games (2026 database).xlsm`: research database containing build metadata, gameplay classifications, and compatibility notes
+- `tools/import_pop_workbook.py`: catalogue regeneration from the research database
 - `tests/`: automated regression checks
 - `docs/EMULATOR_SOURCE.md`: emulator source, dependency versions, build provenance, and MIDI details
-
-The original JAR-inspection and gameplay-fingerprinting research utilities are intentionally not part of this slim website repository.
 
 ## Shared PoPRuns header and footer
 
@@ -40,13 +39,29 @@ The pages need a network connection even in a local preview for this reason. The
 
 ## Update the site's data
 
-If the [research spreadsheet](https://docs.google.com/spreadsheets/d/1hBohTK19FVDa8wyGCd-a4xfeli0SKkFb) has been updated, the site's underlying data can be updated as follows (for that you need Openpyxl; install via `sudo apt install python3-openpyxl`). Assuming the updated spreadsheet sits in Downloads, run the following command in the terminal from the location of your local repository:
+The site's catalogue is generated from the [research database](PoP%20Java%20Games%20%282026%20database%29.xlsm). After updating the workbook, regenerate the catalogue by running the following command from the repository root (requires openpyxl; install via `sudo apt install python3-openpyxl`):
 
-```sh
+```
 python3 tools/import_pop_workbook.py \
-  "$HOME/Downloads/PoP Java Games (2026 database).xlsm" \
+  "PoP Java Games (2026 database).xlsm" \
   data/catalogue.json
 ```
+
+### Per-build compatibility settings
+
+The catalogue importer recognizes the following directives in columns R, S and, T (`Notes (general)`, `Notes (gameplay)` and `Notes #2 (gameplay)`) of the spreadsheet, and automatically applies the corresponding settings to individual builds:
+
+| Directive | Effect |
+|---|---|
+| `Unplayable` | Marks the build as unplayable and hides it from the catalogue by default |
+| `Limit FPS to 15` / `... to 30` / `... to 60` | Limits the emulator to 15/30/60 FPS |
+| `Queue repaint calls` | Enables queued repaint handling for rendering compatibility |
+| `Sleep on thread yield` | Replaces `Thread.yield()` calls in instrumented game classes with a 1 ms sleep to mitigate performance issues |
+| `rotate` / `Rotate: on` | Enables native screen rotation without swapping the requested canvas dimensions |
+| `rotate & swap` | Enables native rotation and swaps the recorded width and height before closest-fit canvas selection |
+| `Phone type: Nokia` | Overrides automatic phone profile selection (supported values: Nokia, Siemens, Motorola, SonyEricsson, LG) |
+
+Directives are case-insensitive and can be combined using semicolons or line breaks, for example: "Limit FPS to 15; Queue repaint calls; Phone type: Nokia". For further technical information, see [Emulator source and build documentation](docs/EMULATOR_SOURCE.md).
 
 ## Emulator source and licensing
 
