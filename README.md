@@ -9,7 +9,7 @@
 1. Open the [website](https://popruns.github.io/pop-mobile-browser/), select a game and a JAR build, and click *Play*. If the build is already stored in your browser cache, it can launch directly.
 2. Otherwise, click *Find JAR on the J2ME index* to look up that build on [the J2ME search index](https://toca-1.github.io/new-j2me-software-archive-search/), then use *Choose JAR file...* to import your downloaded file.
 
-The emulator automatically selects a supported phone profile and loads per-build compatibility settings from the research database (see below)
+The emulator automatically selects a supported phone profile and loads per-build compatibility settings from the research database (see below).
 
 ## Start a local preview
 
@@ -17,19 +17,21 @@ Requirements: Python 3.10+ and a current browser. Run `python3 server.py` on Lin
 
 ## Repository layout
 
-- `index.html`, `assets/home.*`: game selection gallery
-- `catalogue.html`, `assets/app.js`, `assets/site.css`: build catalogue and player controls
-- `assets/popruns-theme.css`: maps this site's colours and fonts onto the shared [PoPRuns](https://popruns.github.io/) theme (see below)
 - `assets/jar-library.js`, `sw-jar.js`: SHA-256 verification, browser caching, and byte-range handling
-- `data/catalogue.json`: game/build metadata and experimental gameplay groups
+- `assets/popruns-theme.css`: maps this site's colours and fonts onto the shared [PoPRuns](https://popruns.github.io/) theme (see below)
+- `catalogue.html`, `assets/app.js`, `assets/site.css`: build catalogue and player controls
+- `data/catalogue.json`: game/build metadata and gameplay classifications
+- `docs/EMULATOR_SOURCE.md`: emulator source, dependency versions, build provenance, and MIDI details
+- `identify.html`, `assets/identify.*`: JAR identification by file, CRC32 or SHA-256, with matching catalogue entries and speedrun leaderboard links
+- `index.html`, `assets/home.*`: game selection gallery
+- `PoP Java Games (2026 database).xlsm`: research database containing build metadata, gameplay classifications, and compatibility notes
 - `server.py`: optional local preview and verified local-JAR serving
-- `vendor/freej2me-web/web/`: reduced emulator runtime (not the complete upstream source checkout)
+- `tests/`: automated regression checks
 - `tools/build_pages.py`, `.github/workflows/pages.yml`: static GitHub Pages build and deployment
 - `tools/generate_fm_soundfont.py`: source generator for the replacement MIDI sound bank
-- `PoP Java Games (2026 database).xlsm`: research database containing build metadata, gameplay classifications, and compatibility notes
 - `tools/import_pop_workbook.py`: catalogue regeneration from the research database
-- `tests/`: automated regression checks
-- `docs/EMULATOR_SOURCE.md`: emulator source, dependency versions, build provenance, and MIDI details
+- `tools/rebuild_emulator.py`: rebuilds the pinned Java emulator with the consolidated compatibility patch, validates display presets, and refreshes runtime metadata
+- `vendor/freej2me-web/web/`: reduced emulator runtime (not the complete upstream source checkout)
 
 ## Shared PoPRuns header and footer
 
@@ -49,7 +51,7 @@ python3 tools/import_pop_workbook.py \
 
 ### Per-build compatibility settings
 
-The catalogue importer recognizes the following directives in columns R, S and, T (`Notes (general)`, `Notes (gameplay)` and `Notes #2 (gameplay)`) of the spreadsheet, and automatically applies the corresponding settings to individual builds:
+The catalogue importer recognizes the following directives in columns R, S, and T (`Notes (general)`, `Notes (gameplay)` and `Notes #2 (gameplay)`) of the spreadsheet, and automatically applies the corresponding settings to individual builds:
 
 | Directive | Effect |
 |---|---|

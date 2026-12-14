@@ -42,6 +42,8 @@ class PagesBuildTests(unittest.TestCase):
             self.assertFalse((site / 'server.py').exists())
             self.assertFalse((site / 'tools').exists())
             self.assertFalse((site / 'docs').exists())
+            self.assertFalse((site / 'README.md').exists())
+            self.assertTrue((site / 'LICENSE').is_file())
             self.assertTrue((site / 'THIRD_PARTY_NOTICES.md').is_file())
             self.assertFalse((site / '.git').exists())
             self.assertEqual([x for x in site.rglob('*.jar')], [site / 'emulator/freej2me-web.jar'])

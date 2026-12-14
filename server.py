@@ -360,7 +360,7 @@ EMULATOR_RESOLUTION_HOOK = r"""
 
 
 
-# PoP Mobile keyboard adapter; upstream files under vendor/ are NOT modified.
+# PoP Mobile keyboard adapter; injected without editing the vendored launcher on disk.
 # The default FreeJ2ME numpad behaviour swaps physical 1-2-3 / 7-8-9.
 # For "standard", pass the equivalent DigitN Java key instead of NumpadN.
 EMULATOR_KEYPAD_INIT_ANCHOR = 'const keyRepeatManager = new KeyRepeatManager();'
@@ -368,7 +368,7 @@ EMULATOR_KEYPAD_EVENT_ANCHOR = """        if (codeMap[e.code]) {
             keyRepeatManager.post(isDown, e.code, {"""
 EMULATOR_KEYPAD_STATE = r"""
 // PoP Mobile adapter: keyboard layout is controlled by a first-party checkbox.
-// Upstream freej2me-web is unchanged; see THIRD_PARTY_NOTICES.md (if present).
+// Based on the vendored freej2me-web launcher; see THIRD_PARTY_NOTICES.md for source and credits.
 let popNumpadMode = sp.get('numpad') === 'standard' ? 'standard' : 'phone';
 const popHeldNumpadKeys = new Map();
 function popMapNumpadKey(event) {
@@ -401,7 +401,7 @@ EMULATOR_KEYPAD_EVENT_REPLACEMENT = """        const popCode = popMapNumpadKey(e
 
 
 def inject_numpad_hook(upstream_source: str) -> str:
-    """Add an opt-in numpad layout choice without changing the upstream checkout."""
+    """Add an opt-in numpad layout choice without editing the vendored launcher on disk."""
     if upstream_source.count(EMULATOR_KEYPAD_INIT_ANCHOR) != 1 or \
             upstream_source.count(EMULATOR_KEYPAD_EVENT_ANCHOR) != 1:
         raise ValueError('Unsupported freej2me-web launcher version: keyboard anchor has changed')
@@ -412,7 +412,7 @@ def inject_numpad_hook(upstream_source: str) -> str:
 
 
 def inject_resolution_hook(upstream_source: str) -> str:
-    """Inject once into the known upstream JS launcher (source stays unchanged)."""
+    """Inject once into the vendored JS launcher (the source file on disk stays unchanged)."""
     if upstream_source.count(EMULATOR_MAIN_ANCHOR) != 1 or \
             upstream_source.count(EMULATOR_RESTART_ANCHOR) != 1 or \
             upstream_source.count(EMULATOR_JAR_ARGS_ANCHOR) != 1 or not all(
@@ -602,7 +602,7 @@ class AppHandler(BaseHTTPRequestHandler):
             return self.serve_file(ROOT, 'index.html', head)
         if path in ('/catalogue.html', '/identify.html'):
             return self.serve_file(ROOT, path.lstrip('/'), head)
-        if path in ('/THIRD_PARTY_NOTICES.md', '/LICENSE', '/README.md'):
+        if path in ('/THIRD_PARTY_NOTICES.md', '/LICENSE'):
             return self.serve_file(ROOT, path.lstrip('/'), head)
         if path.startswith('/assets/'):
             return self.serve_file(ROOT / 'assets', path[len('/assets/'):], head)

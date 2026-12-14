@@ -2,9 +2,11 @@
 
 This site bundles a reduced freej2me-web runtime, based on upstream commit [`c19416e75cbc15f9a27f7e967ee81cb108761e30`](https://github.com/zb3/freej2me-web/tree/c19416e75cbc15f9a27f7e967ee81cb108761e30). Its Java build uses upstream sources plus the cumulative runtime compatibility patch described below, and its media build uses upstream sources and tools; its MIDI module was rebuilt with an original synthesized SoundFont (to avoid using the runtime's old, Roland-identified MIDI sound bank). See the repository's [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) and [`LICENSE`](../LICENSE) for applicable licenses and attributions.
 
-## Corresponding source for v0.1.0
+## Base corresponding-source archive (v0.1.0)
 
-[Download the complete corresponding-source archive](https://github.com/PoPRuns/pop-mobile-browser/releases/download/v0.1.0/pop-mobile-emulator-corresponding-source-v1.tar.gz) (SHA-256: `ad711845e72f1fbbd0491c3642bd2e35b98f4dfd959444e580a88b331cc3fcd9`). The release bundle contains the pinned upstream FreeJ2ME source and Java build scripts, modified FluidSynth 2.4.0 source, the original generated SoundFont and its generator, FFmpeg 7.1.1, pinned x264 commit `fe9e4a7f39d7a9fd208e4592238f9809d5936439` and patch, corresponding WebAssembly build scripts, and this site's adapter sources. The media build specifies Emscripten SDK `3.1.67`; FFmpeg was built with GPL features and x264.
+[Download the base corresponding-source archive](https://github.com/PoPRuns/pop-mobile-browser/releases/download/v0.1.0/pop-mobile-emulator-corresponding-source-v1.tar.gz) (SHA-256: `ad711845e72f1fbbd0491c3642bd2e35b98f4dfd959444e580a88b331cc3fcd9`). The release bundle contains the pinned upstream FreeJ2ME source and Java build scripts, modified FluidSynth 2.4.0 source, the original generated SoundFont and its generator, FFmpeg 7.1.1, pinned x264 commit `fe9e4a7f39d7a9fd208e4592238f9809d5936439` and patch, corresponding WebAssembly build scripts, and this site's adapter sources. The media build specifies Emscripten SDK `3.1.67`; FFmpeg was built with GPL features and x264.
+
+For the current runtime, use this base archive together with the consolidated Java source patch and current JavaScript bridge and catalogue adapter sources in this repository (as the archive alone predates the later compatibility fixes).
 
 ## Active runtime compatibility
 
@@ -12,20 +14,19 @@ The Java source patch contains the general emulator corrections and the remainin
 
 ### General corrections and settings
 
-Some fixes made were universal and are upstream pull requests, in addition to fixes deployed to pop-mobile-browser itself:
+The following general compatibility fixes and settings are included locally (some have also been submitted upstream):
 
-| Upstream change | Local implementation |
+| Reference | Local implementation |
 |---|---|
-| [#20](https://github.com/zb3/freej2me-web/pull/20), [#21](https://github.com/zb3/freej2me-web/pull/21), [#22](https://github.com/zb3/freej2me-web/pull/22) | JavaScript clip, arc and pointer-coordinate fixes (see below) |
-| [#24](https://github.com/zb3/freej2me-web/pull/24) | Samsung AudioClip format array indexed with `type - 1` |
-| [#25](https://github.com/zb3/freej2me-web/pull/25) | `GameCanvas.flushGraphics`: clip the requested height using `Math.min(getHeight()-y, height)` |
-| [#28](https://github.com/zb3/freej2me-web/pull/28) | Optional `Sleep on thread yield`: replace static `Thread.yield()` calls in instrumented game classes with a 1 ms sleep, preserving interrupt status. Disabled by default |
-
-### Sensor and LG compatibility (#84, #88)
-
-The cumulative Java patch adds JSR-256 `SensorManager` discovery returning an empty sensor list and minimal DoCoMo gesture-reader fallbacks returning stationary motion. The DoCoMo namespace delegates to the runtime loader. These are compatibility stubs, not physical motion sensor implementations. Startup was verified with `8B0BDFED`, `6A52CA77`, `330DB980`, and `6940B262`; the last build logged one audio-related exception during the diagnostic test. The ten missing-JAD builds are not repaired by these changes.
-
-The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fire keys and separate pressed-key slots for the LG softkeys. Internal menus normalize the softkeys to the existing menu codes. The catalogue automatically selects LG for unambiguous LG device entries (original device metadata retained); mixed manufacturers remain ambiguous. Explicit `Phone type: ...` workbook overrides take precedence. LG is also selectable in the emulator menu. The combined runtime was verified locally with all four sensor builds and `B93B6965`; other automatically selected LG builds still require gameplay regression testing. No game JARs or Wasm binaries are modified.
+| Upstream [#20](https://github.com/zb3/freej2me-web/pull/20), [#21](https://github.com/zb3/freej2me-web/pull/21), [#22](https://github.com/zb3/freej2me-web/pull/22) | The vendored `web/libjs/libcanvasgraphics.js` clamps non-positive clip dimensions to an empty region and treats negative arc dimensions as no-ops instead of passing them to Canvas ellipse operations. The vendored `web/src/main.js` maps mouse and touch events into a common canvas coordinate space using the display bounding rectangle, including mouse release on the document |
+| Upstream [#24](https://github.com/zb3/freej2me-web/pull/24) | Samsung AudioClip format array indexed with `type - 1` |
+| Upstream [#25](https://github.com/zb3/freej2me-web/pull/25) | `GameCanvas.flushGraphics`: clip the requested height using `Math.min(getHeight()-y, height)` |
+| Upstream [#28](https://github.com/zb3/freej2me-web/pull/28) | Optional `Sleep on thread yield`: replace static `Thread.yield()` calls in instrumented game classes with a 1 ms sleep, preserving interrupt status |
+| [#79](https://github.com/PoPRuns/pop-mobile-browser/issues/79) | Normalize oversized indexed PNG palettes (1-, 2- and 4-bit indices) before `createImageBitmap()` by trimming excess `PLTE`, `tRNS` and `hIST` entries and recalculating chunk lengths and CRCs. Preserve pixel data, addressable colors and transparency; pass unaffected images through unchanged |
+| [#84](https://github.com/PoPRuns/pop-mobile-browser/issues/84) | JSR-256 sensor discovery and DoCoMo gesture-reader compatibility stubs returning an empty sensor list and stationary motion, respectively |
+| [#88](https://github.com/PoPRuns/pop-mobile-browser/issues/88) | LG phone profile with -202/-203 softkey codes and Nokia-style direction/fire keys |
+| Rotated pointer compatibility | Invert the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events |
+| [#95](https://github.com/PoPRuns/pop-mobile-browser/issues/95) | Add seven native display presets to reduce excessive fallback canvas area: 130×130, 220×176, 240×432, 320×480, 360×385, 400×240 and 480×640 |
 
 ### Retained game-specific fixes
 
@@ -50,49 +51,24 @@ The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fir
 | [#70](https://github.com/PoPRuns/pop-mobile-browser/issues/70) | Classic (LG U8360) | Change the two 50 ms clock divisors in verified `e.run()` to 76 ms (CRC32 `3F3FA186`), matching the LG U880 reference in emulator tests. CRC32 `08598551` instead uses the `Queue repaint calls` compatibility setting |
 | [#71](https://github.com/PoPRuns/pop-mobile-browser/issues/71) | Classic | Normalize Samsung AudioClip volume from 100 to 5 in verified `8AAF87CB`. The scheduling workaround for `893EE597` is superseded |
 | [#73](https://github.com/PoPRuns/pop-mobile-browser/issues/73) | Classic | Restore the standard key callbacks and repaint owner in the verified JAM-adapted `b.class` of CRC32 `01A83997` |
-| 2-in-1 Pack `7B67FCB6` | Classic + T2T | Move the idle 100 ms sleep outside the verified `p.run()` audio queue monitor |
-
-**PoP 2008 #89 (`DC54AE4E`):** The fingerprinted `f.z()` method completes resource loading, then accesses `bU[-1]` in an optional audio block. A conforming JVM catches the resulting exception and returns; the CheerpJ trace unexpectedly proceeds past the negative access and freezes. The compatibility transformer removes only that optional block, preserving all resource extraction and cleanup. The traced workaround passed Firefox gameplay; the final class-load integration is pending local confirmation. No original game JAR is changed.
-
-**PoP 2008 #87 (`A04B2D01`):** The Russian text tables use KOI8-R instead of modified UTF-8. `Koi8TextCompat` redirects the exact decoder class and checks the original table fingerprints before decoding KOI8-R. Other tables retain `readUTF()`; no game data is bundled or altered.
-
-**TfS #97:** `TFSKeypadCompat` adds numeric keycode aliases (48–57) to the existing QWERTY/QWERTZ key-mapping switch in three exact class fingerprints (12 builds). The original letter, directional and softkey mappings remain intact. Both key press and release use the same mapping. No catalogue setting, emulator menu option or modification of the original game JAR is required.
-
-**TfS #99 (`09FBCA5B`):** `BusyWaitCompat` inserts an interruption-safe 1 ms sleep before the `g.C` flag read in the fingerprinted `f.run()` audio polling loop. The backward branch can otherwise bypass the existing yield during startup. The frame-timing loop remains unchanged; the audio-only diagnostic resolved the Firefox startup hang. No original JAR or catalogue setting is changed.
-
-**TfS #96 (`780EEE60`):** `LevelLoadingCompat` matches the exact `g.class` SHA-256 and replaces the invalid `sprites[-1]` access in the step 71 null guard with `null`, so the existing branch skips the missing sprite. The two-byte change preserves branch targets and all remaining loading code. The diagnostic passed level 1 gameplay; no original JAR or catalogue setting is changed.
-
-### Superseded game-specific workarounds
-
-The following builds now use catalogue compatibility settings instead of targeted, game-specific changes:
-
-| Issue | CRC32 | Setting |
-|---|---|---|
-| [#5](https://github.com/PoPRuns/pop-mobile-browser/issues/5), [#31](https://github.com/PoPRuns/pop-mobile-browser/issues/31), [#9](https://github.com/PoPRuns/pop-mobile-browser/issues/9) | `0EF5CEC7`, `2EEAAC68`, `6E013D91`, `79090C1C`, `CFBBE441` | Sleep on thread yield |
-| [#15](https://github.com/PoPRuns/pop-mobile-browser/issues/15), [#25](https://github.com/PoPRuns/pop-mobile-browser/issues/25) | `8445B410`, `F97F4761`, `7DABC0BA` | Sleep on thread yield |
-| [#44](https://github.com/PoPRuns/pop-mobile-browser/issues/44) / [#48](https://github.com/PoPRuns/pop-mobile-browser/issues/48) | `0D51BB51`, `0A5883C7` | Sleep on thread yield; font fix retained |
-| [#64](https://github.com/PoPRuns/pop-mobile-browser/issues/64), [#71](https://github.com/PoPRuns/pop-mobile-browser/issues/71) | `80B1E13B`, `D13D0727`, `CF079A77`, `BC17162F`, `893EE597` | Sleep on thread yield; unrelated #71 volume fix retained |
-| [#67](https://github.com/PoPRuns/pop-mobile-browser/issues/67) | `3F298FFB` | Queue repaint calls + general height fix |
-
-The rotated pointer correction in the cumulative Java patch inverts the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events.
-
-### Native display sizes (#95)
-
-The cumulative Java patch adds seven selectable sizes to reduce excessive fallback canvas area: 130x130, 220x176, 240x432, 320x480, 360x385, 400x240 and 480x640. The 130x130 preset also covers 120x130 (+8.33% area), and 360x385 covers 360x384 (+0.26% area). The catalogue typo 240x230 for CRC32 72E57907 should be corrected to 240x320 in the workbook and regenerated catalogue. The browser preset array matches the native menu; its selection algorithm is unchanged. The Harem Adventures 101x64 records are intentionally excluded: these builds need a larger canvas for the grey bar and should use the existing 128x128 preset via corrected workbook dimensions. The runtime JAR was updated by a targeted bytecode edit of ConfigScreen$1; the source patch expresses the equivalent changes for the next full upstream rebuild.
+| 2-in-1 Pack `7B67FCB6` (no issue raised) | Classic + T2T | Move the idle 100 ms sleep outside the verified `p.run()` audio queue monitor |
+| [#87](https://github.com/PoPRuns/pop-mobile-browser/issues/87) | 2008 | Decode KOI8-R Russian text tables in the verified decoder class using `Koi8TextCompat` (CRC32 `A04B2D01`) |
+| [#89](https://github.com/PoPRuns/pop-mobile-browser/issues/89) | 2008 | Remove the optional audio block containing an invalid `bU[-1]` access in the verified `f.z()` method (CRC32 `DC54AE4E`), preventing a CheerpJ startup freeze while preserving resource extraction and cleanup |
+| [#96](https://github.com/PoPRuns/pop-mobile-browser/issues/96) | The Forgotten Sands | Replace the invalid `sprites[-1]` access in the step 71 null guard with `null` using `LevelLoadingCompat` (CRC32 `780EEE60`) |
+| [#97](https://github.com/PoPRuns/pop-mobile-browser/issues/97) | The Forgotten Sands | Add numeric keycode aliases (48-57) to three verified QWERTY/QWERTZ key-mapping class fingerprints using `TFSKeypadCompat` (12 builds) |
+| [#99](https://github.com/PoPRuns/pop-mobile-browser/issues/99) | The Forgotten Sands | Insert an interruption-safe 1 ms sleep before the `g.C` flag read in the verified `f.run()` audio polling loop using `BusyWaitCompat` (CRC32 `09FBCA5B`), resolving a startup hang |
 
 ## Rebuild the Java emulator
 
-All Java source changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch), including the sensor/LG, rotated pointer and native display-size fixes. The individual patches remain available in Git history. JavaScript bridge and catalogue adapter sources are maintained separately.
-
-With Git, Python 3, OpenJDK 17 and Apache Ant installed, run the rebuild helper from the root of the PoP Mobile Browser repository:
+All Java source changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). With Git, Python 3, OpenJDK 17 and Apache Ant installed, run the rebuild helper from the root of the PoP Mobile Browser repository:
 
 ```sh
 python3 tools/rebuild_emulator.py
 ```
 
-The helper clones the pinned upstream revision into a temporary directory, checks and applies the cumulative patch, builds the Java runtime, verifies native display-size parity with the browser, and replaces the vendored JAR and refreshes its fingerprint and service-worker cache version only after successful validation. Run the repository regression tests before committing the rebuilt runtime.
+The helper clones the pinned upstream revision into a temporary directory, checks and applies the cumulative patch, builds the Java runtime, verifies native display-size parity with the browser, and replaces the vendored JAR and refreshes its fingerprint and service-worker cache version only after successful validation.
 
-For a manual source-only checkout and build (the clone will be created in a new sibling directory):
+For a manual source-only checkout and build:
 
 ```sh
 SITE_ROOT="$(pwd)"
@@ -117,7 +93,7 @@ Use the rebuild helper above to install a rebuilt JAR into the site and refresh 
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
 
-The base archive predates the Java compatibility fixes. Use the cumulative patch above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
+The base archive predates the Java compatibility fixes. Use the cumulative patch above and the current adapter sources when reproducing the bundled runtime.
 
 ## Original FM General MIDI SoundFont
 
@@ -129,12 +105,20 @@ python3 tools/generate_fm_soundfont.py PoP-Mobile-FM-GM.sf2
 sha256sum PoP-Mobile-FM-GM.sf2
 ```
 
-The expected output SHA-256 is the `gm.sf2` fingerprint above. The SoundFont is compiled into `libmidi.wasm` using generated `gm.h`; it is not downloaded at runtime. Its Emscripten/FluidSynth build inputs are included in the release source archive. Running the Python generator alone does not rebuild Wasm. The rebuilt MIDI module was tested in Firefox. The earlier Roland-identified MIDI binary and SoundFont must not be published, including through Git history.
-
-## Indexed PNG palette compatibility (#79)
-
-The shared JavaScript image decoder normalizes oversized palettes in indexed PNGs with 1-, 2- or 4-bit pixel indices before calling `createImageBitmap()`. Excess `PLTE` entries and corresponding `tRNS` values (and `hIST` entries, if present) are removed and modified chunk lengths and CRCs are recalculated. The compressed pixel data and addressable palette colors and alpha values remain intact. Ordinary PNGs, non-PNGs and files with unrelated CRC errors are passed through. This fixes the opaque magenta logos observed in Prince of Persia 2008 (`CC50E27D`, `6A4E2F52` verified in Firefox); no game-specific fingerprints, catalogue settings or Java/MIDI binary changes are required.
+The expected output SHA-256 is the `gm.sf2` fingerprint above. The SoundFont is compiled into `libmidi.wasm` using generated `gm.h`. Its Emscripten/FluidSynth build inputs are included in the release source archive.
 
 ## Pages build and validation
 
-`tools/build_pages.py` generates the browser-ready `emulator/src/main.js` from the vendored `web/src/main.js` using resolution, phone profile, FPS and numpad hooks defined in `server.py`. The source-only `docs/` directory is intentionally excluded from the Pages artifact. The released site includes the required license/third-party notices and links to the corresponding-source release above. Test locally with `python3 -m unittest discover -s tests -p 'test_*.py'`, `node tests/test_jar_library.cjs`, `node tests/test_pages_sw.cjs`, and `python3 tools/build_pages.py`.
+`tools/build_pages.py` generates the browser-ready `emulator/src/main.js` from the vendored `web/src/main.js` using resolution, phone profile, FPS and numpad hooks defined in `server.py`. The repository README, source-only `docs/` directory and research workbook are intentionally excluded from the Pages artifact. The released site includes the required license/third-party notices and links to the corresponding-source release above.
+
+Run the regression tests and static build from the repository root (requires Python 3, openpyxl, Node.js and a JDK for the Java checks):
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+for test in tests/*.cjs; do
+    node "$test" || exit 1
+done
+python3 tools/build_pages.py
+```
+
+The JavaScript loop runs all regression suites, including newly added `.cjs` tests. The generated static site is written to `_site/` by default.

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Create a no-Python GitHub Pages deployment from the tracked PoP Mobile source.
 
-The generated
-emulator/src/main.js includes the same resolution/numpad adapters that the
-local preview server adds at request time.
+The generated emulator/src/main.js includes the same runtime adapters that
+the local preview server adds at request time.
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ def build_site(output: Path):
     output.mkdir(parents=True)
 
     for rel in ('index.html', 'catalogue.html', 'identify.html', '404.html', 'sw-jar.js',
-                'THIRD_PARTY_NOTICES.md', 'LICENSE', 'README.md'):
+                'THIRD_PARTY_NOTICES.md', 'LICENSE'):
         shutil.copy2(ROOT / rel, output / rel)
     # Documentation lives in Git; it is not needed in the deployed website.
     for directory in ('assets', 'data'):

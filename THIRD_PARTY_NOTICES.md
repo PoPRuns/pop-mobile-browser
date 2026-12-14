@@ -42,4 +42,4 @@ Certain game-related images are used for identification and illustration. Their 
 
 ## Prince of Persia games
 
-The Prince of Persia games and associated intellectual property belong to their respective rights holders. This site is an independent archival and research project, and the underlying repository hosts no JAR files.
+The Prince of Persia games and associated intellectual property belong to their respective rights holders. This site is an independent archival and research project, and the underlying repository hosts no game JAR files.

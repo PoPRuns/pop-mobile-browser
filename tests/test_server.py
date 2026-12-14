@@ -90,7 +90,7 @@ class LocalServerTests(unittest.TestCase):
             self.assertFalse(status['jarDirectoryFound'])
             self.assertNotIn('downloaderReady', status)
         unknown = '0' * 64
-        for suffix in ('/emulator/jar/' + unknown + '.jar', '/server.py', '/api/recover/' + unknown):
+        for suffix in ('/emulator/jar/' + unknown + '.jar', '/server.py', '/README.md', '/api/recover/' + unknown):
             with self.subTest(suffix=suffix), self.assertRaises(urllib.error.HTTPError) as ctx:
                 urllib.request.urlopen(self.url + suffix)
             self.assertEqual(ctx.exception.code, 404)

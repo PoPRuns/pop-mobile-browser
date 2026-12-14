@@ -41,15 +41,6 @@ class DisplaySizesTests(unittest.TestCase):
                 assert.ok(!selected.exact && !selected.custom, res);
             }
             for (const b of builds) {
-                // The workbook correction is pending catalogue regeneration.
-                // Normalize only this confirmed typo, not other mismatches.
-                if (b.crc32 === '72E57907' && b.resolution === '240x230') {
-                    b.resolution = '240x320';
-                }
-                // These HA builds intentionally need a larger canvas for the grey bar.
-                // Ignore their stale dimensions until the corrected workbook is imported.
-                const greyBarBuilds = ['A791260A','6A1A60CE','94AD1927','B654CC46','9586EB5D','11103A1F'];
-                if (greyBarBuilds.includes(b.crc32) && b.resolution === '101x64') continue;
                 const swap = b.rotate === true && b.swapResolution === true;
                 const selected = chooseEmulatorResolution(b.resolution, swap);
                 if (!selected) continue;

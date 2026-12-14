@@ -436,7 +436,7 @@ def convert(input_path, output):
     w.close()
     if errors: raise ValueError('\n'.join(errors[:100]))
     result={'schemaVersion':3,'source':input_path.name,
-            'notice':'Research classifications and provisional campaign counts are imported from the supplied workbook. No JAR files are bundled.',
+            'notice':'Gameplay classifications and campaign counts are imported from the research workbook. No game JAR files are bundled.',
             'games':games, 'collections':[c[0] for c in COLLECTIONS],
             'stats':{'builds':len(builds),'groups':sum(not g['unclassified'] for g in groups),'games':len(games),
                      'resolutions':len(set(b['resolution'] for b in builds if b['resolution'])),

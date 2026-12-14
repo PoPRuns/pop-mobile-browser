@@ -63,10 +63,11 @@ class RepositoryReadinessTests(unittest.TestCase):
         self.assertNotIn('setup-emulator.sh', (ROOT / 'README.md').read_text(encoding='utf8'))
         self.assertFalse((ROOT / 'tools/jarchive_download.py').exists())
 
-    def test_only_one_identical_cover_file(self):
+    def test_home_uses_shared_artwork(self):
         home = (ROOT / 'assets/home.js').read_text(encoding='utf8')
-        self.assertIn("'t2t-classic':'two-thrones.jpg'", home)
-        self.assertFalse((ROOT / 'assets/covers/classic-two-thrones.jpg').exists())
+        self.assertIn("'t2t-classic': {bg:'pop_t2t_bg.webp', logos:[CLASSIC_LOGO, '+', T2T_LOGO]}", home)
+        self.assertNotIn('assets/covers/', home)
+        self.assertTrue((ROOT / 'assets/covers/POPRUNS-LICENSE.txt').is_file())
 
 
 if __name__ == '__main__':

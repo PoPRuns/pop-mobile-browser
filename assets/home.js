@@ -2,12 +2,6 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const COVER = {
-    'sot':'sands-of-time.jpg','ww':'warrior-within.jpg',
-    't2t':'two-thrones.jpg','2008':'prince-2008.jpg',
-    'tfs':'forgotten-sands.jpg','classic':'classic.jpg',
-    't2t-classic':'two-thrones.jpg'
-  };
   // Backgrounds and logos of the PoPRuns home page, loaded from the site that serves the shared navbar
   const SHARED_IMAGES = (() => {
     const script = document.querySelector('script[src*="/static/js/navbar.js"]');
@@ -35,10 +29,9 @@
       const other = data.games.filter(game=>game.ungrouped);
       const html = [...containers,...other].map(game => {
         const href = `catalogue.html?game=${encodeURIComponent(game.id)}`;
-        const cover = COVER[game.id];
         const title = game.ungrouped ? 'Others' : game.title;
         const art = SHARED_ART[game.id] || {};
-        const background = art.bg ? SHARED_IMAGES + art.bg : cover ? `assets/covers/${cover}` : '';
+        const background = art.bg ? SHARED_IMAGES + art.bg : '';
         // Games without a logo show their name instead
         const logoUrl = logo => SHARED_IMAGES + logo;
         const mark = art.logos

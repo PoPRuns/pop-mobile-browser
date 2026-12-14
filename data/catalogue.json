@@ -1,7 +1,7 @@
 {
  "schemaVersion": 3,
  "source": "PoP Java Games (2026 database).xlsm",
- "notice": "Research classifications and provisional campaign counts are imported from the supplied workbook. No JAR files are bundled.",
+ "notice": "Gameplay classifications and campaign counts are imported from the research workbook. No game JAR files are bundled.",
  "games": [
   {
    "id": "ha",

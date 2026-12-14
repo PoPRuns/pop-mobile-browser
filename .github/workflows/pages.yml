@@ -3,13 +3,16 @@ name: Deploy PoP Mobile to GitHub Pages
 on:
   push:
     branches: [main]
-    # Rebuild only when a file included in the deployed site, or its builder,
-    # changes. Docs, test-only changes and research scripts do not redeploy.
+    # Rebuild when deployed files, build inputs or regression tests change.
+    # Repository-only documentation is not published.
     paths:
       - '.github/workflows/pages.yml'
       - 'index.html'
       - 'catalogue.html'
       - 'identify.html'
+      - '404.html'
+      - 'LICENSE'
+      - 'THIRD_PARTY_NOTICES.md'
       - 'sw-jar.js'
       - 'assets/**'
       - 'data/**'
@@ -54,9 +57,9 @@ jobs:
 
       - name: Run JavaScript regressions
         run: |
-          node tests/test_jar_library.cjs
-          node tests/test_pages_sw.cjs
-          node tests/test_identify.cjs
+          for test in tests/*.cjs; do
+            node "$test" || exit 1
+          done
 
       - name: Generate static site and emulator adapter
         run: python3 tools/build_pages.py
