@@ -227,7 +227,7 @@ body {
 .search-box span { color: var(--text-muted); }
 .search-box input, .filter-block select { color: var(--text-main); }
 .search-box:focus-within { border-color: var(--gold-bright); }
-.results-footer, .empty-state p { color: var(--text-dim); }
+.empty-state p { color: var(--text-dim); }
 
 .jar-title { color: var(--text-main); }
 .jar-sub { color: var(--text-muted); }

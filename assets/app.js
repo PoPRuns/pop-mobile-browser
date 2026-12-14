@@ -81,7 +81,6 @@
     const currentGameTitle = data.game.ungrouped ? 'Others' : data.game.title;
     document.title = `PoP Mobile · ${currentGameTitle}`;
     $('game-title').textContent = currentGameTitle;
-    $('result-dataset').textContent = currentGameTitle;
     state.buildMap = new Map(data.builds.map(b => [b.id, b]));
     state.groupMap = new Map(data.groups.map(g => [g.id, g]));
     if (data.relatedFiles.length) {

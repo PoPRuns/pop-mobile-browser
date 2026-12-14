@@ -44,7 +44,8 @@ class SharedShellTests(unittest.TestCase):
         toolbar = html.split('<div class="results-toolbar">', 1)[1].split('<div id="families"', 1)[0]
         self.assertLess(toolbar.index('id="family-back"'), toolbar.index('id="result-count"'))
         self.assertIn('>Text search</label>', html)
-        self.assertIn("$('result-dataset').textContent = currentGameTitle;", (ROOT / 'assets/app.js').read_text(encoding='utf-8'))
+        self.assertNotIn('class="results-footer"', html)
+        self.assertNotIn("$('result-dataset')", (ROOT / 'assets/app.js').read_text(encoding='utf-8'))
         for name in ('campaign', 'resolution', 'language', 'content'):
             self.assertIn(f'<select id="filter-{name}"><option value="">Any</option>', html)
 
