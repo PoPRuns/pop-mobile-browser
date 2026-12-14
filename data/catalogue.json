@@ -43845,7 +43845,7 @@
    "oldFilename": "",
    "archivePaths": "Prince of Persia The Forgotten Sands/Prince of Persia The Forgotten Sands (Gameloft SA) (1.0.0) (CLDC-1.0, MIDP-2.0) (gm2010) (a42c32e2f7f4df46ffeadcdfe94e719cc84cb2e1351db213ccec217b1db46569).jar",
    "device": "",
-   "notesGeneral": "",
+   "notesGeneral": "Unplayable",
    "notesGameplay": "",
    "notesGameplay2": "",
    "crc32": "A8AC83D6",
@@ -43872,7 +43872,7 @@
    "campaignStoredMaps": null,
    "campaignLoaderEntries": 7,
    "phoneType": null,
-   "unplayable": false,
+   "unplayable": true,
    "fpsLimit": null,
    "mainGameplayGroup": "TFS-G001",
    "campaignClassification": "TFS-G001-7"
