@@ -550,7 +550,7 @@ index 8f27ba9..5be6862 100644
  		ClassVisitor visitor = new ASMVisitor(writer);
 -		reader.accept(visitor, ClassReader.SKIP_DEBUG);
 -		return writer.toByteArray();
-+		reader.accept(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), reader), ClassReader.SKIP_DEBUG);
++		reader.accept(TFSKeypadCompat.wrap(T2TFontCompat.wrap(T2TSoftkeyCompat.wrap(T2TSchedulingCompat.wrap(BusyWaitCompat.wrap(visitor, reader), reader), reader), reader), reader), ClassReader.SKIP_DEBUG);
 +		return SiemensHACompat.apply(writer.toByteArray(), reader);
  	}
  
@@ -1473,3 +1473,85 @@ index ed5a4a9a897f425b14018e2621d1df02ec617d77..90f15f694bffb3819e43a829935ae46d
  
  		// override manifest
  		loader.setProperties(config.appProperties);
+diff --git a/src/org/recompile/mobile/TFSKeypadCompat.java b/src/org/recompile/mobile/TFSKeypadCompat.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..684813cb47fc3ba7fdc8a6e2248650faca6f8335
+--- /dev/null
++++ b/src/org/recompile/mobile/TFSKeypadCompat.java
+@@ -0,0 +1,76 @@
++package org.recompile.mobile;
++
++import java.security.MessageDigest;
++import java.util.Map;
++import java.util.TreeMap;
++import org.objectweb.asm.ClassAdapter;
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassVisitor;
++import org.objectweb.asm.Label;
++import org.objectweb.asm.MethodAdapter;
++import org.objectweb.asm.MethodVisitor;
++
++/** Issue #97: accept numeric keypad input in fingerprinted QWERTY/QWERTZ builds. */
++final class TFSKeypadCompat {
++    static ClassVisitor wrap(ClassVisitor downstream, ClassReader reader) throws Exception {
++        final String owner = reader.getClassName();
++        if (!"j".equals(owner) && !"d".equals(owner)) return downstream;
++        StringBuilder hex = new StringBuilder();
++        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
++            int n = b & 255;
++            if (n < 16) hex.append('0');
++            hex.append(Integer.toHexString(n));
++        }
++        final String method;
++        final String letters;
++        String hash = hex.toString();
++        if ("j".equals(owner) && "77c5593a2113db3252633c4c9e1c3e89a82556f02302994836cf5e55281bb526".equals(hash)) {
++            method = "f";
++            letters = "mrtyfghvbn";
++        } else if ("d".equals(owner) && "15b8133a861eebfc7e87abd4ef1660b5a8c979c730015b83afbba5bf9bcfa5de".equals(hash)) {
++            method = "L";
++            letters = "mrtyfghvbn";
++        } else if ("d".equals(owner) && "7f5f6407f81496b5a8f114f999718203d54d5d6bef2539995bd229e9d2db3ddb".equals(hash)) {
++            method = "L";
++            letters = "mrtzfghvbn";
++        } else return downstream;
++
++        return new ClassAdapter(downstream) {
++            private int switches;
++            public MethodVisitor visitMethod(int access, String name, String desc,
++                    String signature, String[] exceptions) {
++                MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
++                if (!method.equals(name) || !"(I)I".equals(desc)) return target;
++                return new MethodAdapter(target) {
++                    public void visitLookupSwitchInsn(Label dflt, int[] keys, Label[] labels) {
++                        if (keys.length != 19 || labels.length != keys.length)
++                            throw new IllegalStateException("Unexpected TFS keypad table size");
++                        TreeMap<Integer, Label> mapped = new TreeMap<Integer, Label>();
++                        for (int i = 0; i < keys.length; i++) mapped.put(keys[i], labels[i]);
++                        // Add aliases to the existing letter targets; preserve every original key.
++                        for (int i = 0; i < 10; i++) {
++                            Label target = mapped.get((int) letters.charAt(i));
++                            if (target == null || target == dflt || mapped.containsKey(48 + i))
++                                throw new IllegalStateException("Unexpected TFS keypad mapping");
++                            mapped.put(48 + i, target);
++                        }
++                        int[] newKeys = new int[mapped.size()];
++                        Label[] newLabels = new Label[mapped.size()];
++                        int i = 0;
++                        for (Map.Entry<Integer, Label> entry : mapped.entrySet()) {
++                            newKeys[i] = entry.getKey();
++                            newLabels[i++] = entry.getValue();
++                        }
++                        switches++;
++                        super.visitLookupSwitchInsn(dflt, newKeys, newLabels);
++                    }
++                };
++            }
++            public void visitEnd() {
++                if (switches != 1) throw new IllegalStateException("Unexpected TFS keypad switch count");
++                super.visitEnd();
++                System.out.println("[POP-COMPAT] Applied TFS issue #97 numeric keypad aliases (" + owner + ")");
++            }
++        };
++    }
++}

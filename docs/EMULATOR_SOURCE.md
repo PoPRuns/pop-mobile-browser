@@ -56,6 +56,8 @@ The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fir
 
 **PoP 2008 #87 (`A04B2D01`):** The Russian text tables use KOI8-R instead of modified UTF-8. `Koi8TextCompat` redirects the exact decoder class and checks the original table fingerprints before decoding KOI8-R. Other tables retain `readUTF()`; no game data is bundled or altered.
 
+**TfS #97:** `TFSKeypadCompat` adds numeric keycode aliases (48–57) to the existing QWERTY/QWERTZ key-mapping switch in three exact class fingerprints (12 builds). The original letter, directional and softkey mappings remain intact. Both key press and release use the same mapping. No catalogue setting, emulator menu option or modification of the original game JAR is required.
+
 ### Superseded game-specific workarounds
 
 The following builds now use catalogue compatibility settings instead of targeted, game-specific changes:
