@@ -679,7 +679,9 @@
     $('player-controls').open = false;
     $('jar-forget').hidden = true;
     $('jar-file-picker').value = '';
-    $('jar-index-link').href = jarLibrary.archiveSearchLink(build);
+    const sourceLink = jarLibrary.jarSourceLink(build);
+    $('jar-index-link').href = sourceLink.href;
+    $('jar-index-link').textContent = sourceLink.label;
     setJarStatus(''); // Prevent stale messages from a previous JAR flashing briefly.
     prepareSource(build, ticket);
   }

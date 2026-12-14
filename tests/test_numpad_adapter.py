@@ -62,7 +62,7 @@ console.log('keyboard event routing passed');
         self.assertLess(html.index('id="jar-index-link"'),html.index('id="jar-upload"'))
         self.assertNotIn('id="jar-fetch"',html)
         self.assertNotIn('id="jar-recover"',html)
-        self.assertIn('jarLibrary.archiveSearchLink(build)',app)
+        self.assertIn('jarLibrary.jarSourceLink(build)',app)
         self.assertIn('jarLibrary.storeFile(build, file)',app)
         self.assertNotIn('fetchMirrors(',app)
         self.assertIn("numpad: numpadMode",app)

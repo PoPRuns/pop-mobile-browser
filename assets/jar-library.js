@@ -4,6 +4,17 @@
   const CACHE_NAME = 'pop-mobile-verified-jars-v1';
   const MAX_BYTES = 8 * 1024 * 1024;
   const HASH = /^[a-f0-9]{64}$/;
+  // #92: These exact builds are absent from the J2ME index but included
+  // in the legacy speedrun.com resource. Do not infer this from missing metadata.
+  const LEGACY_RESOURCE_HASHES = new Set([
+    'd4f915ad4ab035d68c5c312be5e743f378bbc09b7df09361c86d6554182455c3', // sot A8BAB5B9
+    'e86df5a172aa6cee793ad0df449d9fe104662ce8342159ffc61a3e03a10cdba6', // ww C89A5F96
+    'd691f257ab0fd7f71eecb0b8a8aa6b78118f5a24c138d8ffda87c7021a7880e9', // t2t FAFECD5C
+    '38a65a812ad6224c23b256ff99161aee1f678d1c0c4e44670e4261b825936dc5', // classic 8E521AF5
+    'fb7cbac42bdd3a1d7c50df3661cfa0cb2622baf4ab3b61d75e90699c8f213ce8', // 2008 72001488
+    '36e45f8db8c308f49e898f22aeea673ed560145353c0ffc2c23673cfe189ca40', // tfs 807E21BB
+  ]);
+  const LEGACY_RESOURCE_URL = 'https://www.speedrun.com/pop_mobile/resources/02zly';
   let workerPromise;
 
   function jarRequest(sha) {
@@ -118,10 +129,16 @@
     return storeBytes(build, await file.arrayBuffer());
   }
 
-  function archiveSearchLink(build) {
+  function jarSourceLink(build) {
     if (!HASH.test(build.sha256)) throw new Error('Invalid SHA-256');
-    return `https://toca-1.github.io/new-j2me-software-archive-search/?sha256=${build.sha256}`;
+    if (LEGACY_RESOURCE_HASHES.has(build.sha256)) {
+      return {href: LEGACY_RESOURCE_URL, label: 'Find JAR ↗'};
+    }
+    return {
+      href: `https://toca-1.github.io/new-j2me-software-archive-search/?sha256=${build.sha256}`,
+      label: 'Find JAR on the J2ME index ↗'
+    };
   }
 
-  window.PoPJarLibrary = Object.freeze({ ensureWorker, cached, reachableLocal, forget, storeBytes, storeFile, archiveSearchLink });
+  window.PoPJarLibrary = Object.freeze({ ensureWorker, cached, reachableLocal, forget, storeBytes, storeFile, jarSourceLink });
 })();

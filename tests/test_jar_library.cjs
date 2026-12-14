@@ -36,8 +36,45 @@ vm.runInNewContext(fs.readFileSync(path.join(base,'sw-jar.js'),'utf8'), context)
   const lib=context.window.PoPJarLibrary;
   assert.equal(await lib.ensureWorker(), true, 'active worker must be accepted even without a page controller');
   const archiveHash = 'a'.repeat(64);
-  assert.equal(lib.archiveSearchLink({sha256:archiveHash}),
-    'https://toca-1.github.io/new-j2me-software-archive-search/?sha256='+archiveHash);
+  const indexURL = 'https://toca-1.github.io/new-j2me-software-archive-search/?sha256=';
+  const legacyURL = 'https://www.speedrun.com/pop_mobile/resources/02zly';
+  assert.equal(lib.jarSourceLink({sha256:archiveHash}).href, indexURL + archiveHash);
+  assert.equal(lib.jarSourceLink({sha256:archiveHash}).label, 'Find JAR on the J2ME index ↗');
+  assert.throws(() => lib.jarSourceLink({sha256:'invalid'}), /Invalid SHA-256/);
+  const catalogue = JSON.parse(fs.readFileSync(path.join(base,'data/catalogue.json'),'utf8'));
+  const legacyCRCs = new Set(['A8BAB5B9','C89A5F96','FAFECD5C','8E521AF5','72001488','807E21BB']);
+  const legacyBuilds = [];
+  for (const build of catalogue.builds) {
+    const expectedLegacy = legacyCRCs.has(build.crc32) && !build.archivePaths && !build.urls.length;
+    const link = lib.jarSourceLink(build);
+    assert.equal(link.href, expectedLegacy ? legacyURL : indexURL + build.sha256, build.sha256);
+    assert.equal(link.label, expectedLegacy ? 'Find JAR ↗' : 'Find JAR on the J2ME index ↗');
+    if (expectedLegacy) legacyBuilds.push(build);
+  }
+  assert.deepEqual(new Set(legacyBuilds.map(b=>b.crc32)), legacyCRCs);
+  // Exercise the real play() function, including switching back to a normal
+  // archive build in the same modal (neither label nor href may stay stale).
+  const normalBuild = catalogue.builds.find(b=>b.archivePaths);
+  const nodes = new Map();
+  const element = id => {
+    if (!nodes.has(id)) nodes.set(id, {hidden:false, replaceChildren(){}});
+    return nodes.get(id);
+  };
+  const playContext = {$:element, jarLibrary:lib, state:{emulatorReady:true,
+    buildMap:new Map([...legacyBuilds,normalBuild].map(b=>[b.sha256,b]))},
+    playTicket:0, playerIssueUrl:()=>'', setJarStatus:()=>{}, prepareSource:()=>{}};
+  const app = fs.readFileSync(path.join(base,'assets/app.js'),'utf8');
+  const playStart = app.indexOf('  async function play(sha) {');
+  const playEnd = app.indexOf('  function syncFullscreenButton()', playStart);
+  assert.ok(playStart >= 0 && playEnd > playStart);
+  vm.runInNewContext(app.slice(playStart,playEnd),playContext);
+  for (const build of [...legacyBuilds,normalBuild]) {
+    await playContext.play(build.sha256);
+    const expected = lib.jarSourceLink(build);
+    assert.equal(element('jar-index-link').href,expected.href);
+    assert.equal(element('jar-index-link').textContent,expected.label);
+  }
+  console.log(`JAR source links: ${catalogue.builds.length} builds checked; ${legacyBuilds.length} legacy exceptions`);
   assert.equal(typeof lib.fetchMirrors, 'undefined', 'No automatic mirror-fetching API');
   assert.equal(typeof lib.mirrorSources, 'undefined', 'No mirror candidate-generation API');
   const bytes=Buffer.from('PK\x03\x04fake archive content for test','binary');
