@@ -1,9 +1,9 @@
 diff --git a/src/org/recompile/mobile/BusyWaitCompat.java b/src/org/recompile/mobile/BusyWaitCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..eb2f166080bba8d51ee2bef7df10d19144e296d5
+index 0000000000000000000000000000000000000000..202ee34d73b2aa6e9f3b8dda92877daeae60087c
 --- /dev/null
 +++ b/src/org/recompile/mobile/BusyWaitCompat.java
-@@ -0,0 +1,197 @@
+@@ -0,0 +1,208 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -54,12 +54,14 @@ index 0000000000000000000000000000000000000000..eb2f166080bba8d51ee2bef7df10d191
 +        final boolean ww35Audio = matches(reader, "e", WW_35_AUDIO_SHA256);
 +        final boolean haAudio = matches(reader, "L", HA_AUDIO_SHA256);
 +        final boolean haStartup = matches(reader, "F", HA_STARTUP_SHA256);
-+        if (!chapter1 && !ww18Audio && !ww35Audio && !haAudio && !haStartup) return downstream;
++        final boolean tfs99Audio = matches(reader, "f", "41e51eb6c8868521cd409ac6937226cec09762dd68722502fa9a05b3e1bab4e2");
++        if (!chapter1 && !ww18Audio && !ww35Audio && !haAudio && !haStartup && !tfs99Audio) return downstream;
 +        return new ClassAdapter(downstream) {
 +            private boolean ww18AudioPatched;
 +            private boolean ww35AudioPatched;
 +            private boolean haAudioPatched;
 +            private boolean haStartupPatched;
++            private int tfs99AudioSites;
 +
 +            public void visitEnd() {
 +                if (haAudioPatched || haStartupPatched) {
@@ -124,6 +126,8 @@ index 0000000000000000000000000000000000000000..eb2f166080bba8d51ee2bef7df10d191
 +                if (ww35Audio && !ww35AudioPatched) {
 +                    throw new IllegalStateException("Expected WW #35 loop back edge not found");
 +                }
++                if (tfs99Audio && tfs99AudioSites != 1)
++                    throw new IllegalStateException("Unexpected issue #99 patch site count");
 +                super.visitEnd();
 +            }
 +
@@ -160,6 +164,13 @@ index 0000000000000000000000000000000000000000..eb2f166080bba8d51ee2bef7df10d191
 +                        super.visitVarInsn(opcode, var);
 +                    }
 +                    public void visitFieldInsn(int opcode, String owner, String name, String desc) {
++                        // f.run() original offset 10: reached on every polling iteration.
++                        if (tfs99Audio && opcode == GETSTATIC && "g".equals(owner)
++                                && "C".equals(name) && "Z".equals(desc)) {
++                            ++tfs99AudioSites;
++                            super.visitMethodInsn(INVOKESTATIC, "org/recompile/mobile/MIDletLoader", "yieldAsSleep", "()V");
++                            System.out.println("[POP-COMPAT] TfS #99 audio polling sleep");
++                        }
 +                        // Only the paused-flag read in the fingerprinted F.run(),
 +                        // original offset 14. Do not alter the 83 ms frame loop.
 +                        if (haStartup && opcode == GETSTATIC && "F".equals(owner)

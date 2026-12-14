@@ -58,6 +58,8 @@ The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fir
 
 **TfS #97:** `TFSKeypadCompat` adds numeric keycode aliases (48–57) to the existing QWERTY/QWERTZ key-mapping switch in three exact class fingerprints (12 builds). The original letter, directional and softkey mappings remain intact. Both key press and release use the same mapping. No catalogue setting, emulator menu option or modification of the original game JAR is required.
 
+**TfS #99 (`09FBCA5B`):** `BusyWaitCompat` inserts an interruption-safe 1 ms sleep before the `g.C` flag read in the fingerprinted `f.run()` audio polling loop. The backward branch can otherwise bypass the existing yield during startup. The frame-timing loop remains unchanged; the audio-only diagnostic resolved the Firefox startup hang. No original JAR or catalogue setting is changed.
+
 ### Superseded game-specific workarounds
 
 The following builds now use catalogue compatibility settings instead of targeted, game-specific changes:
@@ -103,7 +105,7 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `7909809adadbcbf7be10c3cd41a1a9e401c0b36c3a58d4ae7bd6bfab13e71f51` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `243bf1416f2b7dab899bb4bfa8d48603d2dc904cc027873d73fa466e20dfe121` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
