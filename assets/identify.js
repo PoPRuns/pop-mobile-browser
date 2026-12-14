@@ -5,9 +5,8 @@
   const SRC = 'https://www.speedrun.com/pop_mobile';
   // Direct SRC leaderboard links supplied by the moderators. No generic fallback
   // in result cards: the footer already links to the overall leaderboard.
-  // TODO (#57): add TFS links after manual gameplay classification and SRC
-  // leaderboard setup. Combined Classic + T2T packs reuse the existing
-  // individual-game leaderboard links.
+  // Combined Classic + T2T packs reuse the existing individual-game
+  // leaderboard links.
   const leaderboardQueries = Object.freeze({
     'HA-G01': '?h=harem-adventures-standard&x=wk67pnxd-2lgx09en.q5vwr9nl',
     'HA-G02': '?h=harem-adventures-compact&x=wk67pnxd-2lgx09en.lx52nvr1',
@@ -45,7 +44,11 @@
     '2008-G001-4': '?h=2008-standard-4-levels&x=w20wpv5d-5ly4jj2l.q656vjjl',
     '2008-G002': '?h=2008-compact&x=w20wpv5d-5ly4jj2l.lmo029m1',
     '2008-G003-6': '?h=2008-alternate-6-levels&x=w20wpv5d-5ly4jj2l.1w4x70vq',
-    '2008-G003-4': '?h=2008-alternate-4-levels&x=w20wpv5d-5ly4jj2l.qox6jvxq'
+    '2008-G003-4': '?h=2008-alternate-4-levels&x=w20wpv5d-5ly4jj2l.qox6jvxq',
+    'TFS-G001': '?h=the-forgotten-sands-edition-1&x=wdmwzlo2-kn0q4j38.ln8jddol',
+    'TFS-G002-9': '?h=the-forgotten-sands-edition-2-9-levels&x=wdmwzlo2-kn0q4j38.10vk05ol',
+    'TFS-G002-7': '?h=the-forgotten-sands-edition-2-7-levels&x=wdmwzlo2-kn0q4j38.qj7kwz7q',
+    'TFS-G003': '?h=the-forgotten-sands-edition-3&x=wdmwzlo2-kn0q4j38.q656y4vl'
   });
   const crcTable = Uint32Array.from({length: 256}, (_, i) => {
     let c = i;
@@ -96,7 +99,10 @@
     '2008-G001': {name: 'Standard', levels: [4, 7, 9, 11], suffix: true},
     // SRC has one Compact category, independent of campaign length.
     '2008-G002': {name: 'Compact'},
-    '2008-G003': {name: 'Alternate', levels: [4, 6], suffix: true}
+    '2008-G003': {name: 'Alternate', levels: [4, 6], suffix: true},
+    'TFS-G001': {name: 'Edition 1', levels: [7]},
+    'TFS-G002': {name: 'Edition 2', levels: [7, 9], suffix: true},
+    'TFS-G003': {name: 'Edition 3', levels: [5]}
   });
   // Classic SRC categories are keyed by exact database subgroup, not just
   // campaign length. The two Standard 8-level campaigns must stay separate.
@@ -116,7 +122,7 @@
     'ww': 'Warrior Within', 't2t': 'The Two Thrones',
     'classic': 'Classic', '2008': '2008', 'tfs': 'The Forgotten Sands'
   });
-  const familyGames = {HA: 'ha', SoT: 'sot', WW: 'ww', T2T: 't2t', '2008': '2008'};
+  const familyGames = {HA: 'ha', SoT: 'sot', WW: 'ww', T2T: 't2t', '2008': '2008', TFS: 'tfs'};
   function srcClassification(b) {
     const category = categories[b.game] || null;
     const family = b.mainGameplayGroup || b.family;
@@ -141,6 +147,11 @@
           !(b.group === expectedGroup || b.group.startsWith(`${expectedGroup}-`))) {
         return {category, edition: null, note: 'No confirmed SRC edition for this 2008 build. Ask the moderators.'};
       }
+    }
+    // Every reviewed TfS subgroup includes its campaign length, even when
+    // SRC has only one category for that edition. Reject mismatched groups.
+    if (b.game === 'tfs' && b.group !== `${family}-${b.campaignLevels}`) {
+      return {category, edition: null, note: 'No confirmed SRC edition for this Forgotten Sands build. Ask the moderators.'};
     }
     if (edition.levels && !edition.levels.includes(b.campaignLevels)) return {category, edition: null, note: 'No confirmed SRC edition for this campaign length. Ask the moderators.'};
     return {category, edition: edition.name + (edition.suffix ? ` (${b.campaignLevels} levels)` : ''), note: ''};
@@ -309,8 +320,8 @@
         $('identify-status').textContent = matches.length > 1
           ? `${matches.length} matches. Select your JAR to resolve the ambiguity.`
           : matches[0].game === 't2t-classic'
-            ? `Found in the catalogue of ${data.builds.length} builds. This 2-in-1 JAR has separate leaderboards for The Two Thrones and Classic.`
-            : `Found in the catalogue of ${data.builds.length} builds.`;
+            ? 'This 2-in-1 JAR has separate leaderboards for The Two Thrones and Classic.'
+            : '';
         results.append(...matches.flatMap(b => componentsForBuild(b).map(
           component => showBuild(component, data, hashes, method, matches.length > 1))));
       } else {

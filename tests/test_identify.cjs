@@ -94,7 +94,11 @@ function board(build, edition, query, category) {
       ['2008','2008-G001',`2008-G001-${n}`,n,`Standard (${n} levels)`,`2008-standard-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008']),
     ['2008','2008-G002','2008-G002-7',7,'Compact','2008-compact','w20wpv5d-5ly4jj2l.lmo029m1','2008'],
     ...[[6,'1w4x70vq'],[4,'qox6jvxq']].map(([n,choice]) =>
-      ['2008','2008-G003',`2008-G003-${n}`,n,`Alternate (${n} levels)`,`2008-alternate-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008'])
+      ['2008','2008-G003',`2008-G003-${n}`,n,`Alternate (${n} levels)`,`2008-alternate-${n}-levels`,`w20wpv5d-5ly4jj2l.${choice}`,'2008']),
+    ['tfs','TFS-G001','TFS-G001-7',7,'Edition 1','the-forgotten-sands-edition-1','wdmwzlo2-kn0q4j38.ln8jddol','The Forgotten Sands'],
+    ['tfs','TFS-G002','TFS-G002-9',9,'Edition 2 (9 levels)','the-forgotten-sands-edition-2-9-levels','wdmwzlo2-kn0q4j38.10vk05ol','The Forgotten Sands'],
+    ['tfs','TFS-G002','TFS-G002-7',7,'Edition 2 (7 levels)','the-forgotten-sands-edition-2-7-levels','wdmwzlo2-kn0q4j38.qj7kwz7q','The Forgotten Sands'],
+    ['tfs','TFS-G003','TFS-G003-5',5,'Edition 3','the-forgotten-sands-edition-3','wdmwzlo2-kn0q4j38.q656y4vl','The Forgotten Sands']
   ];
   for (const [game,family,group,levels,edition,slug,variable,category] of cases) {
     board(make(game,family,group,levels), edition, `?h=${slug}&x=${variable}`, category);
@@ -125,6 +129,38 @@ function board(build, edition, query, category) {
   assert.equal(leaderboardUrl({...standard11,campaignLevels:12,group:'2008-G001-12'}), null);
   assert.equal(leaderboardUrl({...standard11,game:'tfs'}), null);
   assert.equal(leaderboardUrl(make('2008','2008-G003','2008-G003-unknown',null)), null);
+
+  // TfS requires the reviewed family, subgroup and campaign length to agree.
+  const tfsCases = cases.filter(c => c[0] === 'tfs');
+  assert.equal(tfsCases.length, 4);
+  for (const [game,family,group,levels] of tfsCases) {
+    const build = make(game,family,group,levels);
+    for (const bad of [
+      {...build, campaignLevels: null},
+      {...build, campaignLevels: 99, group: `${family}-99`},
+      {...build, group: `${family}-unknown`},
+      {...build, group: `${family}-${levels === 7 ? 9 : 7}`},
+      {...build, mainGameplayGroup: 'TFS-G999'},
+      {...build, campaignStatus: 'Menu inaccessible in test'},
+      {...build, game: '2008'}
+    ]) {
+      assert.equal(srcClassification(bad).edition, null);
+      assert.equal(leaderboardUrl(bad), null);
+    }
+  }
+  // Verify all live TfS records against the explicit contracts without
+  // requiring any fixed number of builds in a particular subgroup.
+  for (const b of builds.filter(b => b.game === 'tfs')) {
+    const match = tfsCases.find(c => c[1] === (b.mainGameplayGroup || b.family) &&
+      c[2] === b.group && c[3] === b.campaignLevels);
+    if (!match || b.unplayable || b.unclassified ||
+        (b.campaignStatus && !['No known issue', 'Unknown'].includes(b.campaignStatus))) {
+      assert.equal(leaderboardUrl(b), null, b.crc32);
+    } else {
+      assert.equal(srcClassification(b).edition, match[4], b.crc32);
+      assert.equal(leaderboardUrl(b), `${SRC}?h=${match[5]}&x=${match[6]}`, b.crc32);
+    }
+  }
 
   // A combined JAR must give two independent component result cards. The
   // contents of the live workbook can change; use an explicit supported pack
@@ -173,7 +209,7 @@ function board(build, edition, query, category) {
     }
   }
   const html = fs.readFileSync('identify.html','utf8');
-  assert.ok(html.includes('assets/identify.js?v=game-ids-1'),
-    'Identifier page must load the updated mapping script');
+  assert.match(html, /src="assets\/identify\.js\?v=[^"\s]+"/,
+    'Identifier page must load a versioned mapping script');
   console.log(`JAR identifier tests passed (${builds.length} SHA-256 lookups; ${cases.length} SRC mapping fixtures).`);
 })().catch(err => {console.error(err); process.exitCode = 1;});

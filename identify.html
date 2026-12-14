@@ -11,7 +11,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/site.css?v=typography-2">
   <link rel="stylesheet" href="assets/identify.css?v=typography-1">
-  <script defer src="assets/identify.js?v=game-ids-1"></script>
+  <script defer src="assets/identify.js?v=tfs-editions-2"></script>
 </head>
 <body class="identify-body">
   <a class="skip-link" href="#identify">Skip to JAR identification</a>
@@ -30,9 +30,8 @@
       </div>
       <p class="identify-note">The file is read and hashed in your browser. This tool does not upload, execute or save your JAR.</p>
       <form id="hash-form" class="identify-hash-form">
-        <label for="hash-input">Already know the hash?</label>
         <div class="identify-hash-row">
-          <input type="text" id="hash-input" placeholder="CRC32 or SHA-256" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required>
+          <input type="text" id="hash-input" placeholder="or enter the game's CRC32 or SHA-256 hash" aria-label="CRC32 or SHA-256 hash" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required>
           <button type="submit" class="identify-button">Look up hash</button>
         </div>
       </form>
