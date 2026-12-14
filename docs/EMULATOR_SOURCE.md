@@ -23,7 +23,7 @@ Some fixes made were universal and are upstream pull requests, in addition to fi
 
 ### Sensor and LG compatibility (#84, #88)
 
-The follow-up [`sensor-lg-compat.patch`](../vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch) adds JSR-256 `SensorManager` discovery returning an empty sensor list and minimal DoCoMo gesture-reader fallbacks returning stationary motion. The DoCoMo namespace delegates to the runtime loader. These are compatibility stubs, not physical motion sensor implementations. Startup was verified with `8B0BDFED`, `6A52CA77`, `330DB980`, and `6940B262`; the last build logged one audio-related exception during the diagnostic test. The ten missing-JAD builds are not repaired by these changes.
+The cumulative Java patch adds JSR-256 `SensorManager` discovery returning an empty sensor list and minimal DoCoMo gesture-reader fallbacks returning stationary motion. The DoCoMo namespace delegates to the runtime loader. These are compatibility stubs, not physical motion sensor implementations. Startup was verified with `8B0BDFED`, `6A52CA77`, `330DB980`, and `6940B262`; the last build logged one audio-related exception during the diagnostic test. The ten missing-JAD builds are not repaired by these changes.
 
 The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fire keys and separate pressed-key slots for the LG softkeys. Internal menus normalize the softkeys to the existing menu codes. The catalogue automatically selects LG for unambiguous LG device entries (original device metadata retained); mixed manufacturers remain ambiguous. Explicit `Phone type: ...` workbook overrides take precedence. LG is also selectable in the emulator menu. The combined runtime was verified locally with all four sensor builds and `B93B6965`; other automatically selected LG builds still require gameplay regression testing. No game JARs or Wasm binaries are modified.
 
@@ -74,15 +74,25 @@ The following builds now use catalogue compatibility settings instead of targete
 | [#64](https://github.com/PoPRuns/pop-mobile-browser/issues/64), [#71](https://github.com/PoPRuns/pop-mobile-browser/issues/71) | `80B1E13B`, `D13D0727`, `CF079A77`, `BC17162F`, `893EE597` | Sleep on thread yield; unrelated #71 volume fix retained |
 | [#67](https://github.com/PoPRuns/pop-mobile-browser/issues/67) | `3F298FFB` | Queue repaint calls + general height fix |
 
-The [rotated pointer correction](../vendor/freej2me-web/web/source-patches/rotated-pointer.patch) inverts the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events.
+The rotated pointer correction in the cumulative Java patch inverts the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events.
 
 ### Native display sizes (#95)
 
-The [display-size preset patch](../vendor/freej2me-web/web/source-patches/display-size-presets.patch) adds seven selectable sizes to reduce excessive fallback canvas area: 130x130, 220x176, 240x432, 320x480, 360x385, 400x240 and 480x640. The 130x130 preset also covers 120x130 (+8.33% area), and 360x385 covers 360x384 (+0.26% area). The catalogue typo 240x230 for CRC32 72E57907 should be corrected to 240x320 in the workbook and regenerated catalogue. The browser preset array matches the native menu; its selection algorithm is unchanged. The Harem Adventures 101x64 records are intentionally excluded: these builds need a larger canvas for the grey bar and should use the existing 128x128 preset via corrected workbook dimensions. The runtime JAR was updated by a targeted bytecode edit of ConfigScreen$1; the source patch expresses the equivalent changes for the next full upstream rebuild.
+The cumulative Java patch adds seven selectable sizes to reduce excessive fallback canvas area: 130x130, 220x176, 240x432, 320x480, 360x385, 400x240 and 480x640. The 130x130 preset also covers 120x130 (+8.33% area), and 360x385 covers 360x384 (+0.26% area). The catalogue typo 240x230 for CRC32 72E57907 should be corrected to 240x320 in the workbook and regenerated catalogue. The browser preset array matches the native menu; its selection algorithm is unchanged. The Harem Adventures 101x64 records are intentionally excluded: these builds need a larger canvas for the grey bar and should use the existing 128x128 preset via corrected workbook dimensions. The runtime JAR was updated by a targeted bytecode edit of ConfigScreen$1; the source patch expresses the equivalent changes for the next full upstream rebuild.
 
 ## Rebuild the Java emulator
 
-The base Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Apply the sensor/LG, rotated pointer and display-size follow-up patches after it. Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
+All Java source changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch), including the sensor/LG, rotated pointer and native display-size fixes. The individual patches remain available in Git history. JavaScript bridge and catalogue adapter sources are maintained separately.
+
+With Git, Python 3, OpenJDK 17 and Apache Ant installed, run the rebuild helper from the root of the PoP Mobile Browser repository:
+
+```sh
+python3 tools/rebuild_emulator.py
+```
+
+The helper clones the pinned upstream revision into a temporary directory, checks and applies the cumulative patch, builds the Java runtime, verifies native display-size parity with the browser, and replaces the vendored JAR and refreshes its fingerprint and service-worker cache version only after successful validation. Run the repository regression tests before committing the rebuilt runtime.
+
+For a manual source-only checkout and build (the clone will be created in a new sibling directory):
 
 ```sh
 SITE_ROOT="$(pwd)"
@@ -91,23 +101,12 @@ cd ..
 git clone --config core.autocrlf=false https://github.com/zb3/freej2me-web.git freej2me-web-pop-build
 cd freej2me-web-pop-build
 git checkout --detach c19416e75cbc15f9a27f7e967ee81cb108761e30
-git apply --check "$PATCH"
-git apply "$PATCH"
-git apply --check "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
-git apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
-git -c core.whitespace=cr-at-eol apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/rotated-pointer.patch"
-git apply --check "$SITE_ROOT/vendor/freej2me-web/web/source-patches/display-size-presets.patch"
-git apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/display-size-presets.patch"
+git -c core.whitespace=cr-at-eol apply --check --ignore-space-change "$PATCH"
+git -c core.whitespace=cr-at-eol apply --ignore-space-change "$PATCH"
 ant -Dant.build.javac.source=1.8
 ```
 
-If the source patch check fails solely because of upstream CRLF/LF differences, use `git apply --check --ignore-space-change "$PATCH"` followed by `git apply --ignore-space-change "$PATCH"`
-
-To use the rebuilt Java emulator in a local site checkout, copy the resulting JAR (this replaces the vendored Java binary):
-
-```sh
-cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
-```
+Use the rebuild helper above to install a rebuilt JAR into the site and refresh its metadata.
 
 ## Published binary fingerprints
 
@@ -118,7 +117,7 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
 
-The base archive predates the Java compatibility fixes. Use the patches above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
+The base archive predates the Java compatibility fixes. Use the cumulative patch above and the current adapter sources when reproducing the bundled runtime. The original upstream media binary has documented source/build inputs but has not been independently reproduced by this project.
 
 ## Original FM General MIDI SoundFont
 

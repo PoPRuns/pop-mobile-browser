@@ -558,10 +558,9 @@ index 0000000000000000000000000000000000000000..a8b469766279b0213fdad70d5359a557
 +    }
 +}
 diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
-index 8f27ba9..5be6862 100644
 --- a/src/org/recompile/mobile/MIDletLoader.java
 +++ b/src/org/recompile/mobile/MIDletLoader.java
-@@ -62,6 +62,7 @@ public class MIDletLoader extends URLClassLoader {
+@@ -62,6 +62,7 @@
  	private Class<?> mainClass;
  	private MIDlet mainInst;
  	private File jarFile;
@@ -569,7 +568,16 @@ index 8f27ba9..5be6862 100644
  
  	private MainClassFinder mainClassFinder = new MainClassFinder();
  
-@@ -501,12 +502,25 @@ public class MIDletLoader extends URLClassLoader {
+@@ -421,7 +422,7 @@
+ 				name.startsWith("com.mascotcapsule") || name.startsWith("com.samsung") || name.startsWith("sun.") ||
+ 				name.startsWith("com.siemens") || name.startsWith("org.recompile") || name.startsWith("jdk.") ||
+ 				name.startsWith("com.vodafone.") || name.startsWith("com.jblend.") || name.startsWith("com.motorola.")
+-				|| name.startsWith("com.sprintpcs.") || name.startsWith("org.")) {
++				|| name.startsWith("com.sprintpcs.") || name.startsWith("com.nttdocomo.") || name.startsWith("org.")) {
+ 			return loadClass(name, true);
+ 		}
+ 
+@@ -501,12 +502,25 @@
  	 * **************************************************************
  	 */
  
@@ -598,7 +606,7 @@ index 8f27ba9..5be6862 100644
  	}
  
  	private class ASMVisitor extends ClassAdapter {
-@@ -536,6 +550,9 @@ public class MIDletLoader extends URLClassLoader {
+@@ -536,6 +550,9 @@
  				} else if (opcode == INVOKESTATIC && name.equals("setListener")
  						&& owner.equals("com/siemens/mp/io/Connection")) {
  					mv.visitMethodInsn(opcode, owner, "setListenerCompat", desc);
@@ -1485,10 +1493,30 @@ index 1dc149ab1e2c03600b64ca8d22b0f110fd13a160..a0e1ee3d81bc9ca9bbb3474d0c728eb7
      }
  
 diff --git a/src/org/recompile/freej2me/ConfigScreen.java b/src/org/recompile/freej2me/ConfigScreen.java
-index b62d71e072eeaa1332eb2d1509d88820e46d3a6e..70cf40563eaf9e1120828b0ef5626af8ba088edd 100644
 --- a/src/org/recompile/freej2me/ConfigScreen.java
 +++ b/src/org/recompile/freej2me/ConfigScreen.java
-@@ -93,6 +93,7 @@ public class ConfigScreen {
+@@ -78,21 +78,23 @@
+ 
+                 put("size", new Item[] {
+                     new Item("96x65"), new Item("96x96"), new Item("104x80"), new Item("128x128"),
+-                    new Item("132x176"), new Item("128x160"), new Item("176x208"), new Item("176x220"),
+-                    new Item("208x208"), new Item("240x320"), new Item("320x240"), new Item("240x400"),
+-                    new Item("352x416"), new Item("360x640"), new Item("640x360"), new Item("480x800"),
+-                    new Item("800x480")
++                    new Item("130x130"), new Item("132x176"), new Item("128x160"), new Item("176x208"),
++                    new Item("176x220"), new Item("208x208"), new Item("220x176"), new Item("240x320"),
++                    new Item("320x240"), new Item("240x400"), new Item("240x432"), new Item("320x480"),
++                    new Item("352x416"), new Item("360x385"), new Item("360x640"), new Item("400x240"),
++                    new Item("640x360"), new Item("480x640"), new Item("480x800"), new Item("800x480")
+                 });
+ 
+                 put("restart", new Item[] { new Item("restart", "Restart"), new Item("main", "Main Menu") });
+                 put("rotate", new Item[] { new Item("On"), new Item("Off") });
+ 
+                 put("phone", new Item[] { new Item("Standard"), new Item("Nokia"), new Item("Siemens"),
+-                        new Item("Motorola"), new Item("SonyEricsson") });
++                        new Item("Motorola"), new Item("SonyEricsson"), new Item("LG") });
+ 
                  put("compat", new Item[] {
                          new Item("forceFullscreen", "Force fullscreen canvas"),
                          new Item("queuedPaint", "Queue repaint calls"),
@@ -1496,7 +1524,7 @@ index b62d71e072eeaa1332eb2d1509d88820e46d3a6e..70cf40563eaf9e1120828b0ef5626af8
                          new Item("dgFormat", "DG native format") });
  
                  put("compat/dgFormat", new Item[] {
-@@ -385,6 +386,7 @@ public class ConfigScreen {
+@@ -385,6 +387,7 @@
                          currentItem = findItemIndex(menuMap.get(currentMenu),
                              config.appSettings.getOrDefault(activeItem.id, "4444"));
                          break;
@@ -1505,10 +1533,18 @@ index b62d71e072eeaa1332eb2d1509d88820e46d3a6e..70cf40563eaf9e1120828b0ef5626af8
                          currentMenu = "restart";
                          currentItem = 0;
 diff --git a/src/org/recompile/freej2me/FreeJ2ME.java b/src/org/recompile/freej2me/FreeJ2ME.java
-index ed5a4a9a897f425b14018e2621d1df02ec617d77..90f15f694bffb3819e43a829935ae46d3d73da0b 100644
 --- a/src/org/recompile/freej2me/FreeJ2ME.java
 +++ b/src/org/recompile/freej2me/FreeJ2ME.java
-@@ -90,6 +90,7 @@ public class FreeJ2ME {
+@@ -57,7 +57,7 @@
+ 	private boolean rotateDisplay = false;
+ 	private int limitFPS = 0;
+ 
+-	private boolean[] pressedKeys = new boolean[128];
++	private boolean[] pressedKeys = new boolean[130];
+ 
+ 	private Runnable painter;
+ 
+@@ -90,6 +90,7 @@
  
  		config = new Config();
  		config.init(appDataPath);
@@ -1516,6 +1552,56 @@ index ed5a4a9a897f425b14018e2621d1df02ec617d77..90f15f694bffb3819e43a829935ae46d
  
  		// override manifest
  		loader.setProperties(config.appProperties);
+@@ -169,7 +170,7 @@
+ 					return;
+ 				}
+ 
+-				int mobikeyN = (mobikey + 64) & 0x7F; // Normalized value for indexing the pressedKeys array
++				int mobikeyN = Mobile.getPressedKeyIndex(mobikey);
+ 
+ 				switch (keycode) // Handle emulator control keys
+ 				{
+@@ -203,7 +204,7 @@
+ 					return;
+ 				}
+ 
+-				int mobikeyN = (mobikey + 64) & 0x7F; // Normalized value for indexing the pressedKeys array
++				int mobikeyN = Mobile.getPressedKeyIndex(mobikey);
+ 
+ 				if (mobikey != 0) {
+ 					pressedKeys[mobikeyN] = false;
+@@ -216,6 +217,6 @@
+ 				if (rotateDisplay) {
+-					x = e.y;
++					x = lcdWidth - 1 - e.y;
+ 					y = e.x;
+ 				}
+ 
+ 				Mobile.getPlatform().pointerPressed(x, y);
+@@ -228,6 +229,6 @@
+ 				if (rotateDisplay) {
+-					x = e.y;
++					x = lcdWidth - 1 - e.y;
+ 					y = e.x;
+ 				}
+ 
+ 				Mobile.getPlatform().pointerReleased(x, y);
+@@ -240,6 +241,6 @@
+ 				if (rotateDisplay) {
+-					x = e.y;
++					x = lcdWidth - 1 - e.y;
+ 					y = e.x;
+ 				}
+ 
+ 				Mobile.getPlatform().pointerDragged(x, y);
+@@ -289,6 +290,7 @@
+ 		Mobile.nokia = false;
+ 		Mobile.siemens = false;
+ 		Mobile.motorola = false;
++		Mobile.lg = phone.equals("LG");
+ 		if (phone.equals("Nokia")) {
+ 			Mobile.nokia = true;
+ 		}
 diff --git a/src/org/recompile/mobile/TFSKeypadCompat.java b/src/org/recompile/mobile/TFSKeypadCompat.java
 new file mode 100644
 index 0000000000000000000000000000000000000000..684813cb47fc3ba7fdc8a6e2248650faca6f8335
@@ -1598,3 +1684,129 @@ index 0000000000000000000000000000000000000000..684813cb47fc3ba7fdc8a6e2248650fa
 +        };
 +    }
 +}
+diff --git a/src/com/nttdocomo/device/gesturereader/RollData.java b/src/com/nttdocomo/device/gesturereader/RollData.java
+new file mode 100644
+index 0000000..81973b1
+--- /dev/null
++++ b/src/com/nttdocomo/device/gesturereader/RollData.java
+@@ -0,0 +1,6 @@
++package com.nttdocomo.device.gesturereader;
++
++public class RollData {
++    public float[] getAccumulatedMotion() { return new float[2]; }
++    public float[] getImmediateMotion() { return new float[2]; }
++}
+diff --git a/src/com/nttdocomo/device/gesturereader/RollReader.java b/src/com/nttdocomo/device/gesturereader/RollReader.java
+new file mode 100644
+index 0000000..e348a0d
+--- /dev/null
++++ b/src/com/nttdocomo/device/gesturereader/RollReader.java
+@@ -0,0 +1,8 @@
++package com.nttdocomo.device.gesturereader;
++
++public class RollReader {
++    public static RollReader getRollReader(int mode) { return new RollReader(); }
++    public void start() {}
++    public void recenter() {}
++    public RollData getRollData() { return new RollData(); }
++}
+diff --git a/src/com/nttdocomo/device/gesturereader/ShakeReader.java b/src/com/nttdocomo/device/gesturereader/ShakeReader.java
+new file mode 100644
+index 0000000..552faed
+--- /dev/null
++++ b/src/com/nttdocomo/device/gesturereader/ShakeReader.java
+@@ -0,0 +1,5 @@
++package com.nttdocomo.device.gesturereader;
++
++public class ShakeReader {
++    public static ShakeReader getShakeReader(int mode) { return new ShakeReader(); }
++}
+diff --git a/src/javax/microedition/sensor/SensorManager.java b/src/javax/microedition/sensor/SensorManager.java
+new file mode 100644
+index 0000000..9cc41ab
+--- /dev/null
++++ b/src/javax/microedition/sensor/SensorManager.java
+@@ -0,0 +1,13 @@
++package javax.microedition.sensor;
++
++public final class SensorManager {
++    private SensorManager() {}
++
++    public static SensorInfo[] findSensors(String quantity, String contextType) {
++        return new SensorInfo[0];
++    }
++
++    public static SensorInfo[] findSensors(String url) {
++        return new SensorInfo[0];
++    }
++}
+diff --git a/src/org/recompile/mobile/Mobile.java b/src/org/recompile/mobile/Mobile.java
+index 484b69a..b342732 100644
+--- a/src/org/recompile/mobile/Mobile.java
++++ b/src/org/recompile/mobile/Mobile.java
+@@ -48,6 +48,8 @@ public class Mobile
+ 
+ 	public static boolean sonyEricsson = false;
+ 
++	public static boolean lg = false;
++
+ 	public static boolean sound = true;
+ 
+ 	//Standard keycodes
+@@ -109,6 +111,17 @@ public class Mobile
+ 	public static final int MOTOROLA_SOFT2 = -22;
+ 	public static final int MOTOROLA_FIRE = -20;
+ 
++	// LG softkeys use the same direction and fire codes as Nokia
++	public static final int LG_SOFT1 = -202;
++	public static final int LG_SOFT2 = -203;
++
++	// Keep LG softkeys distinct from all existing pressed-key indices
++	public static int getPressedKeyIndex(int key) {
++		if (key == LG_SOFT1) return 128;
++		if (key == LG_SOFT2) return 129;
++		return (key + 64) & 0x7F;
++	}
++
+ 	// interaction with internal UI shouldn't depend on the keyset used
+ 	// but only one key code is passed, so we need to convert it
+ 	public static int normalizeKey(int key) {
+@@ -124,6 +137,11 @@ public class Mobile
+ 			return NOKIA_SOFT3;
+ 		}
+ 
++		if (lg) {
++			if (key == LG_SOFT1) return NOKIA_SOFT1;
++			if (key == LG_SOFT2) return NOKIA_SOFT2;
++		}
++
+ 		if (siemens) {
+ 			if (key == SIEMENS_UP) {
+ 				key = NOKIA_UP;
+@@ -163,7 +181,7 @@ public class Mobile
+ 
+ 	public static int getMobileKey(int keycode)
+ 	{
+-		if (nokia || sonyEricsson)
++		if (nokia || sonyEricsson || lg)
+ 		{
+ 			switch(keycode)
+ 			{
+@@ -193,6 +211,17 @@ public class Mobile
+ 			}
+ 		}
+ 
++		if (lg)
++		{
++			switch(keycode)
++			{
++				case KeyEvent.VK_F1:
++				case KeyEvent.VK_Q: return LG_SOFT1;
++				case KeyEvent.VK_F2:
++				case KeyEvent.VK_W: return LG_SOFT2;
++			}
++		}
++
+ 		if (motorola)
+ 		{
+ 			switch(keycode)
