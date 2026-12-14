@@ -60,6 +60,8 @@ The LG profile uses -202/-203 for left/right softkeys, Nokia-style direction/fir
 
 **TfS #99 (`09FBCA5B`):** `BusyWaitCompat` inserts an interruption-safe 1 ms sleep before the `g.C` flag read in the fingerprinted `f.run()` audio polling loop. The backward branch can otherwise bypass the existing yield during startup. The frame-timing loop remains unchanged; the audio-only diagnostic resolved the Firefox startup hang. No original JAR or catalogue setting is changed.
 
+**TfS #96 (`780EEE60`):** `LevelLoadingCompat` matches the exact `g.class` SHA-256 and replaces the invalid `sprites[-1]` access in the step 71 null guard with `null`, so the existing branch skips the missing sprite. The two-byte change preserves branch targets and all remaining loading code. The diagnostic passed level 1 gameplay; no original JAR or catalogue setting is changed.
+
 ### Superseded game-specific workarounds
 
 The following builds now use catalogue compatibility settings instead of targeted, game-specific changes:
@@ -111,7 +113,7 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `4fc57383e9fe0b965e9f73d4e735ae8eb47f0bb2c50006341d76f4b345a59518` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `e452cecc5405dfdc945cd21aa7f6609e0cb44bffa54dd2f73247ebe7c153688e` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

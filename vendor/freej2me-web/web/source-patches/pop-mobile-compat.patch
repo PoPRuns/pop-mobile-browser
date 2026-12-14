@@ -474,21 +474,53 @@ index 0000000000000000000000000000000000000000..4afeb2ce3f9c9cf6fe83a8dc981ccbe7
 +}
 diff --git a/src/org/recompile/mobile/LevelLoadingCompat.java b/src/org/recompile/mobile/LevelLoadingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..c7d29d6eb01ed53caad803a55fa37212ab5ae2b8
+index 0000000000000000000000000000000000000000..a8b469766279b0213fdad70d5359a5574dd0ca7a
 --- /dev/null
 +++ b/src/org/recompile/mobile/LevelLoadingCompat.java
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,79 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
 +import org.objectweb.asm.ClassReader;
 +
-+/** Issue #20: allocate the missing one-byte level-read buffer. */
++/** WW #20 missing level-read buffer and TfS #96 missing sprite guard. */
 +final class LevelLoadingCompat {
 +    private static final String CLASS_SHA256 =
 +        "3132440d7fa147f48647468b39f0691beeb72bc6e0777a0d4b6bb1ca387a15da";
 +
 +    static ClassReader remap(ClassReader reader) throws Exception {
++        if ("g".equals(reader.getClassName())) {
++            StringBuilder tfsHash = new StringBuilder();
++            for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
++                int n = b & 255;
++                if (n < 16) tfsHash.append('0');
++                tfsHash.append(Integer.toHexString(n));
++            }
++            if ("c9c81657d00ad445c3a8398c9a707c679f7975e83b5126d3d8b80cd3fc414ab3".equals(tfsHash.toString())) {
++                // Step 71: replace sprites[-1] in the null guard with null.
++                // GETSTATIC, POP, ACONST_NULL has the same length and
++                // stack height at the branch as GETSTATIC, ICONST_M1, AALOAD.
++                byte[] bytes = reader.b.clone();
++                int[] pattern = {0x1a,0x10,0x47,0xa0,0x00,0x22,0xb2,0x01,0x1d,0x02,0x32,0xc6,0x01,0x45,0xb2,0x01,0x1d,0x02,0x32,0x03,0x03,0x02,0x02,0xb6,0x01,0x88,0xb2,0x01,0x1d,0x02,0x32,0xb6,0x01,0xca,0xa7,0x01,0x36,0x1a,0x10,0x48};
++                int found = -1;
++                for (int i = 0; i <= bytes.length - pattern.length; i++) {
++                    boolean match = true;
++                    for (int j = 0; j < pattern.length; j++) {
++                        if ((bytes[i+j] & 255) != pattern[j]) { match = false; break; }
++                    }
++                    if (match) {
++                        if (found != -1) throw new IllegalStateException("Duplicate TfS #96 sequence");
++                        found = i;
++                    }
++                }
++                if (found == -1) throw new IllegalStateException("Missing TfS #96 sequence");
++                bytes[found+9] = 0x57; // POP array reference
++                bytes[found+10] = 0x01; // ACONST_NULL: skip missing sprite
++                System.out.println("[POP-COMPAT] Applied TfS #96 missing sprite guard");
++                return new ClassReader(bytes);
++            }
++            return reader;
++        }
 +        if (!"Z".equals(reader.getClassName())) return reader;
 +        StringBuilder hex = new StringBuilder();
 +        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {

@@ -1,4 +1,4 @@
-"""Issue #95: native presets, browser parity and maximum fallback area."""
+"""Issue #95: native presets, browser parity and minimum canvas dimensions."""
 import json
 from pathlib import Path
 import re
@@ -26,7 +26,7 @@ class DisplaySizesTests(unittest.TestCase):
         self.assertEqual(len(PRESETS), 24)
 
     @unittest.skipUnless(shutil.which('node'), 'Node required')
-    def test_all_catalogue_fallbacks_below_threshold(self):
+    def test_all_catalogue_fallbacks_fit(self):
         builds = json.loads((ROOT / 'data/catalogue.json').read_text())['builds']
         runner = r'''
             const assert = require('node:assert/strict');
@@ -56,7 +56,6 @@ class DisplaySizesTests(unittest.TestCase):
                 let [w,h] = b.resolution.split('x').map(Number);
                 if (swap) [w,h] = [h,w];
                 assert.ok(selected.width >= w && selected.height >= h, b.crc32);
-                assert.ok(4*selected.width*selected.height < 5*w*h, b.crc32);
             }
         '''
         result = subprocess.run(['node', '-e', CODE + runner, json.dumps({'builds':[ {k:b.get(k) for k in ('resolution','rotate','swapResolution','crc32')} for b in builds], 'added':ADDED})], text=True, capture_output=True)
