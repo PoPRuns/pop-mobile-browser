@@ -70,12 +70,22 @@ async function run(gameId) {
   assert.equal(get('family-selection-title').hidden, true);
   assert.equal(get('family-selection-title').textContent, '');
   assert.equal(get('empty-state').hidden, true);
+  if (gameId === 'tfs') {
+    for (const family of families) {
+      const n = Number(family.id.slice(-3));
+      assert.ok(get('families').innerHTML.includes(`aria-label="Browse Edition ${n}"`));
+      assert.ok(get('families').innerHTML.includes(`src="assets/previews/tfs-g0${n}.png"`));
+    }
+  }
 
   // Check every edition, including the single-length HA and SoT editions.
   for (const family of families) {
     get('families').fire('click', {target: {closest() {return {dataset: {family: family.id}};}}});
     assert.equal(get('family-selection-title').hidden, false);
     assert.match(get('family-selection-title').textContent, /Edition/);
+    if (gameId === 'tfs') {
+      assert.equal(get('family-selection-title').textContent, `Edition ${Number(family.id.slice(-3))}`);
+    }
     for (const id of ['filter-campaign', 'filter-content']) {
       assert.equal(get(id).options[0].value, '');
       assert.equal(get(id).options[0].textContent, 'Any');
@@ -165,7 +175,7 @@ async function run(gameId) {
   assert.equal(get('empty-state').hidden, playable.length !== 0);
 }
 (async () => {
-  for (const id of ['ha', 'sot', 'ww', 't2t', 'classic', 't2t-classic', '2008']) {
+  for (const id of ['ha', 'sot', 'ww', 't2t', 'classic', 't2t-classic', '2008', 'tfs']) {
     await run(id);
   }
 })().catch(err => {console.error(err); process.exitCode = 1;});

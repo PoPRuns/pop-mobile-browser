@@ -249,7 +249,10 @@
     'C+T2T-G02': 'Compact Edition',
     '2008-G001': 'Standard Edition',
     '2008-G002': 'Compact Edition',
-    '2008-G003': 'Alternate Edition'
+    '2008-G003': 'Alternate Edition',
+    'TFS-G001': 'Edition 1',
+    'TFS-G002': 'Edition 2',
+    'TFS-G003': 'Edition 3'
   });
   const FAMILY_IMAGES = Object.freeze({
     'HA-G01': 'assets/previews/harem-g01.png',
@@ -270,7 +273,10 @@
     'C+T2T-G02': 'assets/previews/t2t-classic-g02.png',
     '2008-G001': 'assets/previews/2008-g01.png',
     '2008-G002': 'assets/previews/2008-g02.png',
-    '2008-G003': 'assets/previews/2008-g03.png'
+    '2008-G003': 'assets/previews/2008-g03.png',
+    'TFS-G001': 'assets/previews/tfs-g01.png',
+    'TFS-G002': 'assets/previews/tfs-g02.png',
+    'TFS-G003': 'assets/previews/tfs-g03.png'
   });
   function campaignKey(b) {
     const primary = b.campaignLevels == null ? 'unknown' : String(b.campaignLevels);

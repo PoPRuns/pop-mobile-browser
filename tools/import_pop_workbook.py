@@ -37,6 +37,7 @@ T2T_FAMILY = re.compile(r'^(T2T-G0[123])(?:-([a-z]+))?$', re.IGNORECASE)
 CLASSIC_FAMILY = re.compile(r'^(Classic-G0[1-4])(?:-([a-z]+))?$', re.IGNORECASE)
 CLASSIC_T2T_FAMILY = re.compile(r'^(C\+T2T-G0[12])(?:-([a-z]+))?$', re.IGNORECASE)
 PRINCE_2008_FAMILY = re.compile(r'^(2008-G00[123])(?:-([a-z]+))?$', re.IGNORECASE)
+TFS_FAMILY = re.compile(r'^(TFS-G00[123])(?:-([a-z]+))?$', re.IGNORECASE)
 HAREM_PREVIEWS = {
     'HA-G01': 'assets/previews/harem-g01.png',
     'HA-G02': 'assets/previews/harem-g02.png',
@@ -70,6 +71,11 @@ PRINCE_2008_PREVIEWS = {
     '2008-G002': 'assets/previews/2008-g02.png',
     '2008-G003': 'assets/previews/2008-g03.png',
 }
+TFS_PREVIEWS = {
+    'TFS-G001': 'assets/previews/tfs-g01.png',
+    'TFS-G002': 'assets/previews/tfs-g02.png',
+    'TFS-G003': 'assets/previews/tfs-g03.png',
+}
 # Only these collections have reviewed gameplay families and preview images.
 # Legacy workbooks keep letter suffixes; migrated workbooks derive level-count subdivisions.
 FAMILY_CONFIG = {
@@ -80,6 +86,7 @@ FAMILY_CONFIG = {
     'Classic': (CLASSIC_FAMILY, 'Classic-G', CLASSIC_PREVIEWS),
     'Classic + T2T': (CLASSIC_T2T_FAMILY, 'C+T2T-G', CLASSIC_T2T_PREVIEWS),
     '2008': (PRINCE_2008_FAMILY, '2008-G', PRINCE_2008_PREVIEWS),
+    'TFS': (TFS_FAMILY, 'TFS-G', TFS_PREVIEWS),
 }
 
 # Manufacturer names explicitly supported by the bundled FreeJ2ME phone menu.
@@ -376,7 +383,7 @@ def convert(input_path, output):
                 match = pattern.fullmatch(values['group'])
                 if not match:
                     errors.append(f'{sheet_name}!A{sheet_row}: unrecognized gameplay family {values["group"]!r}'); continue
-                # Family IDs vary in width: 2008 uses G001/G002/G003,
+                # Family IDs vary in width: 2008 and TFS use G001/G002/G003,
                 # while the older editions use G01/G02/etc.
                 values['family'] = match.group(1)
                 values['variant'] = (match.group(2) or '').lower()
@@ -412,7 +419,9 @@ def convert(input_path, output):
                            'notes':notes})
         if sheet_name in FAMILY_CONFIG:
             previews = FAMILY_CONFIG[sheet_name][2]
-            for fid in dict.fromkeys(b['family'] for b in game_builds):
+            family_ids = dict.fromkeys(b['family'] for b in game_builds)
+            # Numbered TfS editions stay in numerical order even if rows move.
+            for fid in sorted(family_ids) if sheet_name == 'TFS' else family_ids:
                 preview = previews.get(fid, '')
                 members = [b for b in game_builds if b.get('family') == fid]
                 if members:
