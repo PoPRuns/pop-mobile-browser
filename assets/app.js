@@ -9,9 +9,11 @@
   // underlying configuration accepts pixel dimensions; only use a custom size
   // if none of these presets can contain a future catalogue record.
   const SCREEN_PRESETS = Object.freeze([
-    [96,65], [96,96], [104,80], [128,128], [132,176], [128,160],
-    [176,208], [176,220], [208,208], [240,320], [320,240],
-    [240,400], [352,416], [360,640], [640,360], [480,800], [800,480]
+    [96,65], [96,96], [104,80], [128,128], [130,130],
+    [132,176], [128,160], [176,208], [176,220], [208,208], [220,176],
+    [240,320], [320,240], [240,400], [240,432], [320,480], [352,416],
+    [360,385], [360,640], [400,240], [640,360], [480,640], [480,800],
+    [800,480]
   ]);
   function chooseEmulatorResolution(catalogued, swap = false) {
     const match = /^(\d{1,4})x(\d{1,4})$/i.exec(String(catalogued || '').trim());

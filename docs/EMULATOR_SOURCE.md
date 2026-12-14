@@ -74,9 +74,13 @@ The following builds now use catalogue compatibility settings instead of targete
 
 The [rotated pointer correction](../vendor/freej2me-web/web/source-patches/rotated-pointer.patch) inverts the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events.
 
+### Native display sizes (#95)
+
+The [display-size preset patch](../vendor/freej2me-web/web/source-patches/display-size-presets.patch) adds seven selectable sizes to reduce excessive fallback canvas area: 130x130, 220x176, 240x432, 320x480, 360x385, 400x240 and 480x640. The 130x130 preset also covers 120x130 (+8.33% area), and 360x385 covers 360x384 (+0.26% area). The catalogue typo 240x230 for CRC32 72E57907 should be corrected to 240x320 in the workbook and regenerated catalogue. The browser preset array matches the native menu; its selection algorithm is unchanged. The Harem Adventures 101x64 records are intentionally excluded: these builds need a larger canvas for the grey bar and should use the existing 128x128 preset via corrected workbook dimensions. The runtime JAR was updated by a targeted bytecode edit of ConfigScreen$1; the source patch expresses the equivalent changes for the next full upstream rebuild.
+
 ## Rebuild the Java emulator
 
-The base Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Apply the sensor/LG and rotated pointer follow-up patches after it. Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
+The base Java changes are consolidated into [`pop-mobile-compat.patch`](../vendor/freej2me-web/web/source-patches/pop-mobile-compat.patch). Apply the sensor/LG, rotated pointer and display-size follow-up patches after it. Use a fresh checkout of the pinned upstream revision, OpenJDK 17 and Apache Ant. Run the following from the root of the PoP Mobile Browser repository (the clone will be created in a new sibling directory):
 
 ```sh
 SITE_ROOT="$(pwd)"
@@ -90,6 +94,8 @@ git apply "$PATCH"
 git apply --check "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
 git apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/sensor-lg-compat.patch"
 git -c core.whitespace=cr-at-eol apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/rotated-pointer.patch"
+git apply --check "$SITE_ROOT/vendor/freej2me-web/web/source-patches/display-size-presets.patch"
+git apply "$SITE_ROOT/vendor/freej2me-web/web/source-patches/display-size-presets.patch"
 ant -Dant.build.javac.source=1.8
 ```
 
@@ -105,7 +111,7 @@ cp web/freej2me-web.jar "$SITE_ROOT/vendor/freej2me-web/web/freej2me-web.jar"
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `243bf1416f2b7dab899bb4bfa8d48603d2dc904cc027873d73fa466e20dfe121` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `4fc57383e9fe0b965e9f73d4e735ae8eb47f0bb2c50006341d76f4b345a59518` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

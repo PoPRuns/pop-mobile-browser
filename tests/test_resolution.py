@@ -160,6 +160,8 @@ class ResolutionTests(unittest.TestCase):
             launch('240x320', {}, ['off','240','320']);
             launch('240x320', {rotate:true}, ['on','240','320']);
             launch('240x320', {rotate:true,swapResolution:true}, ['on','320','240']);
+            launch('400x240', {}, ['off','400','240']);
+            launch('480x320', {rotate:true,swapResolution:true}, ['on','320','480']);
             launch('400x240', {rotate:true,swapResolution:true}, ['on','240','400']);
             launch('240x400', {rotate:true}, ['on','240','400']);
             launch('320x240', {swapResolution:true}, ['off','320','240']);
