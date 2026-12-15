@@ -19,6 +19,7 @@ The following general compatibility fixes and settings are included locally (som
 | Reference | Local implementation |
 |---|---|
 | Upstream [#20](https://github.com/zb3/freej2me-web/pull/20), [#21](https://github.com/zb3/freej2me-web/pull/21), [#22](https://github.com/zb3/freej2me-web/pull/22) | The vendored `web/libjs/libcanvasgraphics.js` clamps non-positive clip dimensions to an empty region and treats negative arc dimensions as no-ops instead of passing them to Canvas ellipse operations. The vendored `web/src/main.js` maps mouse and touch events into a common canvas coordinate space using the display bounding rectangle, including mouse release on the document |
+| [#3](https://github.com/PoPRuns/pop-mobile-browser/issues/3) | Decode Nokia `Sound.FORMAT_TONE` (OTA/OTT basic and temporary songs) into standard MIDI using GM bank 0, program 80. Reload each tone on playback to prevent stale sequences on the shared MIDI device. The existing original FM SoundFont is unchanged. Infinite OTA pattern repeats are rendered once; `Sound.play(0)` still loops the entire tone. |
 | Upstream [#24](https://github.com/zb3/freej2me-web/pull/24) | Samsung AudioClip format array indexed with `type - 1` |
 | Upstream [#25](https://github.com/zb3/freej2me-web/pull/25) | `GameCanvas.flushGraphics`: clip the requested height using `Math.min(getHeight()-y, height)` |
 | Upstream [#28](https://github.com/zb3/freej2me-web/pull/28) | Optional `Sleep on thread yield`: replace static `Thread.yield()` calls in instrumented game classes with a 1 ms sleep, preserving interrupt status |
@@ -66,7 +67,7 @@ All Java source changes are consolidated into [`pop-mobile-compat.patch`](../ven
 python3 tools/rebuild_emulator.py
 ```
 
-The helper clones the pinned upstream revision into a temporary directory, checks and applies the cumulative patch, builds the Java runtime, verifies native display-size parity with the browser, and replaces the vendored JAR and refreshes its fingerprint and service-worker cache version only after successful validation.
+The helper clones the pinned upstream revision into a temporary directory, checks and applies the cumulative patch, builds the Java runtime, verifies native display-size parity with the browser and runs the synthetic Nokia OTA regression, and replaces the vendored JAR and refreshes its fingerprint and service-worker cache version only after successful validation.
 
 For a manual source-only checkout and build:
 
@@ -88,7 +89,7 @@ Use the rebuild helper above to install a rebuilt JAR into the site and refresh 
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `e452cecc5405dfdc945cd21aa7f6609e0cb44bffa54dd2f73247ebe7c153688e` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `6d88be8f081d9b6c865b6093457cfad00b731b8d9f455e16bec9406a62500eff` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |
@@ -121,4 +122,4 @@ done
 python3 tools/build_pages.py
 ```
 
-The JavaScript loop runs all regression suites, including newly added `.cjs` tests. The generated static site is written to `_site/` by default.
+The JavaScript loop runs all top-level regression suites, including newly added `.cjs` tests. The Nokia OTA regression is also run from the Python suite; with Node.js available it checks non-silent PCM using the bundled `libmidi.wasm`. The generated static site is written to `_site/` by default.

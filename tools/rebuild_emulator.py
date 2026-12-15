@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the pinned PoP Java runtime, verify native presets, then refresh metadata."""
+"""Rebuild the pinned PoP Java runtime, verify compatibility, then refresh metadata."""
 import argparse
 import os
 from pathlib import Path
@@ -72,7 +72,8 @@ def main():
         if result != presets:
             raise ValueError(f'Native menu mismatch: {result!r} != {presets!r}')
         print(f'All {len(presets)} native resolutions verified.', flush=True)
-        # Do not publish a changed JAR until the build and parity check succeed.
+        run(sys.executable, root / 'tests/nokia-ota/run.py', jar, cwd=build)
+        # Do not publish a changed JAR until the build and regression checks succeed.
         targets = [vendor / 'freej2me-web.jar', root / 'docs/EMULATOR_SOURCE.md', root / 'sw-jar.js']
         backups = {p: p.read_bytes() for p in targets}
         try:

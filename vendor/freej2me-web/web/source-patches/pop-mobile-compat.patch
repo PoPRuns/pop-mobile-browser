@@ -1810,3 +1810,358 @@ index 484b69a..b342732 100644
  		if (motorola)
  		{
  			switch(keycode)
+diff --git a/src/com/nokia/mid/sound/NokiaOtaDecoder.java b/src/com/nokia/mid/sound/NokiaOtaDecoder.java
+new file mode 100644
+index 0000000..f6032be
+--- /dev/null
++++ b/src/com/nokia/mid/sound/NokiaOtaDecoder.java
+@@ -0,0 +1,165 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++package com.nokia.mid.sound;
++
++import java.io.ByteArrayOutputStream;
++import java.io.DataOutputStream;
++import java.io.IOException;
++
++/** Nokia Smart Messaging 3.0.0, section 3.6: monophonic OTA to SMF format 0.
++ * See also FreeJ2ME-Plus's NokiaOTTDecoder for the MIDI rendering approach.
++ * No javax.sound.midi dependency (the web runtime uses its own MIDI backend).
++ */
++final class NokiaOtaDecoder {
++    // 96 PPQ represents even a double-dotted 32nd note exactly.
++    private static final int PPQ = 96;
++    private static final int[] BPM = {25, 28, 31, 35, 40, 45, 50, 56,
++        63, 70, 80, 90, 100, 112, 125, 140, 160, 180, 200, 225, 250, 285,
++        320, 355, 400, 450, 500, 565, 635, 715, 800, 900};
++    private final byte[] input;
++    private long bit;
++    private final ByteArrayOutputStream track = new ByteArrayOutputStream();
++    private final int[][] patterns = new int[4][];
++    private int tick, lastTick, scale = 1, style = 0, volume = 7;
++    private int instructions;
++
++    private NokiaOtaDecoder(byte[] input) { this.input = input; }
++
++    static byte[] toMidi(byte[] input) throws IOException {
++        return new NokiaOtaDecoder(input).decode();
++    }
++
++    private int read(int count) throws IOException {
++        if (bit + count > 8L * input.length) throw new IOException("Truncated Nokia OTA tone");
++        int result = 0;
++        while (count-- > 0) {
++            result = (result << 1) | ((input[(int)(bit / 8)] >> (7 - (int)(bit % 8))) & 1);
++            bit++;
++        }
++        return result;
++    }
++
++    private void align() throws IOException {
++        int padding = (int)((8 - bit % 8) % 8);
++        if (read(padding) != 0) throw new IOException("Invalid OTA padding");
++    }
++
++    private byte[] decode() throws IOException {
++        int parts = read(8);
++        if (parts != 2 && parts != 3) throw new IOException("Unsupported OTA command sequence");
++        if (read(7) != 0x25) throw new IOException("Missing OTA programming command");
++        align();
++        boolean unicode = parts == 3;
++        if (unicode) {
++            if (read(7) != 0x22) throw new IOException("Invalid OTA Unicode command");
++            align();
++        }
++        if (read(7) != 0x1d) throw new IOException("Missing OTA sound command");
++        int kind = read(3);
++        if (kind == 1) {
++            int chars = read(4);
++            for (int i = 0; i < chars; i++) read(unicode ? 16 : 8);
++        } else if (kind != 2) throw new IOException("Unsupported OTA song type");
++
++        // General MIDI bank 0, Lead 1 (square). No proprietary sound bank needed.
++        event(0, 0xb0, 0, 0);
++        event(0, 0xb0, 32, 0);
++        event(0, 0xc0, 80);
++        tempo(63);
++        int count = read(8);
++        if (count == 0) throw new IOException("Empty OTA song");
++        for (int p = 0; p < count; p++) pattern();
++        align();
++        // Some MIDlets omit the final zero command, or include extra zero padding.
++        while (bit < 8L * input.length) {
++            if (read(8) != 0) throw new IOException("Unexpected trailing OTA data");
++        }
++        if (tick == 0) throw new IOException("OTA song has no duration");
++        event(tick, 0xff, 0x2f, 0);
++        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
++        DataOutputStream out = new DataOutputStream(bytes);
++        out.writeInt(0x4d546864); // MThd
++        out.writeInt(6);
++        out.writeShort(0);
++        out.writeShort(1);
++        out.writeShort(PPQ);
++        out.writeInt(0x4d54726b); // MTrk
++        out.writeInt(track.size());
++        track.writeTo(out);
++        return bytes.toByteArray();
++    }
++
++    private void pattern() throws IOException {
++        if (read(3) != 0) throw new IOException("Invalid OTA pattern header");
++        int id = read(2), repeats = read(4), length = read(8);
++        if (length != 0) {
++            int[] ops = new int[length];
++            for (int i = 0; i < length; i++) {
++                int type = read(3), value;
++                switch (type) {
++                    case 1: value = read(9); break;
++                    case 2: case 3: value = read(2); break;
++                    case 4: value = read(5); break;
++                    case 5: value = read(4); break;
++                    default: throw new IOException("Unknown OTA instruction: " + type);
++                }
++                ops[i] = (type << 9) | value;
++            }
++            patterns[id] = ops;
++        }
++        int[] ops = patterns[id];
++        if (ops == null) throw new IOException("Undefined OTA pattern: " + id);
++        // SMF has no portable per-pattern infinite-loop event. Play that pattern
++        // once; Sound.play(0) remains the way to loop the entire sequence.
++        if (repeats == 15) repeats = 0;
++        for (int n = 0; n <= repeats; n++) {
++            // Bound expansion of hostile or corrupt input before allocating MIDI events.
++            instructions += ops.length;
++            if (instructions > 100000) throw new IOException("OTA song too large");
++            for (int op : ops) instruction(op >> 9, op & 511);
++        }
++    }
++
++    private void instruction(int type, int value) throws IOException {
++        switch (type) {
++            case 1:
++                int pitch = value >> 5, duration = (value >> 2) & 7, modifier = value & 3;
++                if (duration > 5) throw new IOException("Reserved OTA duration");
++                int length = (PPQ * 4) >> duration;
++                if (modifier == 1) length = length * 3 / 2;
++                else if (modifier == 2) length = length * 7 / 4;
++                else if (modifier == 3) length = length * 2 / 3;
++                // Reserved pitch values are treated as pauses, as in FreeJ2ME-Plus.
++                if (pitch >= 1 && pitch <= 12 && volume != 0) {
++                    int note = 60 + scale * 12 + pitch - 1;
++                    int velocity = 24 + volume * 6;
++                    int sounding = style == 1 ? length : style == 2 ? length / 2 : length * 20 / 21;
++                    event(tick, 0x90, note, velocity);
++                    event(tick + Math.max(1, sounding), 0x80, note, 0);
++                }
++                tick += length;
++                break;
++            case 2: scale = value; break;
++            case 3: if (value != 3) style = value; break;
++            case 4: tempo(BPM[value]); break;
++            case 5: volume = value; break;
++            default: throw new IOException("Invalid OTA instruction");
++        }
++    }
++
++    private void tempo(int bpm) {
++        int us = 60000000 / bpm;
++        event(tick, 0xff, 0x51, 3, us >> 16, (us >> 8) & 255, us & 255);
++    }
++
++    private void event(int at, int... message) {
++        int delta = at - lastTick;
++        int shift = 0;
++        while ((delta >>> (shift + 7)) != 0) shift += 7;
++        for (; shift > 0; shift -= 7) track.write(((delta >>> shift) & 127) | 128);
++        track.write(delta & 127);
++        for (int b : message) track.write(b);
++        lastTick = at;
++    }
++}
+diff --git a/src/com/nokia/mid/sound/NokiaTonePlayer.java b/src/com/nokia/mid/sound/NokiaTonePlayer.java
+new file mode 100644
+index 0000000..5180480
+--- /dev/null
++++ b/src/com/nokia/mid/sound/NokiaTonePlayer.java
+@@ -0,0 +1,104 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++package com.nokia.mid.sound;
++
++import javax.microedition.media.BasePlayer;
++import javax.microedition.media.MediaException;
++import pl.zb3.freej2me.bridge.media.MidiBridge;
++import pl.zb3.freej2me.bridge.media.PlayerEventHandler;
++import pl.zb3.freej2me.bridge.media.StopListener;
++
++/** A monophonic OTA sound using the existing shared MIDI sequencer. */
++final class NokiaTonePlayer extends BasePlayer implements StopListener {
++    private static final Object LOCK = new Object();
++    private static NokiaTonePlayer active;
++    private final byte[] midi;
++    private final Object handle;
++    private int duration;
++    private boolean startedOnce;
++    private float volume = 1;
++    private boolean looping;
++
++    NokiaTonePlayer(byte[] midi) {
++        this.midi = midi;
++        handle = MidiBridge.getMidiPlayer();
++        PlayerEventHandler.registerStopListener(handle, this);
++    }
++
++    // Acquire the device lock before BasePlayer's per-instance lock, including
++    // when stopping the previous OTA sound during a change of ownership.
++    @Override public void start() throws MediaException {
++        synchronized (LOCK) { super.start(); }
++    }
++    @Override public void stop() {
++        synchronized (LOCK) { super.stop(); }
++    }
++    @Override public void close() {
++        synchronized (LOCK) { super.close(); }
++    }
++    @Override public void deallocate() {
++        synchronized (LOCK) { super.deallocate(); }
++    }
++
++    boolean hasStarted() {
++        synchronized (LOCK) { return startedOnce; }
++    }
++
++    @Override public int getState() {
++        synchronized (LOCK) { return super.getState(); }
++    }
++
++    @Override public void doStart() {
++        if (active != null && active != this) active.stop();
++        // MIDIFilePlayer prefetches just once, but the web sequencer holds only
++        // one sequence. Reinstall our data on each start (including finite
++        // repeats) so playing A, B, A always plays A the second time.
++        duration = MidiBridge.midiSetSequence(handle, midi);
++        MidiBridge.midiSetVolume(handle, volume);
++        MidiBridge.midiLoop(handle, looping ? -1 : 0);
++        // The Nokia API restarts FORMAT_TONE on resume, rather than seeking.
++        startedOnce = true;
++        active = this;
++        MidiBridge.midiPlay(handle);
++    }
++
++    @Override public void doStop() {
++        if (active == this) {
++            MidiBridge.midiStop(handle);
++            active = null;
++        }
++    }
++    @Override public void doClose() {
++        if (active == this) {
++            MidiBridge.midiStop(handle);
++            active = null;
++        }
++    }
++    @Override public long doGetMediaTime() {
++        synchronized (LOCK) {
++            return active == this ? MidiBridge.midiGetPosition(handle) : 0;
++        }
++    }
++    @Override public long doGetDuration() { return duration; }
++    @Override public String doGetContentType() { return "audio/midi"; }
++    @Override public void doSetVolume(float value) {
++        synchronized (LOCK) {
++            volume = value;
++            if (active == this) MidiBridge.midiSetVolume(handle, volume);
++        }
++    }
++    @Override public void doSetLooping(boolean value) {
++        synchronized (LOCK) {
++            looping = value;
++            if (active == this) MidiBridge.midiLoop(handle, looping ? -1 : 0);
++        }
++    }
++    @Override public void onStop() {
++        synchronized (LOCK) {
++            if (active != this || state != STARTED) return;
++            active = null;
++            complete();
++        }
++    }
++}
+diff --git a/src/com/nokia/mid/sound/Sound.java b/src/com/nokia/mid/sound/Sound.java
+index d5260c8..1228650 100644
+--- a/src/com/nokia/mid/sound/Sound.java
++++ b/src/com/nokia/mid/sound/Sound.java
+@@ -29,6 +29,7 @@ import javax.microedition.media.PlayerListener;
+ import javax.microedition.media.control.VolumeControl;
+ import javax.microedition.media.tone.MidiToneConstants;
+ import javax.microedition.media.tone.ToneManager;
++import org.recompile.mobile.Mobile;
+ 
+ public class Sound {
+ 	public static final int FORMAT_TONE = 1;
+@@ -47,11 +48,24 @@ public class Sound {
+ 			3839, 4067, 4309, 4565, 4837, 5125, 5429, 5752, 6094, 6456, 6840, 7247, 7678, 8134,
+ 			8618, 9130, 9673, 10249, 10858, 11504, 12188, 12912
+ 	};
+-	private Player player;
++	private volatile Player player;
+ 	private int state;
+ 	private int gain = 255;
+ 	private SoundListener soundListener;
+ 	private PlayerListener playerListener = (player, event, eventData) -> {
++		// Ignore queued callbacks from a Sound that has since been reinitialized.
++		if (player != this.player) return;
++		if (player instanceof NokiaTonePlayer) {
++			// BasePlayer delivers events asynchronously, and emits END_OF_MEDIA
++			// even between finite repeats. Report only the current sound state.
++			int current = getState();
++			if ((STARTED.equals(event) && current == SOUND_PLAYING)
++					|| ((STOPPED.equals(event) || END_OF_MEDIA.equals(event)) && current == SOUND_STOPPED)
++					|| (CLOSED.equals(event) && current == SOUND_UNINITIALIZED)) {
++				postEvent(current);
++			}
++			return;
++		}
+ 		switch (event) {
+ 			case END_OF_MEDIA:
+ 			case STOPPED:
+@@ -87,6 +101,12 @@ public class Sound {
+ 	}
+ 
+ 	public int getState() {
++		Player current = player;
++		if (current instanceof NokiaTonePlayer) {
++			int playerState = current.getState();
++			if (playerState == Player.CLOSED) return SOUND_UNINITIALIZED;
++			return playerState == Player.STARTED ? SOUND_PLAYING : SOUND_STOPPED;
++		}
+ 		return state;
+ 	}
+ 
+@@ -124,6 +144,14 @@ public class Sound {
+ 			}
+ 			if (type == FORMAT_WAV) {
+ 				player = Manager.createPlayer(new ByteArrayInputStream(data), "audio/wav");
++			} else if (type == FORMAT_TONE && Mobile.sound) {
++				try {
++					player = new NokiaTonePlayer(NokiaOtaDecoder.toMidi(data));
++				} catch (IOException e) {
++					// Keep unsupported or corrupt tones non-fatal for legacy games.
++					System.out.println("Nokia OTA: " + e.getMessage());
++					player = Manager.createPlayer("unsupported://");
++				}
+ 			} else {
+ 				// create a dummy player
+ 				player = Manager.createPlayer("unsupported://");
+@@ -161,6 +189,7 @@ public class Sound {
+ 
+ 	public void resume() {
+ 		try {
++			if (player instanceof NokiaTonePlayer && !((NokiaTonePlayer)player).hasStarted()) return;
+ 			player.start();
+ 		} catch (MediaException e) {
+ 			e.printStackTrace();
