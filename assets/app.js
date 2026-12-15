@@ -67,13 +67,17 @@
     const el = $('toast'); el.textContent = message; el.hidden = false;
     clearTimeout(toast.timer); toast.timer = setTimeout(() => { el.hidden = true; }, 2800);
   }
-  function fillSelect(id, values) {
-    const el = $(id);
-    values.forEach((value) => {
+  function setOptions(id, entries) {
+    const el = $(id), previous = el.value;
+    el.replaceChildren();
+    const addOption = (key, label) => {
       const option = document.createElement('option');
-      option.value = value; option.textContent = value;
+      option.value = key; option.textContent = label;
       el.append(option);
-    });
+    };
+    addOption('', 'Any');
+    entries.forEach(([key, label]) => addOption(key, label));
+    el.value = entries.some(([key]) => key === previous) ? previous : '';
   }
   function initialize(data) {
     state.data = data;
@@ -99,12 +103,6 @@
     });
     // Returning to the version overview must not carry hidden edition filters.
     $('family-back').addEventListener('click', () => {state.activeFamily = null; resetFilters();});
-    fillSelect('filter-resolution', [...new Set(data.builds.map(b => b.resolution).filter(Boolean))].sort((a,b) => {
-      const [aw, ah] = a.split('x').map(Number), [bw, bh] = b.split('x').map(Number);
-      return (aw*ah)-(bw*bh);
-    }));
-    fillSelect('filter-language', [...new Set(data.builds.map(b => b.language).filter(Boolean))].sort());
-    $('filter-content-wrap').hidden = !data.builds.some(b => b.campaignVariant);
     for (const id of ['filter-search', 'filter-resolution', 'filter-language', 'filter-campaign', 'filter-content']) {
       $(id).addEventListener(id === 'filter-search' ? 'input' : 'change', render);
     }
@@ -337,23 +335,26 @@
   }
   function refreshCampaignFilters(members) {
     const counts = campaignCounts(members);
-    const setOptions = (id, entries, allLabel) => {
-      const el = $(id), previous = el.value;
-      el.replaceChildren();
-      const addOption = (key,label) => {const option = document.createElement('option'); option.value = key; option.textContent = label; el.append(option);};
-      addOption('', allLabel);
-      entries.forEach(([key,label]) => addOption(key,label));
-      el.value = '';
-      if (entries.some(([key]) => key === previous)) el.value = previous;
-    };
     // Only offer campaign filtering where the current edition/collection has
     // a real choice. Use its full membership, not the current search results,
     // so the controls do not disappear while filtering.
     const hasCampaignChoice = !state.data.game.ungrouped && counts.length > 1;
     $('filter-campaign-wrap').hidden = !hasCampaignChoice;
-    setOptions('filter-campaign', hasCampaignChoice ? counts.map(([key]) => [key, campaignLabel(key)]) : [], 'Any');
-    const clusters = [...new Set(members.filter(b => Object.hasOwn(b,'campaignLevels')).map(contentKey))].sort();
-    setOptions('filter-content', clusters.map(key => [key,key === 'unknown' ? 'Unknown cluster' : key]), 'Any');
+    setOptions('filter-campaign', hasCampaignChoice ? counts.map(([key]) => [key, campaignLabel(key)]) : []);
+    const hasContent = members.some(b => b.campaignVariant || b.t2tCampaignVariant);
+    $('filter-content-wrap').hidden = !hasContent;
+    const clusters = hasContent ? [...new Set(members.filter(b => Object.hasOwn(b,'campaignLevels')).map(contentKey))].sort() : [];
+    setOptions('filter-content', clusters.map(key => [key,key === 'unknown' ? 'Unknown cluster' : key]));
+  }
+  function refreshBuildFilters(members) {
+    const resolutions = [...new Set(members.map(b => b.resolution).filter(Boolean))].sort((a,b) => {
+      const [aw, ah] = a.split('x').map(Number), [bw, bh] = b.split('x').map(Number);
+      return (aw*ah)-(bw*bh);
+    });
+    setOptions('filter-resolution', resolutions.map(value => [value, value]));
+    const languages = [...new Set(members.map(b => b.language).filter(Boolean))].sort();
+    setOptions('filter-language', languages.map(value => [value, value]));
+    refreshCampaignFilters(members);
   }
   function renderFamilyCard(family) {
     const members = state.data.builds.filter(b => b.family === family.id);
@@ -375,8 +376,10 @@
     const hasUnplayable = members.some(b => b.unplayable);
     $('filter-unplayable-wrap').hidden = !hasUnplayable;
     if (!hasUnplayable) $('filter-unplayable').checked = false;
-    refreshCampaignFilters(members);
-    const filteredBuilds = state.data.builds.filter(matchesBuild);
+    // Populate every dropdown from the full current scope, not from search
+    // results or sibling editions. Clear selections absent from that scope.
+    refreshBuildFilters(members);
+    const filteredBuilds = members.filter(matchesBuild);
     filteredBuilds.sort(compareBuildGroups);
     const families = state.data.families || [];
     const hasFamilies = families.length > 0;

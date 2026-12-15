@@ -30,7 +30,8 @@ async function run(gameId) {
           assert.ok(handlers.has(type), `${id} must handle ${type}`);
           handlers.get(type)(event || {target: this});
         },
-        options: [],
+        options: ['filter-resolution', 'filter-language', 'filter-campaign', 'filter-content'].includes(id)
+          ? [{value: '', textContent: 'Any'}] : [],
         append(option) { this.options.push(option); },
         replaceChildren() { this.innerHTML = ''; this.options = []; },
         querySelector() { return null; }
@@ -64,6 +65,26 @@ async function run(gameId) {
   const contentValue = b => gameId === 't2t-classic'
     ? `${b.campaignVariant || 'unknown'} / ${b.t2tCampaignVariant || 'unknown'}`
     : b.campaignVariant || 'unknown';
+  const gameMembers = data.builds.filter(b => b.game === gameId);
+  function assertBuildOptions(members, scope) {
+    const area = value => value.split('x').map(Number).reduce((w, h) => w * h);
+    const resolutions = [...new Set(members.map(b => b.resolution).filter(Boolean))]
+      .sort((a, b) => area(a) - area(b));
+    const languages = [...new Set(members.map(b => b.language).filter(Boolean))].sort();
+    const hasContent = members.some(b => b.campaignVariant || b.t2tCampaignVariant);
+    const clusters = hasContent ? [...new Set(members.filter(b => Object.hasOwn(b, 'campaignLevels')).map(contentValue))].sort() : [];
+    for (const [id, values] of [['filter-resolution', resolutions], ['filter-language', languages], ['filter-content', clusters]]) {
+      assert.deepEqual(get(id).options.map(o => o.value), ['', ...values], `${scope}: ${id} options`);
+      assert.equal(get(id).options[0].textContent, 'Any');
+    }
+    assert.equal(get('filter-content-wrap').hidden, !hasContent, `${scope}: content filter visibility`);
+  }
+  assertBuildOptions(gameMembers, gameId);
+  if (!families.length) {
+    assert.equal(classes.has('family-overview-mode'), false);
+    assert.equal(get('result-count').textContent, `Showing ${gameMembers.filter(b => !b.unplayable).length} builds`);
+    return;
+  }
   assert.ok(families.length >= 2, `test requires family cards for ${gameId}`);
   assert.equal(classes.has('family-overview-mode'), true);
   assert.equal(get('family-selection').hidden, true);
@@ -80,7 +101,17 @@ async function run(gameId) {
 
   // Check every edition, including the single-length HA and SoT editions.
   for (const family of families) {
+    const members = gameMembers.filter(b => b.family === family.id);
+    // Simulate stale game-wide selections when the scope changes. Options
+    // absent from the edition must reset.
+    for (const [id, field] of [['filter-resolution', 'resolution'], ['filter-language', 'language']]) {
+      const outside = gameMembers.find(b => b[field] && !members.some(m => m[field] === b[field]));
+      get(id).value = outside?.[field] || '';
+    }
     get('families').fire('click', {target: {closest() {return {dataset: {family: family.id}};}}});
+    assertBuildOptions(members, family.id);
+    assert.equal(get('filter-resolution').value, '');
+    assert.equal(get('filter-language').value, '');
     assert.equal(get('family-selection-title').hidden, false);
     assert.match(get('family-selection-title').textContent, /Edition/);
     if (gameId === 'tfs') {
@@ -90,7 +121,28 @@ async function run(gameId) {
       assert.equal(get(id).options[0].value, '');
       assert.equal(get(id).options[0].textContent, 'Any');
     }
-    const members = data.builds.filter(b => b.game === gameId && b.family === family.id);
+    const sample = members.find(b => !b.unplayable && b.resolution && b.language);
+    if (sample) {
+      get('filter-resolution').value = sample.resolution;
+      get('filter-resolution').fire('change');
+      get('filter-language').value = sample.language;
+      get('filter-language').fire('change');
+      const matching = members.filter(b => !b.unplayable && b.resolution === sample.resolution && b.language === sample.language);
+      assert.equal(get('result-count').textContent, `Showing ${matching.length} builds`);
+      assert.equal(get('filter-resolution').value, sample.resolution);
+      assert.equal(get('filter-language').value, sample.language);
+      assertBuildOptions(members, `${family.id}: filtered`);
+      get('filter-search').value = 'unmatchable-scope-test';
+      get('filter-search').fire('input');
+      assert.equal(get('result-count').textContent, 'Showing 0 builds');
+      assert.equal(get('filter-resolution').value, sample.resolution);
+      assert.equal(get('filter-language').value, sample.language);
+      assertBuildOptions(members, `${family.id}: no results`);
+      get('empty-clear').fire('click');
+      assert.equal(get('filter-resolution').value, '');
+      assert.equal(get('filter-language').value, '');
+      assertBuildOptions(members, `${family.id}: reset`);
+    }
     const hasUnplayable = members.some(b => b.unplayable);
     assert.equal(get('filter-unplayable-wrap').hidden, !hasUnplayable, `${family.id}: unplayable toggle visibility`);
     get('filter-unplayable').checked = true;
@@ -109,6 +161,7 @@ async function run(gameId) {
       assert.equal(get('filter-campaign').value, '');
     }
     get('family-back').fire('click');
+    assertBuildOptions(gameMembers, `${gameId}: back to overview`);
     assert.equal(get('filter-campaign-wrap').hidden, false, `${gameId}: restore overview filter`);
     assert.equal(get('filter-unplayable-wrap').hidden, !data.builds.some(b => b.game === gameId && b.unplayable), `${gameId}: restore overview toggle visibility`);
     assert.equal(get('filter-unplayable').checked, false);
@@ -175,7 +228,7 @@ async function run(gameId) {
   assert.equal(get('empty-state').hidden, playable.length !== 0);
 }
 (async () => {
-  for (const id of ['ha', 'sot', 'ww', 't2t', 'classic', 't2t-classic', '2008', 'tfs']) {
+  for (const id of ['ha', 'sot', 'ww', 't2t', 'classic', 't2t-classic', '2008', 'tfs', 'others']) {
     await run(id);
   }
 })().catch(err => {console.error(err); process.exitCode = 1;});
