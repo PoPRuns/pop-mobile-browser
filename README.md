@@ -61,7 +61,7 @@ The catalogue importer recognizes the following directives in columns R, S, and 
 | `Sleep on thread yield` | Replaces `Thread.yield()` calls in instrumented game classes with a 1 ms sleep to mitigate performance issues |
 | `rotate` / `Rotate: on` | Enables native screen rotation without swapping the requested canvas dimensions |
 | `rotate & swap` | Enables native rotation and swaps the recorded width and height before closest-fit canvas selection |
-| `Phone type: Nokia` | Overrides automatic phone profile selection (supported values: Nokia, Siemens, Motorola, SonyEricsson, LG) |
+| `Phone type: xyz` | Overrides automatic phone profile selection (supported values: Nokia, Siemens, Motorola, SonyEricsson, LG) |
 
 Directives are case-insensitive and can be combined using semicolons or line breaks, for example: "Limit FPS to 15; Queue repaint calls; Phone type: Nokia". For further technical information, see [Emulator source and build documentation](docs/EMULATOR_SOURCE.md).
 
