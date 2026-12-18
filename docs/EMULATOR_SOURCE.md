@@ -56,10 +56,12 @@ For [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102), that was a
 | [#73](https://github.com/PoPRuns/pop-mobile-browser/issues/73) | Classic | Restore the standard key callbacks and repaint owner in the verified JAM-adapted `b.class` of CRC32 `01A83997` |
 | 2-in-1 Pack `7B67FCB6` (no issue raised) | Classic + T2T | Move the idle 100 ms sleep outside the verified `p.run()` audio queue monitor |
 | [#87](https://github.com/PoPRuns/pop-mobile-browser/issues/87) | 2008 | Decode KOI8-R Russian text tables in the verified decoder class using `Koi8TextCompat` (CRC32 `A04B2D01`) |
-| [#89](https://github.com/PoPRuns/pop-mobile-browser/issues/89) | 2008 | Remove the optional audio block containing an invalid `bU[-1]` access in the verified `f.z()` method (CRC32 `DC54AE4E`), preventing a CheerpJ startup freeze while preserving resource extraction and cleanup |
-| [#96](https://github.com/PoPRuns/pop-mobile-browser/issues/96) | The Forgotten Sands | Replace the invalid `sprites[-1]` access in the step 71 null guard with `null` using `LevelLoadingCompat` (CRC32 `780EEE60`) |
 | [#97](https://github.com/PoPRuns/pop-mobile-browser/issues/97) | The Forgotten Sands | Add numeric keycode aliases (48-57) to three verified QWERTY/QWERTZ key-mapping class fingerprints using `TFSKeypadCompat` (12 builds) |
 | [#99](https://github.com/PoPRuns/pop-mobile-browser/issues/99) | The Forgotten Sands | Insert an interruption-safe 1 ms sleep before the `g.C` flag read in the verified `f.run()` audio polling loop using `BusyWaitCompat` (CRC32 `09FBCA5B`), resolving a startup hang |
+
+### Retired array-access workarounds
+
+The game-specific workarounds for [#89](https://github.com/PoPRuns/pop-mobile-browser/issues/89) (2008, CRC32 `DC54AE4E`) and [#96](https://github.com/PoPRuns/pop-mobile-browser/issues/96) (The Forgotten Sands, CRC32 `780EEE60`) were removed after the fix for [CheerpJ #248](https://github.com/leaningtech/cheerpj-meta/issues/248), a Firefox-specific array exception handling defect. Both unmodified game builds passed the original reproductions with their respective workaround disabled on nightly `20261218_3949` and reproduced the original failures on `20260317_2978`. [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102) was also resolved by the same upstream fix.
 
 ## Rebuild the Java emulator
 
@@ -91,7 +93,7 @@ Use the rebuild helper above to install a rebuilt JAR into the site and refresh 
 
 | Component | SHA-256 |
 | --- | --- |
-| `vendor/freej2me-web/web/freej2me-web.jar` | `6d88be8f081d9b6c865b6093457cfad00b731b8d9f455e16bec9406a62500eff` |
+| `vendor/freej2me-web/web/freej2me-web.jar` | `0de8f730b44b088fe20275a2c53b0a6e5b992052d1937c227dc9d8e0609ed97f` |
 | `vendor/freej2me-web/web/libmidi/libmidi.wasm` | `cfe6a6910c54d5a292b1edf6810f895d588f6c0c2841c7c4c78297097ead1d98` |
 | `vendor/freej2me-web/web/libmedia/transcode/transcode.wasm` | `a8831d65180feea3ad3a05911c5197a4ce7fd34e0b5d14e5db038ea9c45c0d5b` |
 | Generated `gm.sf2` within source bundle | `5b1f4a3873294197ee492a182ec955780b495db2ddfeb9635a4faef278cad34e` |

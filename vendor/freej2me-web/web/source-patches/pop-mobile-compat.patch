@@ -474,53 +474,21 @@ index 0000000000000000000000000000000000000000..4afeb2ce3f9c9cf6fe83a8dc981ccbe7
 +}
 diff --git a/src/org/recompile/mobile/LevelLoadingCompat.java b/src/org/recompile/mobile/LevelLoadingCompat.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..a8b469766279b0213fdad70d5359a5574dd0ca7a
+index 0000000000000000000000000000000000000000..01b72acf9e982dd521a843a5ba17135370a9bdb2
 --- /dev/null
 +++ b/src/org/recompile/mobile/LevelLoadingCompat.java
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,47 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
 +import org.objectweb.asm.ClassReader;
 +
-+/** WW #20 missing level-read buffer and TfS #96 missing sprite guard. */
++/** WW #20 missing level-read buffer. */
 +final class LevelLoadingCompat {
 +    private static final String CLASS_SHA256 =
 +        "3132440d7fa147f48647468b39f0691beeb72bc6e0777a0d4b6bb1ca387a15da";
 +
 +    static ClassReader remap(ClassReader reader) throws Exception {
-+        if ("g".equals(reader.getClassName())) {
-+            StringBuilder tfsHash = new StringBuilder();
-+            for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
-+                int n = b & 255;
-+                if (n < 16) tfsHash.append('0');
-+                tfsHash.append(Integer.toHexString(n));
-+            }
-+            if ("c9c81657d00ad445c3a8398c9a707c679f7975e83b5126d3d8b80cd3fc414ab3".equals(tfsHash.toString())) {
-+                // Step 71: replace sprites[-1] in the null guard with null.
-+                // GETSTATIC, POP, ACONST_NULL has the same length and
-+                // stack height at the branch as GETSTATIC, ICONST_M1, AALOAD.
-+                byte[] bytes = reader.b.clone();
-+                int[] pattern = {0x1a,0x10,0x47,0xa0,0x00,0x22,0xb2,0x01,0x1d,0x02,0x32,0xc6,0x01,0x45,0xb2,0x01,0x1d,0x02,0x32,0x03,0x03,0x02,0x02,0xb6,0x01,0x88,0xb2,0x01,0x1d,0x02,0x32,0xb6,0x01,0xca,0xa7,0x01,0x36,0x1a,0x10,0x48};
-+                int found = -1;
-+                for (int i = 0; i <= bytes.length - pattern.length; i++) {
-+                    boolean match = true;
-+                    for (int j = 0; j < pattern.length; j++) {
-+                        if ((bytes[i+j] & 255) != pattern[j]) { match = false; break; }
-+                    }
-+                    if (match) {
-+                        if (found != -1) throw new IllegalStateException("Duplicate TfS #96 sequence");
-+                        found = i;
-+                    }
-+                }
-+                if (found == -1) throw new IllegalStateException("Missing TfS #96 sequence");
-+                bytes[found+9] = 0x57; // POP array reference
-+                bytes[found+10] = 0x01; // ACONST_NULL: skip missing sprite
-+                System.out.println("[POP-COMPAT] Applied TfS #96 missing sprite guard");
-+                return new ClassReader(bytes);
-+            }
-+            return reader;
-+        }
 +        if (!"Z".equals(reader.getClassName())) return reader;
 +        StringBuilder hex = new StringBuilder();
 +        for (byte b : MessageDigest.getInstance("SHA-256").digest(reader.b)) {
@@ -708,10 +676,10 @@ index 0000000000000000000000000000000000000000..a63c83716eef85a8ff28a79f7f0e3db7
 +}
 diff --git a/src/org/recompile/mobile/T2TSchedulingCompat.java b/src/org/recompile/mobile/T2TSchedulingCompat.java
 new file mode 100644
-index 0000000..cbf1da5
+index 0000000..0cb4bfd15780833ffdc2b454dd2752c7fbe20d1e
 --- /dev/null
 +++ b/src/org/recompile/mobile/T2TSchedulingCompat.java
-@@ -0,0 +1,427 @@
+@@ -0,0 +1,375 @@
 +package org.recompile.mobile;
 +
 +import java.security.MessageDigest;
@@ -722,7 +690,6 @@ index 0000000..cbf1da5
 +import org.objectweb.asm.MethodAdapter;
 +import org.objectweb.asm.Label;
 +import org.objectweb.asm.Opcodes;
-+import org.objectweb.asm.tree.*;
 +
 +/** Verified T2T and Classic scheduling and audio compatibility changes. */
 +final class T2TSchedulingCompat implements Opcodes {
@@ -760,9 +727,6 @@ index 0000000..cbf1da5
 +        }
 +        if ("f".equals(owner) && "2dcdfb486aab310a6b3827cad6b2f737fe8af484026478d03188ba07a9232578".equals(hex.toString()))
 +            return wrapClassicVolume(downstream);
-+        // #89: the optional audio index is always invalid
-+        if ("f".equals(owner) && "7f6cb2beeceddfcf2974a6538c47f9e0bb6a3e03456fca09dd8e37969935bba9".equals(hex.toString()))
-+            return wrap2008Audio(downstream);
 +        // 2-in-1 Pack: move idle sleep outside queue monitor.
 +        if ("p".equals(owner) && "5a7e9a1e1aa89621f9bc986e317c5783575aca17fd49742d3471fae2ea6c0384".equals(hex.toString()))
 +            return wrapPackAudioLock(downstream, owner);
@@ -1089,54 +1053,6 @@ index 0000000..cbf1da5
 +                System.out.println("[POP-COMPAT] Applied 2-in-1 Pack 7B67FCB6 audio queue locking fix");
 +            }
 +        };
-+    }
-+    // Preserve all resource loading; skip the optional block that always throws on a JVM
-+    private static ClassVisitor wrap2008Audio(ClassVisitor downstream) {
-+        return new ClassAdapter(downstream) {
-+            private int patched;
-+
-+            public MethodVisitor visitMethod(int access, String name, String desc,
-+                    String signature, String[] exceptions) {
-+                final MethodVisitor target = super.visitMethod(access, name, desc, signature, exceptions);
-+                if (!"z".equals(name) || !"()V".equals(desc)) return target;
-+                return new MethodNode(access, name, desc, signature, exceptions) {
-+                    public void visitEnd() {
-+                        trimOptionalAudio(this);
-+                        accept(target);
-+                        patched++;
-+                    }
-+                };
-+            }
-+
-+            public void visitEnd() {
-+                if (patched != 1) throw new IllegalStateException("Unexpected 2008 audio method count");
-+                super.visitEnd();
-+                System.out.println("[POP-COMPAT] Applied 2008 DC54AE4E optional audio index fix");
-+            }
-+        };
-+    }
-+
-+    static void trimOptionalAudio(MethodNode method) {
-+        if (method.tryCatchBlocks.size() != 2)
-+            throw new IllegalStateException("Unexpected 2008 audio exception table");
-+        TryCatchBlockNode optional = (TryCatchBlockNode) method.tryCatchBlocks.get(1);
-+        AbstractInsnNode first = optional.start.getNext();
-+        while (first != null && first.getOpcode() < 0) first = first.getNext();
-+        if (!(first instanceof FieldInsnNode) || first.getOpcode() != GETSTATIC
-+                || !"f".equals(((FieldInsnNode) first).owner)
-+                || !"bU".equals(((FieldInsnNode) first).name)
-+                || !"[[B".equals(((FieldInsnNode) first).desc)
-+                || first.getNext().getOpcode() != ICONST_M1
-+                || first.getNext().getNext().getOpcode() != AALOAD
-+                || !"java/lang/Exception".equals(optional.type))
-+            throw new IllegalStateException("Unexpected 2008 optional audio access");
-+        method.tryCatchBlocks.remove(optional);
-+        for (AbstractInsnNode insn = optional.start.getNext(); insn != null;) {
-+            AbstractInsnNode next = insn.getNext();
-+            method.instructions.remove(insn);
-+            insn = next;
-+        }
-+        method.instructions.add(new InsnNode(RETURN));
 +    }
 +}
 diff --git a/src/org/recompile/mobile/T2TSoftkeyCompat.java b/src/org/recompile/mobile/T2TSoftkeyCompat.java
