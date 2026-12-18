@@ -29,7 +29,7 @@ The following general compatibility fixes and settings are included locally (som
 | Rotated pointer compatibility | Invert the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events |
 | [#95](https://github.com/PoPRuns/pop-mobile-browser/issues/95) | Add seven native display presets to reduce excessive fallback canvas area: 130×130, 220×176, 240×432, 320×480, 360×385, 400×240 and 480×640 |
 
-For [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102), that was a Firefox-specific bug in CheerpJ (leaningtech/cheerpj-meta#248) which was fixed in nightly build 20261218_3949 
+For [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102): that was a [Firefox-specific bug in CheerpJ](https://github.com/leaningtech/cheerpj-meta/issues/248) which was fixed in nightly build 20261218_3949 
 
 ### Retained game-specific fixes
 
@@ -59,9 +59,7 @@ For [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102), that was a
 | [#97](https://github.com/PoPRuns/pop-mobile-browser/issues/97) | The Forgotten Sands | Add numeric keycode aliases (48-57) to three verified QWERTY/QWERTZ key-mapping class fingerprints using `TFSKeypadCompat` (12 builds) |
 | [#99](https://github.com/PoPRuns/pop-mobile-browser/issues/99) | The Forgotten Sands | Insert an interruption-safe 1 ms sleep before the `g.C` flag read in the verified `f.run()` audio polling loop using `BusyWaitCompat` (CRC32 `09FBCA5B`), resolving a startup hang |
 
-### Retired array-access workarounds
-
-The game-specific workarounds for [#89](https://github.com/PoPRuns/pop-mobile-browser/issues/89) (2008, CRC32 `DC54AE4E`) and [#96](https://github.com/PoPRuns/pop-mobile-browser/issues/96) (The Forgotten Sands, CRC32 `780EEE60`) were removed after the fix for [CheerpJ #248](https://github.com/leaningtech/cheerpj-meta/issues/248), a Firefox-specific array exception handling defect. Both unmodified game builds passed the original reproductions with their respective workaround disabled on nightly `20261218_3949` and reproduced the original failures on `20260317_2978`. [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102) was also resolved by the same upstream fix.
+The game-specific workarounds for [#89](https://github.com/PoPRuns/pop-mobile-browser/issues/89) and [#96](https://github.com/PoPRuns/pop-mobile-browser/issues/96) were removed after the fix for [CheerpJ #248](https://github.com/leaningtech/cheerpj-meta/issues/248), a Firefox-specific array exception handling defect.
 
 ## Rebuild the Java emulator
 
