@@ -29,6 +29,8 @@ The following general compatibility fixes and settings are included locally (som
 | Rotated pointer compatibility | Invert the X coordinate after swapping axes to match `TRANS_ROT270` for all pointer events |
 | [#95](https://github.com/PoPRuns/pop-mobile-browser/issues/95) | Add seven native display presets to reduce excessive fallback canvas area: 130×130, 220×176, 240×432, 320×480, 360×385, 400×240 and 480×640 |
 
+For [#102](https://github.com/PoPRuns/pop-mobile-browser/issues/102), that was a Firefox-specific bug in CheerpJ (leaningtech/cheerpj-meta#248) which was fixed in nightly build 20261218_3949 
+
 ### Retained game-specific fixes
 
 | Issue | Game | Fix |
