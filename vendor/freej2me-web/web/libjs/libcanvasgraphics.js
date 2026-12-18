@@ -223,6 +223,50 @@ function normalizeIndexedPNG(input) {
   return output;
 }
 
+// Legacy MIDlets can recolor an indexed PNG in memory without updating the
+// PLTE CRC. Retry only after the normal browser decode fails, and only when
+// PLTE is the sole chunk with an incorrect checksum. Never mutate Java bytes.
+function repairIndexedPNGPaletteCRC(input) {
+  const bytes = new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+  if (bytes.length < 45 || ![137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (view.getUint32(8) !== 13 || view.getUint32(12) !== 0x49484452 || bytes[25] !== 3) return null;
+  const depth = bytes[24];
+  if (![1, 2, 4, 8].includes(depth) || !view.getUint32(16) || !view.getUint32(20)) return null;
+  let pos = 8, palette = 0, repair = null, idat = false, end = false, transparency = false;
+  while (pos + 12 <= bytes.length) {
+    const n = view.getUint32(pos), type = view.getUint32(pos + 4);
+    if (n > bytes.length - pos - 12) return null;
+    const crcOffset = pos + 8 + n;
+    if (type === 0x49484452) { // IHDR
+      if (pos !== 8 || n !== 13) return null;
+    } else if (type === 0x504c5445) { // PLTE
+      if (palette || idat || n === 0 || n % 3 || n > (1 << depth) * 3) return null;
+      palette = n / 3;
+    } else if (type === 0x74524e53) { // tRNS
+      if (transparency || !palette || idat || n > palette) return null;
+      transparency = true;
+    } else if (type === 0x49444154) { // IDAT
+      if (!palette) return null;
+      idat = true;
+    } else if (type === 0x49454e44) { // IEND
+      if (n !== 0) return null;
+      end = true;
+    }
+    const crc = pngCRC32(bytes.subarray(pos + 4, crcOffset));
+    if (view.getUint32(crcOffset) !== crc) {
+      if (type !== 0x504c5445 || repair) return null;
+      repair = {offset: crcOffset, crc};
+    }
+    pos += n + 12;
+    if (end) break;
+  }
+  if (!end || !idat || !palette || !repair || pos !== bytes.length) return null;
+  const output = bytes.slice();
+  new DataView(output.buffer).setUint32(repair.offset, repair.crc);
+  return output;
+}
+
 const CanvasImage = {
   async Java_pl_zb3_freej2me_bridge_graphics_CanvasImage_bitmapFromColor(lib, width, height, r, g, b, a) {
     ctx.canvas.width = width; ctx.canvas.height = height;
@@ -242,7 +286,17 @@ const CanvasImage = {
       result[1] = bitmap.height;
       return bitmap;
     } catch (e) {
-      return null;
+      const repaired = repairIndexedPNGPaletteCRC(bytes);
+      if (!repaired) return null;
+      try {
+        const bitmap = await createImageBitmap(new Blob([repaired]));
+        result[0] = bitmap.width;
+        result[1] = bitmap.height;
+        console.info("[POP-COMPAT] Repaired stale indexed PNG palette CRC");
+        return bitmap;
+      } catch (repairError) {
+        return null;
+      }
     }
   },
   async Java_pl_zb3_freej2me_bridge_graphics_CanvasImage_transformBitmap(lib, bmp, sx, sy, sw, sh, a90, mirror) {

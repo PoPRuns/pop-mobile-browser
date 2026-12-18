@@ -105,3 +105,67 @@ test('short or absent transparency and palette histogram are handled', async () 
         assert.equal(after.tRNS?.length || 0, Math.min(alphaCount, 16));
     }
 });
+
+async function strictDecoder(input) {
+    const attempts = [];
+    const natives = vm.runInNewContext(source.replace('export default {', '({') + ')', {
+        document: {createElement: () => ({getContext: () => ({canvas: {}})})},
+        Blob,
+        createImageBitmap: async blob => {
+            const bytes = Buffer.from(await blob.arrayBuffer());
+            attempts.push(bytes);
+            parse(bytes); // simulate a decoder rejecting CRC-invalid PNGs
+            return {width: 1, height: 1};
+        }
+    });
+    const dimensions = [0, 0];
+    const bitmap = await natives.Java_pl_zb3_freej2me_bridge_graphics_CanvasImage_bitmapFromBytes(null, input, dimensions);
+    return {attempts, bitmap, dimensions};
+}
+function chunkPosition(bytes, kind) {
+    for (let pos = 8; pos + 12 <= bytes.length; pos += bytes.readUInt32BE(pos) + 12) {
+        if (bytes.toString('ascii', pos + 4, pos + 8) === kind) return pos;
+    }
+    throw new Error('Missing chunk ' + kind);
+}
+
+test('recolored indexed PNG retries with only the stale palette CRC corrected', async () => {
+    for (const depth of [1, 2, 4, 8]) {
+        const original = png(depth, 1 << depth, 1);
+        const changed = Buffer.from(original);
+        const plte = chunkPosition(changed, 'PLTE');
+        changed[plte + 8 + 3] ^= 0xff; // change one palette color as a MIDlet does
+        const padded = Buffer.concat([Buffer.alloc(5), changed, Buffer.alloc(7)]);
+        const input = new Int8Array(padded.buffer, padded.byteOffset + 5, changed.length);
+        const {attempts, bitmap, dimensions} = await strictDecoder(input);
+        assert.ok(bitmap);
+        assert.deepEqual(dimensions, [1, 1]);
+        assert.equal(attempts.length, 2);
+        assert.deepEqual(attempts[0], changed);
+        const crcOffset = plte + 8 + changed.readUInt32BE(plte);
+        const expected = Buffer.from(changed);
+        expected.writeUInt32BE(crc32(expected.subarray(plte + 4, crcOffset)), crcOffset);
+        assert.deepEqual(attempts[1], expected);
+        assert.deepEqual(parse(attempts[1]).IDAT, parse(original).IDAT);
+        assert.deepEqual(Buffer.from(input.buffer, input.byteOffset, input.byteLength), changed);
+    }
+});
+
+test('palette CRC fallback does not retry valid PNGs or unrelated corruption', async () => {
+    const valid = png(8, 48, 48);
+    const good = await strictDecoder(valid);
+    assert.ok(good.bitmap);
+    assert.equal(good.attempts.length, 1);
+    const badIDAT = Buffer.from(valid);
+    badIDAT[chunkPosition(badIDAT, 'IDAT') + 8] ^= 1;
+    const both = Buffer.from(badIDAT);
+    both[chunkPosition(both, 'PLTE') + 8] ^= 1;
+    const oversized = png(4, 256);
+    oversized[chunkPosition(oversized, 'PLTE') + 8] ^= 1;
+    for (const input of [badIDAT, both, oversized, valid.subarray(0, -4)]) {
+        const result = await strictDecoder(input);
+        assert.equal(result.bitmap, null);
+        assert.equal(result.attempts.length, 1);
+        assert.deepEqual(result.dimensions, [0, 0]);
+    }
+});
